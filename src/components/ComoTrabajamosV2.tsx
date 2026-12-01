@@ -145,11 +145,11 @@ export default function ComoTrabajamosV2() {
                       }`}
                     >
                       {esActiva && <span key={activa} className="recibe pointer-events-none absolute inset-0 rounded-xl" aria-hidden="true" />}
-                      <span className={`flex items-center gap-2 font-mono text-[11px] ${estado === 'pendiente' ? 'text-white/40' : 'text-white/80'}`}>
+                      <span className={`flex items-center gap-2 font-mono text-[11px] ${estado === 'pendiente' ? 'text-white/55' : 'text-white/80'}`}>
                         <Indicador estado={estado} />
                         {ETIQUETA[estado]}
                       </span>
-                      <span className="mt-5 font-mono text-xs tabular-nums text-white/45">Fase {f.numero}</span>
+                      <span className="mt-5 font-mono text-xs tabular-nums text-white/55">Fase {f.numero}</span>
                       <span className="mt-1 text-[15px] font-medium leading-snug text-balance">{f.titulo}</span>
                       <span className="mt-auto pt-4 text-xs text-white/50">{f.meta}</span>
                       <Puerto id={`f${i}`} encendido={i <= activa} emitiendo={corriendo && esActiva} recibe={esActiva ? clave : undefined} />
@@ -175,7 +175,7 @@ export default function ComoTrabajamosV2() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-auto pt-8 font-mono text-xs tabular-nums text-white/45">
+              <p className="mt-auto pt-8 font-mono text-xs tabular-nums text-white/55">
                 Fase {fase.numero} de 0{FASES.length} <span className="mx-1.5 opacity-50">·</span> {fase.meta}
               </p>
             </div>

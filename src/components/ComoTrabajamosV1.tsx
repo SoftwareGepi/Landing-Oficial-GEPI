@@ -141,7 +141,7 @@ export default function ComoTrabajamosV1() {
                   } ${esActiva ? 'opacity-100' : 'opacity-70 hover:opacity-95'}`}
                 >
                   <span className="block text-[13px] font-medium leading-tight text-balance text-white/90">{f.titulo}</span>
-                  <span className="mt-1 block text-[11px] text-white/45">{f.meta}</span>
+                  <span className="mt-1 block text-[11px] text-white/55">{f.meta}</span>
 
                   <span className="relative mt-2.5 block">
                     <Puerto id={`f${i}-in`} lado="in" encendido={i <= activa} recibe={esActiva ? clave : undefined} />
@@ -157,7 +157,7 @@ export default function ComoTrabajamosV1() {
                       <span className="flex items-center justify-between gap-2">
                         <span
                           className={`whitespace-nowrap rounded-md px-2 py-0.5 font-mono text-[10.5px] tabular-nums transition-colors duration-500 ${
-                            esActiva ? 'bg-white text-tinta' : 'bg-white/10 text-white/70'
+                            esActiva ? 'bg-white text-tablero' : 'bg-white/10 text-white/70'
                           }`}
                         >
                           Fase {f.numero}
@@ -169,7 +169,7 @@ export default function ComoTrabajamosV1() {
                       </span>
                       {/* On mobile only the active node shows its diagram, keeping the rail short */}
                       <span className={`relative mt-2.5 overflow-hidden rounded-lg bg-black/30 p-2 md:block ${esActiva ? 'block' : 'hidden'} ${esActiva && corriendo ? 'escaneo' : ''}`}>
-                        <PreviewFase indice={i} activa={esActiva} className={`block w-full transition-colors duration-500 ${esActiva ? 'text-white/90' : 'text-white/45'}`} />
+                        <PreviewFase indice={i} activa={esActiva} className={`block w-full transition-colors duration-500 ${esActiva ? 'text-white/90' : 'text-white/55'}`} />
                       </span>
                     </span>
                   </span>

@@ -57,6 +57,7 @@ html { font-synthesis: none; transition: background-color 400ms ease, color 400m
 
 /* Dotted whiteboard grid */
 .tablero-grilla {
+  outline: 1px solid rgb(255 255 255 / 0.08); outline-offset: -1px; /* separa el tablero de la página en paletas oscuras */
   background-color: var(--color-tablero);
   background-image: radial-gradient(rgb(255 255 255 / 0.075) 1px, transparent 1.2px);
   background-size: 18px 18px;

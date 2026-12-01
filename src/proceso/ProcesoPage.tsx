@@ -179,7 +179,7 @@ function Portada() {
                     </span>
                     <span className="mt-0.5 block font-medium">{f.titulo}</span>
                   </span>
-                  <Flecha className="size-4 shrink-0 text-white/40 transition-[transform,color] duration-300 ease-salida group-hover:translate-x-1 group-hover:text-white" />
+                  <Flecha className="size-4 shrink-0 text-white/55 transition-[transform,color] duration-300 ease-salida group-hover:translate-x-1 group-hover:text-white" />
                 </a>
               </li>
             )
