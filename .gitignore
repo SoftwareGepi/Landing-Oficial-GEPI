@@ -1,0 +1,27 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs y cachés
+*.log
+.vite/
+*.tsbuildinfo
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Herramientas de IA (configuración local y skills instaladas)
+.claude/
+.agents/
+.gemini/
+
+# Material de referencia pesado (video e imágenes de trabajo)
+referenciaComoTrabajamos/

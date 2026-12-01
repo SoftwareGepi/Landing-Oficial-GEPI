@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState } from 'react'
+import { GepiMark } from './comoTrabajamos/GepiMark'
+import { DESTACADOS } from './proyectos/datos'
+import { CtaBiblioteca, EncabezadoProyectos, Etiquetas, Flujo, VistaDemo } from './proyectos/partes'
+
+/**
+ * V3 · Expediente en scroll: un escenario fijo a la izquierda (demo + arquitectura) que cambia
+ * a medida que se lee cada capítulo a la derecha. Cada capítulo es un antes → después editorial.
+ * En móvil no hay escenario fijo: cada capítulo trae su propia demo.
+ */
+export default function ProyectosV3() {
+  const [activo, setActivo] = useState(0)
+  const capitulos = useRef<(HTMLElement | null)[]>([])
+
+  useEffect(() => {
+    // Active chapter = the one crossing a thin band at the middle of the viewport
+    const io = new IntersectionObserver(
+      (entradas) => entradas.forEach((e) => e.isIntersecting && setActivo(Number((e.target as HTMLElement).dataset.i))),
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    capitulos.current.forEach((c) => c && io.observe(c))
+    return () => io.disconnect()
+  }, [])
+
+  const p = DESTACADOS[activo]
+
+  return (
+    <section aria-labelledby="proyectos-v3" className="px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-[1440px]">
+        <EncabezadoProyectos id="proyectos-v3" />
+
+        <div className="mt-16 grid gap-x-16 lg:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          {/* Escenario fijo (lg+) */}
+          <div className="hidden lg:block">
+            <div className="sticky top-24">
+              <div className="tablero-grilla overflow-hidden rounded-2xl p-4 text-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)]">
+                <div className="mb-4 flex items-center justify-between font-mono text-xs text-white/55">
+                  <span className="flex items-center gap-2.5">
+                    <GepiMark className="size-6 text-white" />
+                    expediente / {p.numero} de 0{DESTACADOS.length}
+                  </span>
+                </div>
+                {/* All demos stacked in one cell: cross-fade instead of remounting */}
+                <div className="grid">
+                  {DESTACADOS.map((q, i) => (
+                    <div key={q.numero} aria-hidden={i !== activo} className={`col-start-1 row-start-1 transition-[opacity,filter] duration-700 ease-salida ${i === activo ? '' : 'opacity-0 blur-sm'}`}>
+                      <VistaDemo p={q} className="rounded-xl border border-white/10" />
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5">
+                  <Flujo key={p.numero} flujo={p.flujo} />
+                </div>
+              </div>
+
+              <nav aria-label="Proyectos" className="mt-5 flex gap-2">
+                {DESTACADOS.map((q, i) => (
+                  <a
+                    key={q.numero}
+                    href={`#proyecto-${q.numero}`}
+                    aria-current={i === activo}
+                    className={`rounded-full border px-4 py-1.5 font-mono text-xs tabular-nums transition-colors ${
+                      i === activo ? 'border-tinta bg-tinta text-papel' : 'border-tinta/20 text-tinta-suave hover:border-tinta/50 hover:text-tinta'
+                    }`}
+                  >
+                    {q.numero}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+
+          {/* Capítulos */}
+          <div className="space-y-20 lg:space-y-0">
+            {DESTACADOS.map((q, i) => (
+              <article
+                key={q.numero}
+                id={`proyecto-${q.numero}`}
+                data-i={i}
+                ref={(el) => {
+                  capitulos.current[i] = el
+                }}
+                className={`flex scroll-mt-24 flex-col justify-center transition-opacity duration-500 lg:min-h-[85vh] ${i === activo ? '' : 'lg:opacity-35'}`}
+              >
+                <VistaDemo p={q} className="mb-8 rounded-xl lg:hidden" />
+
+                <p aria-hidden="true" className="font-mono text-[clamp(4.5rem,11vw,9rem)] leading-[0.85] font-medium tracking-[-0.06em] text-tinta/12 tabular-nums">
+                  {q.numero}
+                </p>
+                <p className="mt-6 font-mono text-xs text-tinta-suave">
+                  {q.tipo} / {q.contexto}
+                </p>
+                <h3 className="mt-3 text-[calc(clamp(1.75rem,3vw,2.5rem)*var(--escala-display,1))] leading-[1.05] font-medium tracking-[-0.03em] text-balance">{q.titulo}</h3>
+                <p className="mt-4 max-w-[48ch] text-lg text-tinta-suave text-pretty">{q.resumen}</p>
+
+                <div className="mt-10 grid gap-5 border-l border-tinta/20 pl-6">
+                  <div>
+                    <p className="font-mono text-xs text-tinta-suave">Desafío</p>
+                    <p className="mt-1 max-w-[46ch] text-tinta-suave text-pretty">{q.desafio}</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-xs text-tinta-suave">Resultado</p>
+                    <p className="mt-1 max-w-[30ch] text-2xl leading-snug font-medium tracking-[-0.02em] text-pretty">{q.resultado}</p>
+                  </div>
+                </div>
+
+                <Etiquetas tags={q.tags} className="mt-8 text-tinta-suave" />
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-6 border-t border-tinta/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[44ch] text-lg text-tinta-suave text-pretty">Hay más proyectos, con desgloses técnicos, en la biblioteca completa.</p>
+          <CtaBiblioteca className="self-start" />
+        </div>
+      </div>
+    </section>
+  )
+}

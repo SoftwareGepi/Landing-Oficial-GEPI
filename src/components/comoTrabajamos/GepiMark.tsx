@@ -1,0 +1,11 @@
+/** GEPI isotype, geometry from LogoGepi/kit-gepi6/svg/gepi-simbolo.svg (not redrawn). Inherits `color`. */
+export function GepiMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 256 256" className={className} role="img" aria-label="GEPI">
+      <path
+        fill="currentColor"
+        d="M112 6 L226 52 L250 150 L231.53 185.53 L214 168 L214 128 L128 128 L128 154 L188 154 L188 190 L98 190 L64 156 L64 102 L98 68 L168 68 L190 90 L214 84 L178 44 L84 44 L40 88 L40 170 L84 214 L160 214 L195.63 249.63 L58 228 L6 112 Z"
+      />
+    </svg>
+  )
+}

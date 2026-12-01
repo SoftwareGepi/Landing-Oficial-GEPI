@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import "./fuentes.css";
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Neutral default. The style explorer overrides these variables on <html> to preview palettes and fonts. */
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --color-papel: #f4f4f1;
+  --color-tinta: #141413;
+  --color-tinta-suave: #55554f;
+  --color-tablero: #161615;
+  /* Node surfaces derive from the board so every palette stays coherent */
+  --color-nodo: color-mix(in srgb, var(--color-tablero) 92%, white);
+  --color-nodo-activo: color-mix(in srgb, var(--color-tablero) 85%, white);
+  /* Signal: the information travelling between phases */
+  --color-senal: #f5c84b;
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-resorte: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+}
+/* In the base layer so utilities (e.g. font-mono on an h3) still win */
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+html { font-synthesis: none; transition: background-color 400ms ease, color 400ms ease; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Dotted whiteboard grid */
+.tablero-grilla {
+  background-color: var(--color-tablero);
+  background-image: radial-gradient(rgb(255 255 255 / 0.075) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Left-panel text swap */
+@keyframes fase-entra {
+  from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+}
+.fase-entra { animation: fase-entra 520ms var(--ease-salida) both; }
+
+/* Flow along connections */
+@keyframes flujo { to { stroke-dashoffset: -24; } }
+.flujo { stroke-dasharray: 3 9; animation: flujo 1.4s linear infinite; }
+
+/* V2 progress connector: fills over the auto-advance interval */
+@keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes llenar-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.llenado { transform-origin: top; animation: llenar-y linear both; }
+@media (min-width: 48rem) {
+  .llenado { transform-origin: left; animation-name: llenar; }
+}
+
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.35); }
+  50% { box-shadow: 0 0 0 5px rgb(255 255 255 / 0); }
+}
+.latido { animation: latido 1.8s ease-out infinite; }
+
+/* ── Data-packet handoff between phases ───────────────────────── */
+/* Packet rides the edge geometry (offset-path is set inline from the measured SVG path) */
+@keyframes viaje { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.paquete {
+  position: absolute; left: 0; top: 0;
+  offset-rotate: 0deg; offset-anchor: center;
+  border-radius: 9999px; background: var(--color-senal); pointer-events: none;
+  animation: viaje linear both;
+}
+/* Edge lights up behind the packet (path uses pathLength="1") */
+@keyframes trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.trazo-viaje { stroke-dasharray: 1 1; animation: trazo linear both; }
+
+
+/* Comet: a short bright segment of the signal colour riding the edge (path uses pathLength="1").
+   Dash starts just before the path and ends just past it, so the head lands exactly on arrival. */
+@keyframes cometa { from { stroke-dashoffset: var(--k, 0.14); } to { stroke-dashoffset: -1; } }
+.cometa {
+  stroke: var(--color-senal); stroke-linecap: round; fill: none;
+  animation: cometa linear both;
+}
+.cometa-halo { filter: blur(4px); opacity: 0.55; }
+.trazo-senal { stroke: var(--color-senal); fill: none; }
+
+
+/* Ambient flow on lit straight connectors (V2), the counterpart of V1's dashed wires */
+@keyframes flujo-x { to { background-position: 12px 0; } }
+@keyframes flujo-y { to { background-position: 0 12px; } }
+.flujo-lineal {
+  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
+  animation: flujo-y 0.9s linear infinite;
+}
+@media (min-width: 48rem) {
+  .flujo-lineal {
+    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
+    animation-name: flujo-x;
+  }
+}
+
+/* Horizontal signal connector (/proyectos architecture strips), independent of breakpoint */
+.flujo-h {
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
+  animation: flujo-x 0.9s linear infinite;
+}
+
+/* Reveal-on-hover layer. Without hover capability (touch) it stays visible. */
+.revela { transition: transform 500ms var(--ease-salida); }
+@media (hover: hover) {
+  .revela { transform: translateY(101%); }
+  .group:hover .revela, .group:focus-within .revela { transform: none; }
+}
+
+/* Arrival: ring on the receiving port + soft white flash on the card */
+@keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.6); opacity: 0; } }
+.ping { animation: ping 800ms var(--ease-salida) both; }
+@keyframes recibe {
+  from { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45), 0 24px 40px -18px rgb(0 0 0 / 0.9); }
+  to { box-shadow: 0 0 0 12px rgb(255 255 255 / 0), 0 24px 40px -18px rgb(0 0 0 / 0.9); }
+}
+.recibe { animation: recibe 1000ms var(--ease-salida) both; }
+
+/* Active node "processing": a soft scan line sweeps its preview */
+@keyframes escaneo { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.escaneo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 42%, rgb(255 255 255 / 0.09) 50%, transparent 58%);
+  animation: escaneo 2.4s linear infinite;
+}
+
+/* Dwell countdown bar */
+.cuenta { transform-origin: left; animation: llenar linear both; }
+
+/* ── /proceso page ─────────────────────────────────────────────── */
+/* Scroll reveal: visible by default, hidden only once JS is ready */
+[data-revelar] { transition: opacity 700ms var(--ease-salida), transform 900ms var(--ease-salida); transition-delay: var(--retraso, 0ms); }
+.revelar-listo [data-revelar]:not(.visible) { opacity: 0; transform: translateY(20px); }
+
+/* Reading progress line under the sticky header (progressive enhancement) */
+.progreso-lectura { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .progreso-lectura { animation: llenar linear both; animation-timeline: scroll(root); }
+}
+
+/* Design breakdown: layers cross-fade with a blur, flow arrows draw in */
+.capa { opacity: 0; filter: blur(6px); transform: scale(0.985); transform-origin: 240px 170px; transition: opacity 600ms var(--ease-salida), filter 600ms var(--ease-salida), transform 900ms var(--ease-salida); }
+.capa-activa { opacity: 1; filter: none; transform: none; }
+@keyframes dibujar { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.capa-activa .trazo-dibujo { stroke-dasharray: 120; animation: dibujar 700ms var(--ease-salida) both; }
+
+/* Prototype level: cursor travels, clicks a row, detail panel slides in */
+@keyframes cursor-mueve { 0% { transform: translate(410px, 300px); } 45%, 100% { transform: translate(262px, 197px); } }
+.proto-cursor { animation: cursor-mueve 2.8s var(--ease-salida) both; }
+@keyframes click { 0%, 46% { transform: scale(0); opacity: 0; } 50% { opacity: 0.9; } 72%, 100% { transform: scale(1.5); opacity: 0; } }
+.proto-click { transform-box: fill-box; transform-origin: center; animation: click 2.8s ease-out both; }
+@keyframes panel { 0%, 52% { transform: translateX(170px); opacity: 0; } 78%, 100% { transform: none; opacity: 1; } }
+.proto-panel { animation: panel 2.8s var(--ease-salida) both; }
+
+
+
+/* Scrolls that stay scrollable (touch, wheel, keys, arrows) but without the browser's bar */
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
