@@ -179,7 +179,7 @@ export function DesgloseDiseno() {
         <div data-revelar>
           <p className="flex items-center gap-2.5 font-mono text-sm text-white/55">
             <GepiMark className="size-6 text-white" />
-            Entre la fase 02 y la 03
+            Dentro de la fase 03
           </p>
           <h2 id="diseno-titulo" className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
             Cómo desglosamos el diseño

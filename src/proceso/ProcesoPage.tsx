@@ -3,7 +3,7 @@ import { FASES } from '../components/comoTrabajamos/fases'
 import { Flecha } from '../components/comoTrabajamos/partes'
 import { PreviewFase } from '../components/comoTrabajamos/PreviewFase'
 import { useRevelar } from './hooks'
-import { AnatomiaSprint, CalendarioDiagnostico, PreguntasEntrevista, TraspasoPropiedad } from './ModulosFases'
+import { AnatomiaSprint, PreguntasEntrevista, TraspasoPropiedad } from './ModulosFases'
 import { DesgloseDiseno } from './DesgloseDiseno'
 import ExploradorEstilo from '../components/ExploradorEstilo'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
@@ -15,74 +15,73 @@ type Seccion = {
   duracion: string
   intro: string
   pasos: { t: string; d: string }[]
-  modulo: ReactNode
+  modulo?: ReactNode
 }
 
 const SECCIONES: Seccion[] = [
   {
-    id: 'entrevista',
+    id: 'relevamiento',
     indice: 0,
-    duracion: '1 a 2 reuniones',
+    duracion: 'Sin cargo · 30 min',
     intro:
-      'Antes de proponer cualquier solución, nos sentamos con vos y con quienes operan el día a día. Queremos entender cómo fluye el trabajo hoy, qué herramientas usan y dónde se pierde tiempo o información.',
+      'En una reunión de 30 minutos, sin cargo ni compromiso, escuchamos tu problema operativo, miramos cómo trabajás hoy y te mostramos demos reales funcionando.',
     pasos: [
-      { t: 'Conversación con quien decide', d: 'Objetivos del negocio, prioridades y qué tendría que cambiar para que el proyecto valga la pena.' },
-      { t: 'Conversación con quienes operan', d: 'Cómo es un día real de trabajo: qué planillas, grupos de WhatsApp y atajos usan.' },
-      { t: 'Recorrido por las herramientas', d: 'Miramos juntos las planillas, sistemas y formularios que usan hoy.' },
-      { t: 'Mapa del proceso', d: 'Dibujamos cómo funciona la operación y marcamos dónde se traba. Lo validás antes de seguir.' },
+      { t: 'Nos contás el problema', d: 'Qué se traba hoy en tu operación y qué tendría que cambiar para que valga la pena resolverlo.' },
+      { t: 'Miramos cómo trabajás', d: 'Vemos las planillas, grupos de WhatsApp y sistemas que usa tu equipo en el día a día.' },
+      { t: 'Demos en vivo', d: 'Te mostramos sistemas reales funcionando para que compruebes nuestra velocidad y calidad.' },
+      { t: 'Diagnóstico inicial', d: 'Te decimos por dónde conviene empezar. Si querés avanzar, preparamos la propuesta.' },
     ],
     modulo: <PreguntasEntrevista />,
   },
   {
-    id: 'diagnostico',
+    id: 'propuesta',
     indice: 1,
-    duracion: '2 semanas',
+    duracion: 'En 48 hs · Precio fijo',
     intro:
-      'En dos semanas pasamos de la conversación a algo que podés tocar. Revisamos lo que usan hoy, armamos un prototipo funcional de la parte más crítica y te damos un presupuesto cerrado para construir el resto.',
+      'En 48 horas recibís una propuesta cerrada: exactamente qué vamos a construir, cuánto tiempo lleva y cuánto cuesta. Sin letras chicas, sin presupuestos abiertos ni costos ocultos.',
     pasos: [
-      { t: 'Auditoría técnica', d: 'Qué datos tienen, dónde están y en qué estado. Qué se aprovecha y qué conviene reemplazar.' },
-      { t: 'Prototipo funcional', d: 'Una versión real y acotada de la parte que más duele. No es una presentación: se usa.' },
-      { t: 'Plan por sprints', d: 'Dividimos el proyecto en ciclos de dos semanas, cada uno con un objetivo concreto.' },
-      { t: 'Presupuesto cerrado', d: 'Un precio total y fijo para el alcance acordado. Sabés cuánto vas a invertir antes de empezar.' },
+      { t: 'Alcance definido', d: 'Qué entra en el proyecto y qué queda afuera, escrito en un lenguaje claro.' },
+      { t: 'Hoja de ruta por hitos', d: 'Dividimos el trabajo en entregas funcionales, cada una con un objetivo concreto.' },
+      { t: 'Precio fijo', d: 'Un presupuesto cerrado para el alcance acordado. Sabés cuánto vas a invertir antes de empezar.' },
+      { t: 'Vos decidís', d: 'Revisás la propuesta con tu equipo, despejamos dudas y recién ahí arrancamos.' },
     ],
-    modulo: <CalendarioDiagnostico />,
   },
   {
     id: 'desarrollo',
     indice: 2,
-    duracion: 'Ciclos de 2 semanas',
+    duracion: 'Avances cada 2 semanas',
     intro:
-      'Construimos el sistema por partes. Cada dos semanas te mostramos algo que funciona, lo probás con tu equipo y decidimos juntos qué sigue. Nunca pasan meses sin que veas avances.',
+      'Construimos tu sistema en ciclos cortos. Vas probando avances reales paso a paso y pagás contra entregas funcionales, sin esperar meses a oscuras.',
     pasos: [
-      { t: 'Avances que se usan', d: 'Cada sprint entrega funciones terminadas, no porcentajes de avance.' },
-      { t: 'Demo en vivo', d: 'Te mostramos lo nuevo con tus datos y lo prueban quienes lo van a usar.' },
-      { t: 'Cambios con orden', d: 'Si algo cambia, entra en el sprint siguiente. No frenamos lo que está en curso, pero tampoco esperás al final.' },
-      { t: 'Visibilidad total', d: 'Sabés en todo momento qué está hecho, qué está en curso y qué sigue.' },
+      { t: 'Entorno de pruebas', d: 'Tenés un entorno activo donde probás cada avance con tu equipo.' },
+      { t: 'Demo en vivo', d: 'Cada dos semanas te mostramos lo nuevo funcionando y lo prueban quienes lo van a usar.' },
+      { t: 'Pago por hito', d: 'Pagás contra entregas que funcionan y podés verificar, no contra porcentajes de avance.' },
+      { t: 'Cambios con orden', d: 'Si surge algo nuevo, lo conversamos y lo planificamos sin frenar lo que está en curso.' },
     ],
     modulo: <AnatomiaSprint />,
   },
   {
-    id: 'despliegue',
+    id: 'entrega',
     indice: 3,
-    duracion: 'Entrega',
+    duracion: '100% código tuyo',
     intro:
-      'Ponemos el sistema a funcionar en tu operación real, acompañamos a tu equipo en los primeros días y te entregamos todo: el código, los servidores y las cuentas, a nombre de tu empresa.',
+      'Ponemos el sistema en marcha, capacitamos a tu equipo para usarlo y te entregamos el 100% del código fuente e infraestructura a tu nombre, sin licencias cautivas.',
     pasos: [
       { t: 'Puesta en marcha', d: 'Migramos los datos, hacemos las pruebas finales y encendemos el sistema en tu operación.' },
       { t: 'Capacitación por rol', d: 'Cada persona aprende lo que necesita para su trabajo, con material para consultar después.' },
-      { t: 'Acompañamiento inicial', d: 'Estamos cerca durante los primeros días de uso para resolver dudas y ajustar detalles.' },
-      { t: 'Traspaso completo', d: 'Código, servidores, base de datos y cuentas quedan a tu nombre. Sin licencias ni dependencia de nosotros.' },
+      { t: 'Traspaso completo', d: 'Código, servidores, base de datos y cuentas quedan a tu nombre. Sin dependencia de nosotros.' },
+      { t: 'Soporte opcional (SLA)', d: 'Si querés que sigamos acompañando, acordamos un soporte con tiempos de respuesta definidos.' },
     ],
     modulo: <TraspasoPropiedad />,
   },
 ]
 
 const INDICE = [
-  { id: 'entrevista', t: 'Entrevista', n: '01' },
-  { id: 'diagnostico', t: 'Diagnóstico', n: '02' },
-  { id: 'diseno', t: 'Diseño', n: '—' },
+  { id: 'relevamiento', t: 'Relevamiento', n: '01' },
+  { id: 'propuesta', t: 'Propuesta', n: '02' },
   { id: 'desarrollo', t: 'Desarrollo', n: '03' },
-  { id: 'despliegue', t: 'Despliegue', n: '04' },
+  { id: 'diseno', t: 'Diseño', n: '—' },
+  { id: 'entrega', t: 'Entrega', n: '04' },
 ]
 
 /** Which index entry is currently in the middle of the viewport. */
@@ -152,7 +151,7 @@ function Portada() {
             Cómo trabajamos, fase por fase
           </h1>
           <p className="mt-7 max-w-[52ch] text-xl leading-relaxed text-tinta-suave text-pretty">
-            Todo lo que pasa desde la primera conversación hasta que el sistema funciona en tu empresa y es 100% tuyo: qué hacemos, qué te preguntamos y
+            Todo lo que pasa desde la primera reunión hasta que el sistema funciona en tu empresa y es 100% tuyo: qué hacemos, qué te preguntamos y
             qué recibís en cada etapa.
           </p>
         </div>
@@ -253,9 +252,9 @@ function Cierre() {
     <section className="bg-tinta px-5 py-24 text-papel sm:px-8 lg:py-32">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
         <div>
-          <h2 className="text-[calc(clamp(2.25rem,5vw,4rem)*var(--escala-display,1))] leading-[1] font-medium tracking-[-0.035em] text-balance">El primer paso es una conversación.</h2>
+          <h2 className="text-[calc(clamp(2.25rem,5vw,4rem)*var(--escala-display,1))] leading-[1] font-medium tracking-[-0.035em] text-balance">El primer paso es una reunión sin cargo.</h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-papel/70 text-pretty">
-            Contanos cómo trabaja tu equipo hoy y vemos juntos por dónde conviene empezar.
+            En 30 minutos nos contás cómo trabaja tu equipo hoy y te mostramos demos funcionando.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -263,7 +262,7 @@ function Cierre() {
             href="/#contacto"
             className="group inline-flex items-center gap-3 rounded-full bg-papel py-3.5 pl-6 pr-5 font-medium text-tinta transition-shadow duration-300 hover:shadow-[0_10px_30px_-10px_rgb(255_255_255/0.35)]"
           >
-            Agendar la entrevista
+            Agendar la reunión
             <Flecha className="size-4 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
           </a>
           <a href="/" className="inline-flex items-center rounded-full border border-papel/25 px-6 py-3.5 font-medium transition-colors hover:border-papel/60">
@@ -289,8 +288,8 @@ export default function ProcesoPage() {
         <Portada />
         <SeccionFase s={SECCIONES[0]} />
         <SeccionFase s={SECCIONES[1]} />
-        <DesgloseDiseno />
         <SeccionFase s={SECCIONES[2]} />
+        <DesgloseDiseno />
         <SeccionFase s={SECCIONES[3]} />
         <Cierre />
       </main>

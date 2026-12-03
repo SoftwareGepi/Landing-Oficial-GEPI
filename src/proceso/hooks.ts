@@ -43,15 +43,3 @@ export function useRevelar() {
     return () => io.disconnect()
   }, [])
 }
-
-/** Steps 0..n-1 on an interval while `activo`; used for small looping demos. */
-export function useCiclo(n: number, ms: number, activo: boolean) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (!activo) return
-    const t = setInterval(() => setI((x) => (x + 1) % n), ms)
-    return () => clearInterval(t)
-  }, [n, ms, activo])
-  return i
-}
-

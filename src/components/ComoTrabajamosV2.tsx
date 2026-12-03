@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { FASES } from './comoTrabajamos/fases'
+import { FASES_ANTERIORES as FASES } from './comoTrabajamos/fases'
 import { useRecorrido } from './comoTrabajamos/useRecorrido'
 import { duraciones, largo, ortogonal, usePlano, type P } from './comoTrabajamos/rutas'
 import { PreviewFase } from './comoTrabajamos/PreviewFase'
@@ -97,7 +97,7 @@ export default function ComoTrabajamosV2() {
     <section ref={ref} aria-labelledby="como-trabajamos-v2" className="px-5 py-24 sm:px-8 lg:py-32">
       <div className="mx-auto grid max-w-[1360px] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:grid-rows-[auto_1fr]">
         <Encabezado id="como-trabajamos-v2" />
-        <DetalleFase activa={mostrada} anunciar={pausado} />
+        <DetalleFase activa={mostrada} anunciar={pausado} fases={FASES} />
 
         <div className="tablero-grilla flex flex-col gap-6 rounded-2xl p-4 text-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <BarraTablero titulo="pipeline / cómo trabajamos" pausado={pausado} alternar={alternar} />

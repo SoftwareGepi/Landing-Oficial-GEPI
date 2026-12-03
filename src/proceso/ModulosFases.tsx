@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
-import { useCiclo, useEnVista } from './hooks'
+import { useEnVista } from './hooks'
 
-/* ───────────────────────── 01 · Preguntas de la entrevista ───────────────────────── */
+/* ───────────────────────── 01 · Preguntas del relevamiento ───────────────────────── */
 
 const CERRADAS = [
   { q: '¿Cuántas personas cargan o consultan esta información por día?', r: ['1 a 3', '4 a 10', 'Más de 10'], porque: 'Dimensiona usuarios y permisos.' },
@@ -30,9 +30,9 @@ export function PreguntasEntrevista() {
     <div className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-[52ch]">
-          <h3 className="text-2xl font-medium tracking-[-0.02em]">Preguntas de la entrevista</h3>
+          <h3 className="text-2xl font-medium tracking-[-0.02em]">Preguntas del relevamiento</h3>
           <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
-            Combinamos dos tipos de preguntas. Las <strong className="font-medium text-tinta">cerradas</strong> nos dan números para dimensionar el
+            Según tu caso, usamos preguntas de dos tipos. Las <strong className="font-medium text-tinta">cerradas</strong> nos dan números para dimensionar el
             proyecto; las <strong className="font-medium text-tinta">abiertas</strong> nos muestran lo que ningún número dice.
           </p>
         </div>
@@ -101,29 +101,35 @@ export function PreguntasEntrevista() {
   )
 }
 
-/* ───────────────────────── 02 · Calendario del sprint de diagnóstico ───────────────────────── */
+/* ───────────────────────── 03 · Anatomía de un ciclo ───────────────────────── */
 
-const TAREAS_DIAGNOSTICO = [
-  { t: 'Auditoría de herramientas', desde: 1, hasta: 3, d: 'Revisamos planillas, sistemas y datos: qué se aprovecha, qué se migra y qué riesgos hay.' },
-  { t: 'Alcance de la primera versión', desde: 3, hasta: 4, d: 'Priorizamos con vos qué entra primero y qué puede esperar.' },
-  { t: 'Prototipo funcional', desde: 4, hasta: 8, d: 'Construimos la parte más crítica para que la pruebes con datos reales.' },
-  { t: 'Prueba con tu equipo', desde: 9, hasta: 9, d: 'Lo usan, lo prueban y ajustamos lo que haga falta.' },
-  { t: 'Presupuesto cerrado', desde: 10, hasta: 10, d: 'Precio total, cronograma por sprints y qué incluye cada uno.' },
+// desde/hasta are working days (1..10) of one cycle
+const TAREAS_CICLO = [
+  { t: 'Planificación del hito', desde: 1, hasta: 1, d: 'Elegimos juntos qué se construye y cómo vamos a verificar que está terminado.', recibis: 'El objetivo del hito por escrito' },
+  { t: 'Construcción', desde: 2, hasta: 8, d: 'Desarrollamos y probamos. Si surge una duda, te escribimos en el momento, no al final.', recibis: 'Avances en tu entorno de pruebas' },
+  { t: 'Demo con tu equipo', desde: 9, hasta: 9, d: 'Te mostramos lo nuevo funcionando y lo prueban quienes lo van a usar.', recibis: 'Una versión para probar y opinar' },
+  { t: 'Ajustes y entrega', desde: 10, hasta: 10, d: 'Corregimos lo que viste y cerramos el hito. Pagás contra esa entrega funcionando.', recibis: 'La entrega funcional verificada' },
 ]
 
-export function CalendarioDiagnostico() {
+export function AnatomiaSprint() {
   const [ref, visto] = useEnVista<HTMLDivElement>(0.3)
   return (
     <div ref={ref} className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h3 className="text-2xl font-medium tracking-[-0.02em]">Las dos semanas, día por día</h3>
+        <div className="max-w-[58ch]">
+          <h3 className="text-2xl font-medium tracking-[-0.02em]">Anatomía de un ciclo</h3>
+          <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
+            Dividimos el proyecto en hitos. Cada ciclo de dos semanas termina en una entrega que funciona, que probás con tu equipo y contra la que pagás.
+            Después arranca el siguiente.
+          </p>
+        </div>
         <p className="font-mono text-xs text-tinta-suave">10 días hábiles</p>
       </div>
 
       <div className="mt-8 overflow-x-auto">
-        <div className="min-w-[640px]">
+        <div className="min-w-[760px]">
           {/* Day ruler */}
-          <div className="grid grid-cols-[minmax(0,13rem)_repeat(10,minmax(0,1fr))] items-end gap-x-1 border-b border-tinta/10 pb-2 font-mono text-[11px] text-tinta-suave">
+          <div className="grid grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-end gap-x-1 border-b border-tinta/10 pb-2 font-mono text-[11px] text-tinta-suave">
             <span />
             {Array.from({ length: 10 }, (_, d) => (
               <span key={d} className={`text-center tabular-nums ${d === 5 ? 'border-l border-tinta/15' : ''}`}>
@@ -135,11 +141,14 @@ export function CalendarioDiagnostico() {
           </div>
 
           <ol>
-            {TAREAS_DIAGNOSTICO.map((tarea, i) => (
-              <li key={tarea.t} className="grid grid-cols-[minmax(0,13rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/5 py-4">
+            {TAREAS_CICLO.map((tarea, i) => (
+              <li key={tarea.t} className="grid grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/5 py-4">
                 <div className="pr-4">
                   <p className="font-medium leading-snug">{tarea.t}</p>
                   <p className="mt-1 text-sm leading-snug text-tinta-suave">{tarea.d}</p>
+                  <p className="mt-2 text-sm leading-snug">
+                    <span className="font-mono text-[11px] text-tinta-suave">Recibís:</span> {tarea.recibis}
+                  </p>
                 </div>
                 <div className="relative h-9" style={{ gridColumn: `${tarea.desde + 1} / ${tarea.hasta + 2}` }}>
                   <span
@@ -147,10 +156,10 @@ export function CalendarioDiagnostico() {
                     style={{ transform: visto ? 'scaleX(1)' : 'scaleX(0)', transitionDelay: `${200 + i * 220}ms` }}
                   />
                   <span
-                    className="absolute inset-y-0 left-2.5 flex items-center font-mono text-[11px] text-papel transition-opacity duration-500"
+                    className="absolute inset-y-0 left-2 flex whitespace-nowrap items-center font-mono text-[11px] text-papel transition-opacity duration-500"
                     style={{ opacity: visto ? 1 : 0, transitionDelay: `${700 + i * 220}ms` }}
                   >
-                    {tarea.desde === tarea.hasta ? `Día ${tarea.desde}` : `${tarea.desde}–${tarea.hasta}`}
+                    {tarea.desde === tarea.hasta ? `Día ${tarea.desde}` : `Días ${tarea.desde}–${tarea.hasta}`}
                   </span>
                 </div>
               </li>
@@ -158,68 +167,6 @@ export function CalendarioDiagnostico() {
           </ol>
         </div>
       </div>
-    </div>
-  )
-}
-
-/* ───────────────────────── 03 · Anatomía de un sprint ───────────────────────── */
-
-const MOMENTOS = [
-  { t: 'Planificación', dias: [1], d: 'Elegimos juntos qué se construye en estas dos semanas.' },
-  { t: 'Construcción', dias: [2, 3, 4, 5, 6, 7, 8], d: 'Desarrollamos y probamos. Si surge una duda, te escribimos en el momento, no al final.' },
-  { t: 'Demo con tu equipo', dias: [9], d: 'Te mostramos funcionando lo nuevo, con tus datos.' },
-  { t: 'Ajustes y cierre', dias: [10], d: 'Corregimos lo que viste y preparamos el sprint siguiente.' },
-]
-
-export function AnatomiaSprint() {
-  const [ref, visto] = useEnVista<HTMLDivElement>(0.4)
-  const dia = useCiclo(10, 900, visto) + 1
-  const actual = MOMENTOS.findIndex((m) => m.dias.includes(dia))
-
-  return (
-    <div ref={ref} className="tablero-grilla mt-14 rounded-2xl p-5 text-white sm:p-8" data-revelar>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h3 className="text-2xl font-medium tracking-[-0.02em]">Anatomía de un sprint</h3>
-        <p className="font-mono text-xs tabular-nums text-white/55" aria-hidden="true">
-          {`Día ${String(dia).padStart(2, '0')} de 10`}
-        </p>
-      </div>
-
-      {/* Day strip: a marker walks through the two weeks */}
-      <div className="mt-8 grid grid-cols-10 gap-1.5" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, d) => {
-          const m = MOMENTOS.findIndex((x) => x.dias.includes(d + 1))
-          const hoy = d + 1 === dia
-          return (
-            <div
-              key={d}
-              className={`relative h-14 rounded-lg border transition-[background-color,border-color,transform] duration-500 ease-resorte ${
-                hoy ? '-translate-y-1 border-white bg-white/20' : m === 1 ? 'border-white/10 bg-white/[0.06]' : 'border-white/20 bg-white/[0.12]'
-              }`}
-            >
-              <span className="absolute left-2 top-1.5 font-mono text-[10px] tabular-nums text-white/55">{d + 1}</span>
-              {hoy && <span className="latido absolute bottom-2 left-2 size-1.5 rounded-full bg-white" />}
-            </div>
-          )
-        })}
-      </div>
-
-      <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {MOMENTOS.map((m, i) => (
-          <li
-            key={m.t}
-            className={`rounded-xl border p-4 transition-[border-color,opacity] duration-500 ${
-              actual === -1 || actual === i ? 'border-white/40 opacity-100' : 'border-white/10 opacity-55'
-            }`}
-          >
-            <p className="font-mono text-[11px] tabular-nums text-white/55">
-              {m.dias.length > 1 ? `Días ${m.dias[0]}–${m.dias[m.dias.length - 1]}` : `Día ${m.dias[0]}`}
-            </p>
-            <p className="mt-1.5 font-medium">{m.t}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/70">{m.d}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   )
 }
