@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./fuentes.css";
+/* Carpetas de referencia: no generar clases a partir de ellas */
+@source not "../referencias";
+@source not "../secciones-landing-gepi-master";
+@source not "../LogoGepi";
 
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -16,7 +20,6 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Neutral default. The style explorer overrides these variables on <html> to preview palettes and fonts. */
 @theme {
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
@@ -30,6 +33,7 @@
   --color-nodo-activo: color-mix(in srgb, var(--color-tablero) 85%, white);
   /* Signal: the information travelling between phases */
   --color-senal: #f5c84b;
+  --color-senal-oscura: #87640e; /* ámbar legible sobre fondo claro */
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-resorte: cubic-bezier(0.34, 1.45, 0.64, 1);
 }

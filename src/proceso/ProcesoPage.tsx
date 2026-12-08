@@ -5,7 +5,6 @@ import { PreviewFase } from '../components/comoTrabajamos/PreviewFase'
 import { useRevelar } from './hooks'
 import { AnatomiaSprint, PreguntasEntrevista, TraspasoPropiedad } from './ModulosFases'
 import { DesgloseDiseno } from './DesgloseDiseno'
-import ExploradorEstilo from '../components/ExploradorEstilo'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
 import { Logo, Sello } from '../components/Logo'
 
@@ -109,7 +108,7 @@ function Encabezado() {
         <a href="/" aria-label="GEPI Software, ir al inicio">
           <Logo alto={64} className="text-tinta" />
         </a>
-        <a href="/" className="group inline-flex items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta">
+        <a href="/#como-trabajamos" className="group inline-flex items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta">
           <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
           Volver al inicio
         </a>
@@ -265,7 +264,7 @@ function Cierre() {
             Agendar la reunión
             <Flecha className="size-4 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
           </a>
-          <a href="/" className="inline-flex items-center rounded-full border border-papel/25 px-6 py-3.5 font-medium transition-colors hover:border-papel/60">
+          <a href="/#como-trabajamos" className="inline-flex items-center rounded-full border border-papel/25 px-6 py-3.5 font-medium transition-colors hover:border-papel/60">
             Volver al inicio
           </a>
         </div>
@@ -299,7 +298,6 @@ export default function ProcesoPage() {
           <span>© {new Date().getFullYear()} GEPI Software</span>
         </div>
       </footer>
-      <ExploradorEstilo />
     </>
   )
 }

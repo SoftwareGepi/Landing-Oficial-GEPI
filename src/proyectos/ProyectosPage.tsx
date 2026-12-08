@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Flecha } from '../components/comoTrabajamos/partes'
-import ExploradorEstilo from '../components/ExploradorEstilo'
 import { Logo, Sello } from '../components/Logo'
 import { PROYECTOS } from '../components/proyectos/datos'
 import BibliotecaCarriles from './BibliotecaCarriles'
@@ -25,7 +24,7 @@ export default function ProyectosPage() {
           <a href="/" aria-label="GEPI Software, ir al inicio">
             <Logo alto={64} className="text-tinta" />
           </a>
-          <a href="/" className="group hidden items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta sm:inline-flex">
+          <a href="/#proyectos" className="group hidden items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta sm:inline-flex">
             <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
             Volver al inicio
           </a>
@@ -75,13 +74,12 @@ export default function ProyectosPage() {
             <Logo alto={64} className="text-tinta" />
             <p className="max-w-[48ch] text-lg text-tinta-suave text-pretty">En todos los casos, el código y los sistemas terminan siendo 100% tuyos.</p>
           </div>
-          <a href="/" className="group inline-flex items-center gap-2 self-start text-tinta-suave transition-colors hover:text-tinta">
+          <a href="/#proyectos" className="group inline-flex items-center gap-2 self-start text-tinta-suave transition-colors hover:text-tinta">
             <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
             Volver al inicio
           </a>
         </div>
       </footer>
-      <ExploradorEstilo />
     </>
   )
 }
