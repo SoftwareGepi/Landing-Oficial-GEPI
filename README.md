@@ -1,8 +1,8 @@
-# Landing GEPI Software
+# Landing oficial de GEPI Software
 
 Sitio web de **GEPI Software**, firma de ingeniería de sistemas formada por estudiantes avanzados de Ingeniería en Sistemas de Información de la UNViMe (Villa Mercedes). Transformamos operaciones manuales (Excel/WhatsApp) en sistemas propios, y el cliente se queda con el 100 % del código.
 
-Este repositorio es la landing completa.
+Este repositorio es la **landing oficial**. Tiene, en orden: una intro animada, el inicio con la G en 3D, servicios, cómo trabajamos, proyectos, precios, equipo y contacto, más una página con el detalle del proceso y otra con la biblioteca de proyectos.
 
 ## Stack
 
@@ -13,6 +13,8 @@ React 19 + TypeScript, Vite 7 (tres páginas, sin router) y Tailwind CSS 4.
 Requiere Node.js 20 o superior.
 
 ```bash
+git clone https://github.com/MarcoBarzola22/Landing-Oficial-GEPI.git
+cd Landing-Oficial-GEPI
 npm install
 npm run dev       # servidor de desarrollo (http://localhost:5173)
 npm run build     # revisa tipos (tsc) y genera /dist
