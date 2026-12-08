@@ -1,6 +1,6 @@
 import { Sello } from '../Logo'
 import { GepiMark } from './GepiMark'
-import { FASES, type Fase } from './fases'
+import { FASES } from './fases'
 
 export function Encabezado({ id }: { id: string }) {
   return (
@@ -20,19 +20,19 @@ export function Encabezado({ id }: { id: string }) {
  * Explanation of the active phase. All phases share one grid cell so the
  * block keeps the height of the longest text and the CTA never jumps.
  */
-export function DetalleFase({ activa, anunciar, fases = FASES }: { activa: number; anunciar: boolean; fases?: Fase[] }) {
+export function DetalleFase({ activa, anunciar }: { activa: number; anunciar: boolean }) {
   return (
     <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
       {/* Announce only after a manual pick, not on every auto-advance */}
       <div className="grid" aria-live={anunciar ? 'polite' : 'off'}>
-        {fases.map((f, i) => (
+        {FASES.map((f, i) => (
           <div
             key={f.numero}
             aria-hidden={i !== activa}
             className={`col-start-1 row-start-1 ${i === activa ? 'fase-entra' : 'invisible'}`}
           >
             <p className="font-mono text-sm text-tinta-suave tabular-nums">
-              Fase {f.numero} <span className="opacity-60">/ 0{fases.length}</span>
+              Fase {f.numero} <span className="opacity-60">/ 0{FASES.length}</span>
               <span className="mx-2 opacity-40">·</span>
               {f.meta}
             </p>

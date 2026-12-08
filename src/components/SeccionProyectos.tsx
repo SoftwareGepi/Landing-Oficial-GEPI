@@ -4,11 +4,11 @@ import { DESTACADOS } from './proyectos/datos'
 import { CtaBiblioteca, EncabezadoProyectos, Etiquetas, Flujo, VistaDemo } from './proyectos/partes'
 
 /**
- * V3 · Expediente en scroll: un escenario fijo a la izquierda (demo + arquitectura) que cambia
+ * Expediente en scroll: un escenario fijo a la izquierda (demo + arquitectura) que cambia
  * a medida que se lee cada capítulo a la derecha. Cada capítulo es un antes → después editorial.
  * En móvil no hay escenario fijo: cada capítulo trae su propia demo.
  */
-export default function ProyectosV3() {
+export default function SeccionProyectos() {
   const [activo, setActivo] = useState(0)
   const capitulos = useRef<(HTMLElement | null)[]>([])
 
@@ -25,9 +25,9 @@ export default function ProyectosV3() {
   const p = DESTACADOS[activo]
 
   return (
-    <section aria-labelledby="proyectos-v3" className="px-5 py-24 sm:px-8 lg:py-32">
+    <section id="proyectos" aria-labelledby="proyectos-titulo" className="px-5 py-24 sm:px-8 lg:py-32">
       <div className="mx-auto max-w-[1440px]">
-        <EncabezadoProyectos id="proyectos-v3" />
+        <EncabezadoProyectos id="proyectos-titulo" />
 
         <div className="mt-16 grid gap-x-16 lg:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           {/* Escenario fijo (lg+) */}

@@ -11,8 +11,6 @@ export type Fundador = {
   foto: string
 }
 
-export const FOTO_GRUPAL = ['/equipo/f01.jpg', '/equipo/f02.jpg', '/equipo/f03.jpg']
-
 export const FUNDADORES: Fundador[] = [
   {
     numero: '01',
@@ -67,18 +65,15 @@ export function EncabezadoEquipo({ id }: { id: string }) {
 }
 
 /**
- * Retrato B/N. Con `src` (o `fotos` para el grupal) muestra la foto; sin ella, el marcador.
+ * Retrato B/N. Con `src` muestra la foto; sin ella, el marcador.
  * shortcut: las fotos de /equipo son de prueba (pravatar.cc); reemplazar por las reales con el mismo nombre.
  */
-export function Retrato({ etiqueta, src, fotos, color = false, posicion = '50% 30%', className = '' }: { etiqueta: string; src?: string; fotos?: string[]; color?: boolean; posicion?: string; className?: string }) {
-  const imgs = fotos ?? (src ? [src] : [])
-  if (imgs.length) {
+export function Retrato({ etiqueta, src, color = false, className = '' }: { etiqueta: string; src?: string; color?: boolean; className?: string }) {
+  if (src) {
     return (
       // En color se baja un poco la saturación para que fotos de distinto origen se vean como una misma sesión
       <div role="img" aria-label={etiqueta} className={`relative flex overflow-hidden bg-tablero transition-[filter] duration-500 ${color ? 'saturate-[.55] contrast-[1.04]' : 'grayscale'} ${className}`}>
-        {imgs.map((s) => (
-          <img key={s} src={s} alt="" loading="lazy" style={{ objectPosition: posicion }} className="h-full min-w-0 flex-1 object-cover" />
-        ))}
+        <img src={src} alt="" loading="lazy" style={{ objectPosition: '50% 30%' }} className="h-full min-w-0 flex-1 object-cover" />
       </div>
     )
   }

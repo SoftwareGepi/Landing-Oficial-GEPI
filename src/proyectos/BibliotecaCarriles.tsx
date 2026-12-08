@@ -65,8 +65,8 @@ function Carril({ titulo, bajada, items }: { titulo: string; bajada: string; ite
   )
 }
 
-/** Biblioteca V2 · Carriles horizontales: un carril por tipo, con flechas y encaje al deslizar. Más proyectos = carril más largo, página igual de corta. */
-export default function BibliotecaV2({ visibles }: { visibles: Proyecto[] }) {
+/** Carriles horizontales: un carril por tipo, con flechas y encaje al deslizar. Más proyectos = carril más largo, página igual de corta. */
+export default function BibliotecaCarriles({ visibles }: { visibles: Proyecto[] }) {
   return (
     <div>
       {agrupar(visibles).map((g) => (

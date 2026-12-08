@@ -3,14 +3,8 @@ import { Flecha } from '../components/comoTrabajamos/partes'
 import ExploradorEstilo from '../components/ExploradorEstilo'
 import { Logo, Sello } from '../components/Logo'
 import { PROYECTOS } from '../components/proyectos/datos'
-import BibliotecaV1 from './BibliotecaV1'
-import BibliotecaV2 from './BibliotecaV2'
+import BibliotecaCarriles from './BibliotecaCarriles'
 import type { Filtro, Origen } from './comun'
-
-const VERSIONES = [
-  { id: 'v1', nombre: 'Índice + ficha', Vista: BibliotecaV1 },
-  { id: 'v2', nombre: 'Carriles', Vista: BibliotecaV2 },
-]
 
 const cuenta = (o: Origen) => PROYECTOS.filter((p) => p.origen === o).length
 
@@ -22,8 +16,6 @@ const FILTROS: { id: Filtro; nombre: string; n: number }[] = [
 
 export default function ProyectosPage() {
   const [filtro, setFiltro] = useState<Filtro>('todos')
-  const [version, setVersion] = useState(() => VERSIONES.find((v) => `#${v.id}` === location.hash)?.id ?? 'v1')
-  const { Vista } = VERSIONES.find((v) => v.id === version)!
   const visibles = useMemo(() => PROYECTOS.filter((p) => filtro === 'todos' || p.origen === filtro), [filtro])
 
   return (
@@ -33,23 +25,6 @@ export default function ProyectosPage() {
           <a href="/" aria-label="GEPI Software, ir al inicio">
             <Logo alto={64} className="text-tinta" />
           </a>
-          {/* Selector solo para la presentación al equipo; no forma parte de la página final */}
-          <nav aria-label="Versión de la biblioteca" className="sin-barra flex min-w-0 gap-1 overflow-x-auto rounded-full border border-tinta/10 p-1 text-sm">
-            {VERSIONES.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                aria-pressed={version === v.id}
-                onClick={() => {
-                  setVersion(v.id)
-                  history.replaceState(null, '', `#${v.id}`)
-                }}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1 transition-colors ${version === v.id ? 'bg-tinta text-papel' : 'text-tinta-suave hover:text-tinta'}`}
-              >
-                {v.nombre}
-              </button>
-            ))}
-          </nav>
           <a href="/" className="group hidden items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta sm:inline-flex">
             <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
             Volver al inicio
@@ -89,7 +64,7 @@ export default function ProyectosPage() {
 
         <section className="px-5 py-12 sm:px-8 lg:py-16">
           <div className="mx-auto max-w-[1200px]">
-            <Vista key={`${version}-${filtro}`} visibles={visibles} />
+            <BibliotecaCarriles key={filtro} visibles={visibles} />
           </div>
         </section>
       </main>

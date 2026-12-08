@@ -3,16 +3,16 @@ import { GepiMark } from './comoTrabajamos/GepiMark'
 import { EncabezadoEquipo, Enlaces, Etiquetas, FUNDADORES, Retrato } from './equipo/partes'
 
 /**
- * V4 · Paneles que se expanden: la elegida crece y muestra foto, resumen y sus propios enlaces;
+ * Paneles que se expanden: la elegida crece y muestra foto, resumen y sus propios enlaces;
  * las otras quedan como tiras con la foto a pleno y el nombre encima. Clic en una tira la abre.
  */
-export default function EquipoV4() {
+export default function SeccionEquipo() {
   const [activo, setActivo] = useState(0)
 
   return (
-    <section aria-labelledby="equipo-v4" className="px-5 py-24 sm:px-8 lg:py-32">
+    <section id="equipo" aria-labelledby="equipo-titulo" className="px-5 py-24 sm:px-8 lg:py-32">
       <div className="mx-auto max-w-[1440px]">
-        <EncabezadoEquipo id="equipo-v4" />
+        <EncabezadoEquipo id="equipo-titulo" />
 
         <div className="mt-16 flex flex-col gap-3 md:h-[30rem] md:flex-row lg:mt-20">
           {FUNDADORES.map((f, i) => {

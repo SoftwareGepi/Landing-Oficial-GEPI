@@ -61,7 +61,7 @@ function Senal({ d, ms, largoPx }: { d: string; ms: number; largoPx: number }) {
   )
 }
 
-export default function ComoTrabajamosV1() {
+export default function SeccionComoTrabajamos() {
   const lienzo = useRef<HTMLDivElement>(null)
   const plano = usePlano(lienzo)
 
@@ -84,9 +84,9 @@ export default function ComoTrabajamosV1() {
   const largoRuta = useMemo(() => (rutas[ruta] ? largo(rutas[ruta]) : 1), [rutas, ruta])
 
   return (
-    <section ref={ref} aria-labelledby="como-trabajamos-v1" className="px-5 py-24 sm:px-8 lg:py-32">
+    <section ref={ref} id="como-trabajamos" aria-labelledby="como-trabajamos-titulo" className="px-5 py-24 sm:px-8 lg:py-32">
       <div className="mx-auto grid max-w-[1440px] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,34fr)_minmax(0,66fr)] lg:grid-rows-[auto_1fr]">
-        <Encabezado id="como-trabajamos-v1" />
+        <Encabezado id="como-trabajamos-titulo" />
         <DetalleFase activa={mostrada} anunciar={pausado} />
 
         <div className="tablero-grilla relative overflow-hidden rounded-2xl text-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)] lg:col-start-2 lg:row-span-2 lg:row-start-1">

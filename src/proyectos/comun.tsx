@@ -21,15 +21,6 @@ export const GRUPOS: { origen: Origen; titulo: string; bajada: string }[] = [
 export const agrupar = (visibles: Proyecto[]) =>
   GRUPOS.map((g) => ({ ...g, items: visibles.filter((p) => p.origen === g.origen) })).filter((g) => g.items.length > 0)
 
-export function Insignia({ origen, className = '' }: { origen: Origen; className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-current/25 px-2.5 py-0.5 font-mono text-[11px] ${className}`}>
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${origen === 'lab' ? 'bg-senal outline outline-1 outline-current/30' : 'bg-current'}`} />
-      {origen === 'lab' ? 'Prototipo · Laboratorio GEPI' : 'En producción'}
-    </span>
-  )
-}
-
 /** Edge fade for a scroller that hides its bar: fades only on the sides that still have content beyond them. */
 export function useBordes(ref: RefObject<HTMLElement | null>, eje: 'x' | 'y'): CSSProperties {
   const [b, setB] = useState({ ini: false, fin: false })

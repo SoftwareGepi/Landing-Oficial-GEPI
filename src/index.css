@@ -73,13 +73,7 @@ html { font-synthesis: none; transition: background-color 400ms ease, color 400m
 @keyframes flujo { to { stroke-dashoffset: -24; } }
 .flujo { stroke-dasharray: 3 9; animation: flujo 1.4s linear infinite; }
 
-/* V2 progress connector: fills over the auto-advance interval */
 @keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes llenar-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-.llenado { transform-origin: top; animation: llenar-y linear both; }
-@media (min-width: 48rem) {
-  .llenado { transform-origin: left; animation-name: llenar; }
-}
 
 @keyframes latido {
   0%, 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.35); }
@@ -112,31 +106,12 @@ html { font-synthesis: none; transition: background-color 400ms ease, color 400m
 .trazo-senal { stroke: var(--color-senal); fill: none; }
 
 
-/* Ambient flow on lit straight connectors (V2), the counterpart of V1's dashed wires */
 @keyframes flujo-x { to { background-position: 12px 0; } }
-@keyframes flujo-y { to { background-position: 0 12px; } }
-.flujo-lineal {
-  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
-  animation: flujo-y 0.9s linear infinite;
-}
-@media (min-width: 48rem) {
-  .flujo-lineal {
-    background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
-    animation-name: flujo-x;
-  }
-}
 
 /* Horizontal signal connector (/proyectos architecture strips), independent of breakpoint */
 .flujo-h {
   background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.85) 0 3px, transparent 3px 12px);
   animation: flujo-x 0.9s linear infinite;
-}
-
-/* Reveal-on-hover layer. Without hover capability (touch) it stays visible. */
-.revela { transition: transform 500ms var(--ease-salida); }
-@media (hover: hover) {
-  .revela { transform: translateY(101%); }
-  .group:hover .revela, .group:focus-within .revela { transform: none; }
 }
 
 /* Arrival: ring on the receiving port + soft white flash on the card */
