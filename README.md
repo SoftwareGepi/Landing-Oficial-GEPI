@@ -1,3 +1,5 @@
+![GEPI Software](LogoGepi/redes/portadas/x-twitter-oscuro.png)
+
 # Landing oficial de GEPI Software
 
 Sitio web de **GEPI Software**, firma de ingeniería de sistemas formada por estudiantes avanzados de Ingeniería en Sistemas de Información de la UNViMe (Villa Mercedes). Transformamos operaciones manuales (Excel/WhatsApp) en sistemas propios, y el cliente se queda con el 100 % del código.
