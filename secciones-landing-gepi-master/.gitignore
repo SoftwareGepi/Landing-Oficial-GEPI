@@ -1,0 +1,52 @@
+# Dependencias y artefactos de build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.tmp-standalone-build/
+*.tsbuildinfo
+
+# Demos autocontenidas generadas para compartir
+demo-*.html
+
+# Logs y caches locales
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local
+
+# Editores y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas locales de asistentes IA y herramientas
+.agent/
+.agents/
+.antigravity/
+.claude/
+.cursor/
+.gemini/
+
+# Impeccable: mantener config compartida (.impeccable/config.json) e ignorar runtime local
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md

@@ -1,0 +1,50 @@
+:root {
+  /* Surface & Ink — Light Polarity (Section 3: #problema) */
+  --color-paper: 247 247 245; /* #F7F7F5 */
+  --color-paper-alt: 239 239 235; /* #EFEFEB */
+  --color-ink-primary: 20 20 19; /* #141413 */
+  --color-ink-secondary: 87 86 81; /* #575651 */
+  --color-hairline-light: 220 220 214; /* #DCDCD6 */
+  --color-accent-light: 18 58 99; /* #123A63 */
+  --color-on-accent: 247 247 245; /* #F7F7F5 */
+
+  /* Surface & Ink — Dark Polarity (Section 4: #servicios) */
+  --color-carbon: 20 20 19; /* #141413 */
+  --color-carbon-elevated: 28 28 26; /* #1C1C1A */
+  --color-ink-on-dark: 247 247 245; /* #F7F7F5 */
+  --color-ink-on-dark-muted: 163 162 155; /* #A3A29B */
+  --color-hairline-dark: 46 46 43; /* #2E2E2B */
+  --color-accent-dark: 169 193 218; /* #A9C1DA */
+
+  /* Typography */
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Differentiated Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Spacing Rhythm (8px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --space-2xl: 96px;
+
+  /* Geometric Signature (45-degree bottom-right chamfer echoing GEPI isotipo) & Mechanical Physics */
+  --clip-bevel-45: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+  --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-accordion: 320ms;
+  --duration-reveal: 480ms;
+}
