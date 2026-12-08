@@ -14,20 +14,20 @@ export default function SeccionEquipo() {
       <div className="mx-auto max-w-[1440px]">
         <EncabezadoEquipo id="equipo-titulo" />
 
-        <div className="mt-16 flex flex-col gap-3 md:h-[30rem] md:flex-row lg:mt-20">
+        <div className="mt-16 flex flex-col gap-3 lg:h-[30rem] lg:flex-row lg:mt-20">
           {FUNDADORES.map((f, i) => {
             const es = activo === i
             return (
               <article
                 key={f.numero}
                 aria-label={`Fundador ${f.numero}: ${f.rol}`}
-                className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border transition-[flex-grow,border-color] duration-700 ease-salida md:basis-0 lg:flex-row ${
-                  es ? 'border-tinta md:grow-[3]' : 'border-tinta/15 md:grow'
+                className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border transition-[flex-grow,border-color] duration-700 ease-salida lg:basis-0 lg:flex-row ${
+                  es ? 'border-tinta lg:grow-[3]' : 'border-tinta/15 lg:grow'
                 }`}
               >
                 {/* Foto: ocupa todo el panel cuando está cerrado y un 40% cuando está abierto */}
-                <div className={`relative transition-[width] duration-700 ease-salida ${es ? 'h-64 shrink-0 md:h-56 lg:h-auto lg:w-2/5' : 'h-56 w-full md:h-full'}`}>
-                  <Retrato etiqueta={`Retrato · Fundador ${f.numero}`} src={f.foto} color={es} className="absolute inset-0" />
+                <div className={`relative transition-[width] duration-700 ease-salida ${es ? 'h-64 shrink-0 md:h-96 lg:h-auto lg:w-2/5' : 'h-56 w-full md:h-72 lg:h-full'}`}>
+                  <Retrato etiqueta={`Retrato · Fundador ${f.numero}`} src={f.foto} color={es} className="!absolute inset-0" />
                   <div aria-hidden="true" className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-tablero/90 to-transparent p-4 pt-16 text-white transition-opacity duration-500 ${es ? 'opacity-0' : 'opacity-100'}`}>
                     <p className="flex items-center gap-2 font-mono text-xs text-white/70">
                       <GepiMark className="size-6 text-white" />

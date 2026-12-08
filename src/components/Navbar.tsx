@@ -15,9 +15,9 @@ export default function Navbar() {
   const [actual, setActual] = useState('inicio')
   useEffect(() => {
     // La sección que cruza el medio de la pantalla
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActual(e.target.id === 'problema' ? 'inicio' : e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    // "problema" y "contacto" no tienen enlace propio en el menú
-    ;[...SECCIONES.map((s) => s.id), 'problema', 'contacto'].forEach((id) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActual(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    // "contacto" no tiene enlace propio en el menú
+    ;[...SECCIONES.map((s) => s.id), 'contacto'].forEach((id) => {
       const el = document.getElementById(id)
       if (el) io.observe(el)
     })

@@ -90,10 +90,10 @@ export function Retrato({ etiqueta, src, color = false, className = '' }: { etiq
 
 export function Enlaces({ className = '' }: { className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-4 ${className}`}>
       {ENLACES.map((e) => (
         <li key={e.nombre}>
-          <a href={e.href} target="_blank" rel="noopener noreferrer" className="group/e inline-flex items-center gap-1 font-mono text-xs underline decoration-current/25 underline-offset-4 transition-colors hover:decoration-current">
+          <a href={e.href} target="_blank" rel="noopener noreferrer" className="group/e inline-flex min-h-9 items-center gap-1 font-mono text-xs underline decoration-current/25 underline-offset-4 transition-colors hover:decoration-current">
             {e.nombre}
             <span aria-hidden="true" className="transition-transform duration-300 ease-salida group-hover/e:-translate-y-px group-hover/e:translate-x-px">↗</span>
           </a>

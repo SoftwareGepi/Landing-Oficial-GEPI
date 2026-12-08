@@ -3,7 +3,7 @@ import { GepiMark } from '../comoTrabajamos/GepiMark'
 import { montarEscena } from './escena'
 import './inicio.css'
 
-/** Inicio: plano técnico, isotipo 3D que se abre en capas con el scroll, y la intro con la llave inglesa. */
+/** Inicio: plano técnico, isotipo 3D que se abre en capas con el mouse o al tocarlo, y la intro con la llave inglesa. */
 export default function SeccionInicio() {
   const raiz = useRef<HTMLDivElement>(null)
   useEffect(() => montarEscena(raiz.current!), [])
@@ -54,7 +54,7 @@ export default function SeccionInicio() {
           <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <h1 id="hero-title" tabIndex={-1}><strong>Software a medida</strong> <span>para conectar, automatizar</span> <span>y mejorar tu negocio.</span></h1>
-          <p>Diseñamos sistemas de gestión, aplicaciones web e integraciones adaptadas a los procesos de tu empresa.</p>
+          <p>Automatizamos tareas, conectamos los sistemas que ya usás y desarrollamos software a medida para tu empresa.</p>
           <a className="cta-inicio" href="#contacto">Hablemos de tu proyecto</a>
         </div>
 
@@ -107,17 +107,11 @@ export default function SeccionInicio() {
               </div>
             </div>
             <figcaption className="scene-caption">
-              <h2 id="hero-proceso" className="visually-hidden" tabIndex={-1}>Proceso</h2>
-              <ol className="steps" aria-label="Capas del software" hidden>
-                <li><button type="button" aria-pressed="false" aria-controls="capa-interfaz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.8" r="2.8" /><circle cx="4.2" cy="18.5" r="2.8" /><circle cx="19.8" cy="18.5" r="2.8" /><path d="M10.6 7.4 5.8 16m7.6-8.6 4.8 8.6" /></svg><span>Conectar</span></button></li>
-                <li><button type="button" aria-pressed="false" aria-controls="capa-automatizacion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.4 2-.6 2.6-1.5.9-2.6-.8L2.4 8.6l2.1 1.9v2.1l-2.1 2 2.3 3.9 2.6-.7 1.5.9.6 2.5h5.2l.6-2.5 1.5-.9 2.6.7 2.3-3.9-2.1-2v-2.1l2.1-1.9-2.3-3.9-2.6.8-1.5-.9-.6-2.6Z" /><circle cx="12" cy="11.6" r="3.4" /></svg><span>Automatizar</span></button></li>
-                <li><button type="button" aria-pressed="false" aria-controls="capa-integraciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17h4v5H3zm7-5h4v10h-4zm7-5h4v15h-4zM3 13l7-5 5-1 6-5" /></svg><span>Optimizar</span></button></li>
-                <li><button type="button" aria-pressed="false" aria-controls="capa-operacion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 8 10-6 10 6-10 6-10-6zm0 5 10 6 10-6M2 18l10 6 10-6" /></svg><span>Evolucionar</span></button></li>
-              </ol>
+              <h2 id="hero-proceso" className="visually-hidden" tabIndex={-1}>Capas del software</h2>
               <div className="outcome" hidden>
                 <p>Todo conectado.</p>
-                <a className="outcome-link" href="#contacto">Hablemos de tu proyecto</a>
               </div>
+              <p className="ayuda" hidden></p>
             </figcaption>
           </figure>
         </div>

@@ -224,7 +224,7 @@ export function DesgloseDiseno() {
               )
             })}
           </ol>
-          <button type="button" onClick={alternar} className="mt-4 font-mono text-xs text-white/55 underline-offset-4 hover:text-white hover:underline">
+          <button type="button" onClick={alternar} className="mt-2 min-h-10 font-mono text-xs text-white/55 underline-offset-4 hover:text-white hover:underline">
             {pausado ? 'Reproducir automáticamente' : 'Pausar'}
           </button>
         </div>

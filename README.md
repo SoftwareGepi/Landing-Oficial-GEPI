@@ -19,7 +19,38 @@ npm run build     # revisa tipos (tsc) y genera /dist
 npm run preview   # sirve el build generado
 ```
 
-Si el sistema operativo tiene desactivadas las animaciones (en Windows: *Configuración > Accesibilidad > Efectos visuales*), la intro y el scroll animado del inicio se saltean a propósito.
+Si el sistema operativo tiene desactivadas las animaciones (en Windows: *Configuración > Accesibilidad > Efectos visuales*), la intro se saltea y las capas del inicio cambian sin transición, a propósito.
+
+### Probarlo en el celular
+
+La PC y el celular tienen que estar en **la misma red wifi**.
+
+1. En la carpeta del proyecto, correr **un solo comando** (reemplaza a `npm run dev`, no hacen falta los dos):
+
+   ```bash
+   npm run dev -- --host
+   ```
+
+2. La terminal muestra dos direcciones:
+
+   ```
+   ➜  Local:   http://localhost:5173/
+   ➜  Network: http://192.168.1.25:5173/
+   ```
+
+3. En el navegador del celular, escribir la dirección **Network** completa, con el puerto. La de arriba es un ejemplo: usar la que muestre tu terminal.
+
+Si no carga:
+
+- Cuando Windows pregunte por el firewall, permitir Node.js en **redes privadas**. Si el aviso no aparece, buscar "Permitir una aplicación a través del Firewall".
+- Revisar que el wifi de la PC esté marcado como red privada y que el celular no esté usando datos móviles.
+- Algunas redes de invitados o de instituciones no dejan que los equipos se vean entre sí; probar con otra red.
+
+El servidor se corta con `Ctrl + C`.
+
+### El inicio
+
+La G queda ajustada y se abre en capas: en computadora, pasando el mouse (la altura elige la capa); en celular y tablet, tocándola (cada toque pasa a la siguiente); con teclado, con Enter.
 
 ## Páginas
 
@@ -34,8 +65,7 @@ Si el sistema operativo tiene desactivadas las animaciones (en Windows: *Configu
 | Componente (`src/components/`) | Ancla | Origen |
 |---|---|---|
 | `inicio/SeccionInicio` | `#inicio` | `referencias/GEPI-Demo-2-V2-…` + intro "llave inglesa" de `LogoGepi` |
-| `SeccionProblema` | `#problema` | `secciones-landing-gepi-master` |
-| `SeccionServicios` | `#servicios` | `secciones-landing-gepi-master` |
+| `SeccionServicios` (datos en `datosServicios.ts`) | `#servicios` | une Problema y Servicios de `secciones-landing-gepi-master` |
 | `SeccionComoTrabajamos` | `#como-trabajamos` | propio |
 | `SeccionProyectos` | `#proyectos` | propio |
 | `SeccionPrecios` (datos en `datosPrecios.ts`) | `#precios` | `referencias/GEPI-Inversion-Editorial-V5.html` |
@@ -54,8 +84,9 @@ Las carpetas `referencias/` y `secciones-landing-gepi-master/` son respaldo: la 
 ## Pendientes antes de publicar
 
 - **Canal de contacto:** definir `CANAL` en `src/components/SeccionContacto.tsx` (hoy muestra un aviso visible).
-- **Precios:** los importes de `src/components/datosPrecios.ts` son ficticios.
-- **Modalidades de contratación:** falta validarlas (revisar que "Servicio administrado" no contradiga "el código es 100% tuyo").
+- **Precios (decidir en equipo):** en `src/components/datosPrecios.ts` los importes, rangos, alcances y el "No incluye" de cada servicio son de ejemplo. El aviso de la página queda hasta definirlos.
+- **Modalidades de contratación (decidir entre todo el equipo):**
+  - ¿"Compra definitiva" incluye algún mantenimiento? Hoy la página dice que no.
+  - En "Servicio administrado", ¿de quién es el código? Hoy dice "Se define en la propuesta", y el resto del sitio promete que es 100% del cliente.
 - Fotos del equipo (`public/equipo/`) y enlaces de cada fundador (`ENLACES` en `src/components/equipo/partes.tsx`): son de prueba.
-- Cifras de la sección Problema: son ilustrativas.
 - Validar con quien diseñó el logo el refuerzo de trazo en SOFTWARE (`src/components/Logo.tsx`).

@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import SeccionInicio from './components/inicio/SeccionInicio'
-import { ProblemSection } from './components/SeccionProblema'
-import { ServicesSection } from './components/SeccionServicios'
+import SeccionServicios from './components/SeccionServicios'
 import SeccionComoTrabajamos from './components/SeccionComoTrabajamos'
 import SeccionProyectos from './components/SeccionProyectos'
 import SeccionPrecios from './components/SeccionPrecios'
@@ -24,8 +23,7 @@ export default function App() {
       <Navbar />
       <main>
         <SeccionInicio />
-        <ProblemSection />
-        <ServicesSection />
+        <SeccionServicios />
         <SeccionComoTrabajamos />
         <SeccionProyectos />
         <SeccionPrecios />

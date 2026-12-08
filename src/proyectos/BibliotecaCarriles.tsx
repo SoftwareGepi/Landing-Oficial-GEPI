@@ -11,7 +11,7 @@ function Carril({ titulo, bajada, items }: { titulo: string; bajada: string; ite
 
   return (
     <section aria-label={titulo} className="mt-14 first:mt-0">
-      <div className="flex items-end justify-between gap-6">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <div className="max-w-[60ch]">
           <p className="font-mono text-xs tabular-nums text-tinta-suave">{String(items.length).padStart(2, '0')} {items.length === 1 ? 'proyecto' : 'proyectos'}</p>
           <h2 className="mt-2 text-[calc(clamp(1.75rem,3vw,2.5rem)*var(--escala-display,1))] leading-none font-medium tracking-[-0.03em]">{titulo}</h2>

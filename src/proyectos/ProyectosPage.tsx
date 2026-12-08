@@ -21,10 +21,10 @@ export default function ProyectosPage() {
     <>
       <header className="sticky top-0 z-30 border-b border-tinta/[0.07] bg-papel/90 px-5 backdrop-blur-md sm:px-8">
         <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4">
-          <a href="/" aria-label="GEPI Software, ir al inicio">
+          <a href="/#proyectos" aria-label="GEPI Software, volver a la página principal">
             <Logo alto={64} className="text-tinta" />
           </a>
-          <a href="/#proyectos" className="group hidden items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta sm:inline-flex">
+          <a href="/#proyectos" className="group hidden min-h-10 items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta sm:inline-flex">
             <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
             Volver al inicio
           </a>
@@ -74,7 +74,7 @@ export default function ProyectosPage() {
             <Logo alto={64} className="text-tinta" />
             <p className="max-w-[48ch] text-lg text-tinta-suave text-pretty">En todos los casos, el código y los sistemas terminan siendo 100% tuyos.</p>
           </div>
-          <a href="/#proyectos" className="group inline-flex items-center gap-2 self-start text-tinta-suave transition-colors hover:text-tinta">
+          <a href="/#proyectos" className="group inline-flex min-h-10 items-center gap-2 self-start text-tinta-suave transition-colors hover:text-tinta">
             <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
             Volver al inicio
           </a>

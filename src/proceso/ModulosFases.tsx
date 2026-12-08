@@ -37,7 +37,7 @@ export function PreguntasEntrevista() {
           </p>
         </div>
 
-        <div className="relative inline-grid grid-cols-2 rounded-full bg-tinta/[0.06] p-1 text-sm" aria-label="Tipo de pregunta">
+        <div className="relative inline-grid shrink-0 grid-cols-2 whitespace-nowrap rounded-full bg-tinta/[0.06] p-1 text-sm" aria-label="Tipo de pregunta">
           <span
             aria-hidden="true"
             className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-tinta transition-transform duration-500 ease-resorte"
@@ -126,10 +126,11 @@ export function AnatomiaSprint() {
         <p className="font-mono text-xs text-tinta-suave">10 días hábiles</p>
       </div>
 
+      <p className="mt-4 font-mono text-[11px] text-tinta-suave sm:hidden">Deslizá el calendario para ver las dos semanas →</p>
       <div className="mt-8 overflow-x-auto">
-        <div className="min-w-[760px]">
+        <div className="min-w-[560px]">
           {/* Day ruler */}
-          <div className="grid grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-end gap-x-1 border-b border-tinta/10 pb-2 font-mono text-[11px] text-tinta-suave">
+          <div className="grid grid-cols-[minmax(0,11rem)_repeat(10,minmax(0,1fr))] lg:grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-end gap-x-1 border-b border-tinta/10 pb-2 font-mono text-[11px] text-tinta-suave">
             <span />
             {Array.from({ length: 10 }, (_, d) => (
               <span key={d} className={`text-center tabular-nums ${d === 5 ? 'border-l border-tinta/15' : ''}`}>
@@ -142,7 +143,7 @@ export function AnatomiaSprint() {
 
           <ol>
             {TAREAS_CICLO.map((tarea, i) => (
-              <li key={tarea.t} className="grid grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/5 py-4">
+              <li key={tarea.t} className="grid grid-cols-[minmax(0,11rem)_repeat(10,minmax(0,1fr))] lg:grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/5 py-4">
                 <div className="pr-4">
                   <p className="font-medium leading-snug">{tarea.t}</p>
                   <p className="mt-1 text-sm leading-snug text-tinta-suave">{tarea.d}</p>
@@ -156,7 +157,7 @@ export function AnatomiaSprint() {
                     style={{ transform: visto ? 'scaleX(1)' : 'scaleX(0)', transitionDelay: `${200 + i * 220}ms` }}
                   />
                   <span
-                    className="absolute inset-y-0 left-2 flex whitespace-nowrap items-center font-mono text-[11px] text-papel transition-opacity duration-500"
+                    className="absolute inset-y-0 left-1 flex whitespace-nowrap items-center font-mono text-[9px] lg:left-2 lg:text-[11px] text-papel transition-opacity duration-500"
                     style={{ opacity: visto ? 1 : 0, transitionDelay: `${700 + i * 220}ms` }}
                   >
                     {tarea.desde === tarea.hasta ? `Día ${tarea.desde}` : `Días ${tarea.desde}–${tarea.hasta}`}

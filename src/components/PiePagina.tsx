@@ -2,7 +2,7 @@ import { Logo } from './Logo'
 import { SECCIONES } from './Navbar'
 
 export default function PiePagina() {
-  const enlaces = 'text-papel/70 transition-colors hover:text-senal'
+  const enlaces = 'inline-flex min-h-9 items-center text-papel/70 transition-colors hover:text-senal'
   return (
     <footer className="bg-tinta px-5 pb-10 pt-20 text-papel sm:px-8">
       <div className="mx-auto grid max-w-[1440px] gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">

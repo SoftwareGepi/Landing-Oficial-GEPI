@@ -71,7 +71,7 @@ export function BarraTablero({ titulo, pausado, alternar }: { titulo: string; pa
       <button
         type="button"
         onClick={alternar}
-        className="inline-flex items-center gap-2 rounded-full border border-white/12 px-3 py-1.5 font-mono text-xs text-white/70 transition-colors hover:border-white/30 hover:text-white"
+        className="inline-flex items-center gap-2 rounded-full border border-white/12 px-3 py-2.5 font-mono text-xs text-white/70 transition-colors hover:border-white/30 hover:text-white"
       >
         <svg viewBox="0 0 12 12" className="size-3" fill="currentColor" aria-hidden="true">
           {pausado ? <path d="M3 1.8v8.4L10 6z" /> : <path d="M2.5 2h2.4v8H2.5zM7.1 2h2.4v8H7.1z" />}

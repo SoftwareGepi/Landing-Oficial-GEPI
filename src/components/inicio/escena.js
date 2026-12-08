@@ -1,4 +1,5 @@
-// Control del scroll narrativo y de la intro. Portado de la referencia, sin el panel de ajustes.
+// Intro y capas del inicio. La G descansa ajustada y derecha (q = 1) y se abre (q = OPEN)
+// con el mouse encima, o de a una capa con cada toque.
 import { createAssemblyV2 } from './renderizador'
 
 export function montarEscena(raiz) {
@@ -10,8 +11,7 @@ export function montarEscena(raiz) {
   const $$ = (selector, container = raiz) => [...container.querySelectorAll(selector)];
   const root = document.documentElement;
   const site = $('.gepi-inicio');
-  const track = $('.visual-track');
-  const visual = $('.visual', track);
+  const visual = $('.visual');
   const stage = $('.stage', visual);
   const model = $('.model', stage);
   const canvas = $('#model', stage);
@@ -19,9 +19,8 @@ export function montarEscena(raiz) {
   const layerKey = $('.layer-key', visual);
   const drawing = $('.drawing-field', site);
   const stories = $$('.story', stage);
-  const stepList = $('.steps', visual);
-  const buttons = $$('button', stepList);
   const outcome = $('.outcome', visual);
+  const hint = $('.ayuda', visual);
   const title = $('#hero-title');
   const intro = $('#intro');
   const flatLogo = $('.intro-identity', intro);
@@ -35,8 +34,8 @@ export function montarEscena(raiz) {
   const flightRenderer = flightContext && createAssemblyV2(flight, flightContext);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 740px)');
-  const cuts = [.13, .32, .50, .68, .835];
-  const steps = [.235, .415, .595, .765];
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const OPEN = .79; // por debajo de esto no hay nada de cierre
   const emptySelection = [0, 0, 0, 0];
   const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
 
@@ -48,17 +47,15 @@ export function montarEscena(raiz) {
   let height = 0;
   let width = 0;
   let panelWidth = 0;
-  let origin = 0;
-  let travel = 1;
-  let sceneScroll = false;
-  let active = -2;
-  let staticStep = -1;
-  let localProgress = -1;
-  let activationStart = null;
-  let activationComplete = false;
-  let maxScroll = 1;
+  let previous = 0;
+  let q = OPEN; // arranca armada pero sin ajustar, como la deja la intro
+  let unfold = 0;
+  let hovered = -1;
+  let pointer = 'mouse';
+  let activationStart = 0;
+  const weights = [0, 0, 0, 0];
   const seatPoint = .978;
-  const tune = { journey: 180, headWidth: 100, thickness: 26, spacing: 115, angle: 38 };
+  const tune = { headWidth: 100, thickness: 26, spacing: 115, angle: 38 };
 
   function ease(value, start, end) {
     const part = clamp((value - start) / (end - start));
@@ -74,32 +71,20 @@ export function montarEscena(raiz) {
   }
 
   function fit() {
-    sceneScroll = Boolean(renderer) && !reduce.matches && innerHeight >= (compact.matches ? 645 : 570);
-    site.toggleAttribute('data-narrative', sceneScroll);
-    const baseTravel = Math.max(790, Math.round(innerHeight * (compact.matches ? 1.49 : 1.62)));
-    const plannedTravel = Math.round(baseTravel * tune.journey / 100);
-    track.style.setProperty('--journey', plannedTravel + 'px');
     width = model.clientWidth;
     height = model.clientHeight;
     if (renderer && width && height) resizeCanvas(canvas, width, height, 1.65);
     panelWidth = compact.matches ? 0 : storyBox.offsetWidth;
-    maxScroll = Math.max(1, root.scrollHeight - innerHeight);
-    const pin = parseFloat(getComputedStyle(visual).top) || 0;
-    origin = Math.max(0, track.getBoundingClientRect().top + scrollY - pin);
-    travel = Math.max(1, Math.min(plannedTravel, maxScroll - origin - 20));
-    localProgress = -1;
   }
 
-  function show(index, closed) {
-    if (active !== index) {
-      active = index;
-      visual.toggleAttribute('data-open', index >= 0);
-      stories.forEach((story, i) => { story.hidden = i !== index; });
-      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      if (!sceneScroll) maxScroll = Math.max(1, root.scrollHeight - innerHeight);
-    }
-    visual.toggleAttribute('data-locked', closed);
-    outcome.hidden = !closed;
+  function show(index, done) {
+    visual.toggleAttribute('data-open', index >= 0);
+    stories.forEach((story, i) => { story.hidden = i !== index; });
+    outcome.hidden = !done;
+    hint.hidden = !renderer || (mouse.matches && index >= 0);
+    hint.textContent = mouse.matches ? 'Pasá el mouse por la G'
+      : index < 0 ? 'Tocá la G para abrirla'
+      : index < 3 ? 'Tocá otra vez para la siguiente capa' : 'Tocá otra vez para ajustar';
   }
 
   function startPose(hideKey = false, signal = 0, contact = 0) {
@@ -110,72 +95,53 @@ export function montarEscena(raiz) {
   }
 
   function paint(now) {
+    cancelAnimationFrame(frame);
     frame = 0;
-    const sequenced = sceneScroll;
-    const p = sceneScroll ? clamp((scrollY - origin) / travel) : steps[staticStep] ?? 0;
     if (!renderer || !width || !height) return;
-    if (localProgress === p && activationStart === null) return;
-    localProgress = p;
-    const interval = Math.max(0, Math.min(2, cuts.findIndex(boundary => p < boundary) - 1));
-    const rail = !sequenced ? Math.max(0, staticStep) : p >= cuts[3] ? 3 : interval + clamp((p - cuts[interval]) / (cuts[interval + 1] - cuts[interval]));
-    buttons.forEach((button, i) => {
-      const start = Math.max(0, i - .5);
-      const span = i === 0 || i === 3 ? .5 : 1;
-      const fill = clamp((rail - start) / span) * span * 100;
-      button.parentElement.style.setProperty("--segment-fill", fill.toFixed(2) + "%");
-      button.toggleAttribute("data-reached", sequenced ? p >= cuts[i] : i <= staticStep);
+    const delta = Math.min(50, Math.max(0, now - previous));
+    previous = now;
+    const still = reduce.matches;
+    const target = hovered < 0 ? 1 : OPEN;
+    const speed = still ? 1 : delta / (hovered < 0 ? 1100 : 600) * (1 - OPEN);
+    q = q < target ? Math.min(target, q + speed) : Math.max(target, q - speed);
+    // Ya ajustada, abrir las capas deja de notarse: queda lista para la próxima vez
+    if (hovered >= 0 || q === 1) unfold = still ? 1 : Math.min(1, unfold + delta / 250);
+    let moving = q !== target;
+    weights.forEach((weight, i) => {
+      const goal = i === hovered ? 1 : 0;
+      weights[i] = still || Math.abs(goal - weight) < .01 ? goal : weight + (goal - weight) * .16;
+      if (weights[i] !== goal) moving = true;
     });
 
-    const firstCut = cuts.findIndex(boundary => p < boundary);
-    const index = sequenced ? (firstCut > 0 ? firstCut - 1 : -1) : staticStep;
-    const closed = sequenced && p >= seatPoint;
-    let signal = 0;
-    let activation = 0;
-    const preload = ease(p, .79, .875);
-    // The key takes up the clearance first, then pulls the stack tight.
-    const tightening = .82 * ease(p, .88, .954) + .18 * ease(p, .943, seatPoint);
-    const turn = sequenced ? preload * (1 - tightening) : 0;
-    const compression = .88 * ease(p, .904, .968) + .12 * ease(p, .951, seatPoint);
-    const contact = sequenced ? ease(p, .90, .962) : 0;
-    if (!closed) {
-      activationStart = null;
-      activationComplete = false;
-    } else {
-      if (activationStart === null && !activationComplete && !reduce.matches) activationStart = now;
-      activation = activationStart === null ? 1 : clamp((now - activationStart) / 360);
-      if (activation === 1) {
-        activationStart = null;
-        activationComplete = true;
-      }
-      signal = ease(activation, .86, 1);
-    }
+    // La llave toma el juego, aprieta, la G queda derecha y se encienden las capas.
+    const tightening = .82 * ease(q, .88, .954) + .18 * ease(q, .943, seatPoint);
+    const turn = ease(q, OPEN, .875) * (1 - tightening);
+    const compression = .88 * ease(q, .904, .968) + .12 * ease(q, .951, seatPoint);
+    const contact = ease(q, .90, .962);
+    const straighten = ease(q, .931, seatPoint);
+    const closed = q >= seatPoint;
+    if (!closed) activationStart = 0;
+    else if (!activationStart) activationStart = now;
+    const activation = !closed ? 0 : still ? 1 : clamp((now - activationStart) / 360);
+    if (closed && activation < 1) moving = true;
+    const open = unfold * (1 - compression);
 
-    show(index, closed && activationComplete);
-    if (compact.matches) visual.style.setProperty('--rest', sequenced ? ease(p, .88, 1) : 0);
-    const open = sequenced
-      ? ease(p, .025, .225) * (1 - compression)
-      : index < 0 ? 0 : 1;
-    const selected = buttons.map((_, i) => sequenced
-      ? ease(p, cuts[i] - .035, cuts[i] + .036) * (1 - ease(p, cuts[i + 1] - .036, cuts[i + 1] + .035))
-      : Number(i === index));
-    layerKey.dataset.active = index < 0 || closed ? "" : index;
-    layerKey.style.setProperty("--layer-open", open.toFixed(3));
-    drawing.style.setProperty("--plan-activity", (sequenced ? .31 * open + .15 * contact : 0).toFixed(3));
-    drawing.style.setProperty("--plan-span", (10 + 90 * rail / 3).toFixed(2));
-    drawing.style.setProperty("--plan-position", (-12 - 71 * rail / 3).toFixed(2));
-    const straighten = sequenced ? ease(p, .931, seatPoint) : 0;
-    const sweep = sceneScroll ? ease(p, .007, .137) : 0;
+    show(hovered, closed && activation === 1);
+    layerKey.dataset.active = hovered < 0 ? '' : hovered;
+    layerKey.style.setProperty('--layer-open', open.toFixed(3));
+    const span = hovered < 0 ? 3 : hovered;
+    drawing.style.setProperty('--plan-activity', (.31 * open + .15 * contact).toFixed(3));
+    drawing.style.setProperty('--plan-span', (10 + 30 * span).toFixed(2));
+    drawing.style.setProperty('--plan-position', (-12 - 24 * span).toFixed(2));
     const pose = renderer.draw(width, height, {
-      open, selected, turn, signal, panelWidth, compact: compact.matches, hideKey: false, tune, wrench: true, straighten, contact, activation, sweep
+      open, selected: weights, turn, signal: ease(activation, .86, 1), panelWidth, compact: compact.matches,
+      hideKey: false, tune, wrench: true, straighten, contact, activation, sweep: 0
     });
-    if (!compact.matches && index >= 0 && pose.anchor) {
-      const target = clamp(pose.anchor[1] / height, .34, .67);
-      const captionCenter = 50 + (target * 100 - 50) * .76;
-      storyBox.style.setProperty("--story-center", captionCenter.toFixed(2) + "%");
-    } else {
-      storyBox.style.removeProperty("--story-center");
+    if (!compact.matches && pose.anchor) {
+      const center = clamp(pose.anchor[1] / height, .34, .67);
+      storyBox.style.setProperty('--story-center', (50 + (center * 100 - 50) * .76).toFixed(2) + '%');
     }
-    if (activationStart !== null) schedule();
+    if (moving) schedule();
   }
 
   function schedule() {
@@ -196,7 +162,8 @@ export function montarEscena(raiz) {
     if (!montada) return;
     scrollTo({ top: 0, behavior: 'instant' });
     fit();
-    paint(performance.now());
+    previous = performance.now();
+    paint(previous);
     if (restoreFocus) title.focus({ preventScroll: true });
   }
 
@@ -207,6 +174,8 @@ export function montarEscena(raiz) {
     site.inert = true;
     root.classList.add('intro-cover');
     scrollTo({ top: 0, behavior: 'instant' });
+    cancelAnimationFrame(frame);
+    frame = 0;
     show(-1, false);
     fit();
     startPose(true);
@@ -276,13 +245,9 @@ export function montarEscena(raiz) {
     introRaf = requestAnimationFrame(introFrame);
   }
 
-  function choose(stageIndex) {
-    if (sceneScroll) {
-      scrollTo({ top: Math.ceil(origin + travel * steps[stageIndex]), behavior: 'smooth' });
-    } else {
-      staticStep = stageIndex;
-      localProgress = -1;
-    }
+  function open(index) {
+    hovered = index;
+    previous = performance.now();
     schedule();
   }
 
@@ -290,11 +255,15 @@ export function montarEscena(raiz) {
     visual.dataset.enhanced = '';
     visual.dataset.rendered = '';
     canvas.hidden = false;
-    stepList.hidden = false;
+    model.tabIndex = 0;
+    model.setAttribute('role', 'button');
+    model.setAttribute('aria-label', 'Abrir las capas del software');
+    storyBox.setAttribute('aria-live', 'polite');
     site.setAttribute('data-machined', '');
   }
   fit();
-  paint(performance.now());
+  previous = performance.now();
+  paint(previous);
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
   const reload = navigationType === 'reload';
   const mayAnimate = flightRenderer && !reduce.matches && !document.hidden && typeof key.animate === 'function';
@@ -304,7 +273,24 @@ export function montarEscena(raiz) {
     startIntro();
   }
 
-  buttons.forEach((button, index) => button.addEventListener('click', () => choose(index), { signal: señal }));
+  const next = () => open(hovered >= 3 ? -1 : hovered + 1);
+  // Con mouse, la altura del puntero elige la capa
+  model.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const box = model.getBoundingClientRect();
+    const index = Math.min(3, Math.floor(clamp((event.clientY - box.top) / box.height - .2, 0, .59) / .15));
+    if (index !== hovered) open(index);
+  }, { signal: señal });
+  model.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') open(-1); }, { signal: señal });
+  // Con el dedo o el teclado, cada toque pasa a la capa siguiente
+  model.addEventListener('pointerdown', event => { pointer = event.pointerType; }, { signal: señal });
+  model.addEventListener('click', () => { if (pointer !== 'mouse') next(); }, { signal: señal });
+  model.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); next(); }
+    if (event.key === 'Escape') open(-1);
+  }, { signal: señal });
+  model.addEventListener('blur', () => open(-1), { signal: señal });
+  document.addEventListener('pointerdown', event => { if (hovered >= 0 && !model.contains(event.target)) open(-1); }, { signal: señal });
 
   const resize = () => {
     if (introPhase) finishIntro();
@@ -314,17 +300,13 @@ export function montarEscena(raiz) {
     if (introPhase && introViewport.width === innerWidth && introViewport.height === innerHeight) return;
     resize();
   }, { signal: señal });
-  window.addEventListener('scroll', schedule, { passive: true, signal: señal });
   window.addEventListener('keydown', event => {
     if (event.key === 'Escape' && introPhase) finishIntro();
   }, { signal: señal });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && introPhase) finishIntro();
   }, { signal: señal });
-  reduce.addEventListener('change', () => {
-    if (active >= 0) staticStep = active;
-    resize();
-  }, { signal: señal });
+  reduce.addEventListener('change', resize, { signal: señal });
   document.fonts?.ready.then(() => {
     if (montada && !introPhase) { fit(); schedule(); }
   });

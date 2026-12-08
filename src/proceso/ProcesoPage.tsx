@@ -104,17 +104,17 @@ function Encabezado() {
   const actual = useSeccionActual()
   return (
     <header className="sticky top-0 z-30 border-b border-tinta/[0.07] bg-papel/90 px-5 backdrop-blur-md sm:px-8">
-      <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between">
-        <a href="/" aria-label="GEPI Software, ir al inicio">
-          <Logo alto={64} className="text-tinta" />
+      {/* Una sola fila desde lg; en pantallas angostas las fases bajan a una segunda */}
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
+        <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="flex h-20 items-center justify-self-start">
+          <Logo alto={56} className="text-tinta" />
         </a>
-        <a href="/#como-trabajamos" className="group inline-flex items-center gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta">
+        <a href="/#como-trabajamos" className="group inline-flex min-h-10 items-center justify-self-end lg:col-start-3 gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta">
           <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
           Volver al inicio
         </a>
-      </div>
-      <nav aria-label="Fases del proceso" className="mx-auto max-w-[1200px] overflow-x-auto">
-        <ol className="flex gap-1 pb-3 text-sm">
+        <nav aria-label="Fases del proceso" className="col-span-2 min-w-0 overflow-x-auto lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          <ol className="mx-auto flex w-max gap-1 pb-3 text-sm lg:pb-0">
           {INDICE.map((s) => {
             const esActual = actual === s.id
             return (
@@ -133,7 +133,8 @@ function Encabezado() {
             )
           })}
         </ol>
-      </nav>
+        </nav>
+      </div>
       {/* Reading progress (scroll-driven where supported) */}
       <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-px origin-left bg-tinta" />
     </header>
@@ -191,7 +192,7 @@ function Portada() {
 function SeccionFase({ s }: { s: Seccion }) {
   const f = FASES[s.indice]
   return (
-    <section id={s.id} aria-labelledby={`${s.id}-titulo`} className="scroll-mt-32 border-t border-tinta/[0.08] px-5 py-20 sm:px-8 lg:py-28">
+    <section id={s.id} aria-labelledby={`${s.id}-titulo`} className="scroll-mt-32 lg:scroll-mt-20 border-t border-tinta/[0.08] px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div data-revelar>

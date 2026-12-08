@@ -62,7 +62,7 @@ export function VistaDemo({ p, className = '' }: { p: Proyecto; className?: stri
           </svg>
         </span>
       </span>
-      <span className="absolute bottom-3 right-3 rounded-full bg-tablero/85 px-3 py-1 font-mono text-[11px] text-white/70 backdrop-blur-sm">video / demo interactiva</span>
+      <span className="absolute bottom-3 right-3 hidden sm:block rounded-full bg-tablero/85 px-3 py-1 font-mono text-[11px] text-white/70 backdrop-blur-sm">video / demo interactiva</span>
     </div>
   )
 }
