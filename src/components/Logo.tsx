@@ -4,7 +4,7 @@ import { GepiMark } from './comoTrabajamos/GepiMark'
  * Logo horizontal completo del kit (isotipo + EPI + SOFTWARE debajo), en SVG inline con `currentColor`.
  * Geometría de LogoGepi/kit-gepi6/svg/gepi-horizontal.svg. SOFTWARE lleva `crispEdges` y +0.4u de trazo por lado:
  * a ~64 px de alto sus líneas miden ~1 px y, con antialiasing normal (o con una máscara CSS), se ven borrosas.
- * shortcut: ese ajuste no es parte del kit oficial (ver gepi-horizontal-reforzado*.svg); validarlo con quien diseñó el logo. Usar alto ≥ 56.
+ * shortcut: ese ajuste no es parte del kit oficial (ver LogoGepi/kit-gepi6/svg/gepi-horizontal-reforzado*.svg); validarlo con quien diseñó el logo. Usar alto ≥ 56.
  */
 export function Logo({ alto = 64, className = '' }: { alto?: number; className?: string }) {
   return (

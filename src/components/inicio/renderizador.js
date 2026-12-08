@@ -1,4 +1,4 @@
-// Renderizador 3D del isotipo, portado sin cambios de referencias/GEPI-Demo-2-V2-plano-tecnico-refinado.html.
+// Renderizador 3D del isotipo.
 export function createAssemblyV2(canvas, context) {
   'use strict';
 

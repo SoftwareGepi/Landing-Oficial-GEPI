@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./fuentes.css";
 /* Carpetas de referencia: no generar clases a partir de ellas */
-@source not "../referencias";
-@source not "../secciones-landing-gepi-master";
 @source not "../LogoGepi";
 
 @font-face {

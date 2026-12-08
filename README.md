@@ -62,18 +62,18 @@ La G queda ajustada y se abre en capas: en computadora, pasando el mouse (la alt
 
 ## Orden de la landing (`src/App.tsx`)
 
-| Componente (`src/components/`) | Ancla | Origen |
-|---|---|---|
-| `inicio/SeccionInicio` | `#inicio` | `referencias/GEPI-Demo-2-V2-…` + intro "llave inglesa" de `LogoGepi` |
-| `SeccionServicios` (datos en `datosServicios.ts`) | `#servicios` | une Problema y Servicios de `secciones-landing-gepi-master` |
-| `SeccionComoTrabajamos` | `#como-trabajamos` | propio |
-| `SeccionProyectos` | `#proyectos` | propio |
-| `SeccionPrecios` (datos en `datosPrecios.ts`) | `#precios` | `referencias/GEPI-Inversion-Editorial-V5.html` |
-| `SeccionEquipo` | `#equipo` | propio |
-| `SeccionContacto` | `#contacto` | referencia de precios |
-| `Navbar`, `PiePagina` | | |
+| Componente (`src/components/`) | Ancla |
+|---|---|
+| `inicio/SeccionInicio` (con la intro "llave inglesa") | `#inicio` |
+| `SeccionServicios` (datos en `datosServicios.ts`) | `#servicios` |
+| `SeccionComoTrabajamos` | `#como-trabajamos` |
+| `SeccionProyectos` | `#proyectos` |
+| `SeccionPrecios` (datos en `datosPrecios.ts`) | `#precios` |
+| `SeccionEquipo` | `#equipo` |
+| `SeccionContacto` | `#contacto` |
+| `Navbar`, `PiePagina` | |
 
-Las carpetas `referencias/` y `secciones-landing-gepi-master/` son respaldo: la landing no las usa.
+`LogoGepi/` es el kit oficial del logo.
 
 ## Estética
 
