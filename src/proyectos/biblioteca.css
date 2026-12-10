@@ -1,0 +1,35 @@
+.biblioteca-navbar.masthead {
+  display: flex;
+  justify-content: space-between;
+}
+
+.biblioteca-ficha {
+  container-type: inline-size;
+}
+
+@container (width < 22rem) {
+  .biblioteca-vista > span:last-child {
+    inset-block: 0.75rem auto;
+  }
+}
+
+.biblioteca-pagina .biblioteca-volver {
+  border: 1px solid rgb(255 255 255 / 0.32);
+  background: transparent;
+}
+
+.biblioteca-pagina .biblioteca-volver:hover {
+  border-color: var(--color-senal);
+  background: var(--graphite);
+}
+
+.biblioteca-pagina .biblioteca-volver:focus-visible {
+  outline-color: var(--color-senal);
+}
+
+@media (width <= 740px) {
+  .biblioteca-pagina {
+    --nav-height: 52px;
+    --pin: calc(var(--nav-top) + var(--nav-height) + 8px);
+  }
+}
