@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { useAvanceRecorrido, useReproduccion } from './useReproduccion'
 
 /**
  * The signal's loop, one route after another with no pauses:
@@ -9,39 +10,21 @@ import { useEffect, useMemo, useRef, useState } from 'react'
  * Runs only while the section is on screen; a manual pick pauses it until `alternar()`.
  */
 export function useRecorrido(total: number, duracionDe: (ruta: number) => number) {
-  const ref = useRef<HTMLElement>(null)
   const [paso, setPaso] = useState({ ruta: 0, activa: -1, n: 0 })
-  const [pausado, setPausado] = useState(false)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  const corriendo = visible && !pausado
+  const { ref, corriendo, pausado, pausar, alternar } = useReproduccion()
   // Lock each route's duration when it starts: re-measures (font load, resize) must not restart the signal mid-way.
   const listo = duracionDe(paso.ruta) > 0
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const duracion = useMemo(() => duracionDe(paso.ruta), [paso.n, listo, corriendo])
-
-  useEffect(() => {
-    if (!corriendo || !duracion) return
-    const t = setTimeout(
-      () =>
-        setPaso((p) => ({
-          ruta: (p.ruta + 1) % (total + 1),
-          // route r (< total) lands on phase r; the return route lands on the logo and keeps the last phase shown
-          activa: p.ruta < total ? p.ruta : p.activa,
-          n: p.n + 1,
-        })),
-      duracion,
-    )
-    return () => clearTimeout(t)
-  }, [corriendo, paso.n, duracion, total])
+  const duracion = useMemo(() => duracionDe(paso.ruta), [paso.n, listo])
+  const avanzar = useCallback(() => {
+    setPaso((p) => ({
+      ruta: (p.ruta + 1) % (total + 1),
+      // Al cerrar el bucle, el regreso al logo conserva la última fase.
+      activa: p.ruta < total ? p.ruta : p.activa,
+      n: p.n + 1,
+    }))
+  }, [total])
+  useAvanceRecorrido(corriendo, paso.n, duracion, avanzar)
 
   return {
     ref,
@@ -57,8 +40,8 @@ export function useRecorrido(total: number, duracionDe: (ruta: number) => number
     pausado,
     elegir: (i: number) => {
       setPaso((p) => ({ ruta: i + 1, activa: i, n: p.n + 1 }))
-      setPausado(true)
+      pausar()
     },
-    alternar: () => setPausado((v) => !v),
+    alternar,
   }
 }

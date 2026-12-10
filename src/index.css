@@ -203,6 +203,36 @@ html { font-synthesis: none; transition: background-color 400ms ease, color 400m
 @keyframes panel { 0%, 52% { transform: translateX(170px); opacity: 0; } 78%, 100% { transform: none; opacity: 1; } }
 .proto-panel { animation: panel 2.8s var(--ease-salida) both; }
 
+@media (prefers-reduced-motion: reduce) {
+  #como-trabajamos .flujo,
+  #como-trabajamos .latido,
+  #como-trabajamos .ping,
+  #como-trabajamos .recibe,
+  #como-trabajamos .fase-entra,
+  #como-trabajamos .escaneo::after,
+  #diseno .proto-panel {
+    animation: none;
+  }
+
+  #como-trabajamos :is(.paquete, .trazo-viaje, .cometa),
+  #diseno :is(.cuenta, .proto-cursor) {
+    display: none;
+  }
+
+  #diseno .capa-activa .trazo-dibujo {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  #como-trabajamos [data-node],
+  #como-trabajamos [data-node] *,
+  #diseno button,
+  #diseno button *,
+  #diseno .capa {
+    transition-duration: 0s;
+  }
+}
+
 
 
 /* Scrolls that stay scrollable (touch, wheel, keys, arrows) but without the browser's bar */

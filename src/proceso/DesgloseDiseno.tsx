@@ -171,17 +171,18 @@ function Dibujo({ nivel }: { nivel: number }) {
 }
 
 export function DesgloseDiseno() {
-  const { ref, activa, corriendo, pausado, permanenciaMs, elegir, alternar } = useFaseActiva(NIVELES.length, { permanenciaMs: 4600, viajeMs: 0 })
+  const permanenciaMs = 4600
+  const { ref, activa, clave, corriendo, pausado, elegir, alternar } = useFaseActiva(NIVELES.length, permanenciaMs)
 
   return (
-    <section ref={ref} id="diseno" aria-labelledby="diseno-titulo" className="tablero-grilla scroll-mt-20 px-5 py-20 text-white sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <section id="diseno" aria-labelledby="diseno-titulo" className="proceso-diseno espaciado-seccion tablero-grilla text-white">
+      <div ref={ref} className="contenedor-landing grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div data-revelar>
           <p className="flex items-center gap-2.5 font-mono text-sm text-white/55">
             <GepiMark className="size-6 text-white" />
             Dentro de la fase 03
           </p>
-          <h2 id="diseno-titulo" className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
+          <h2 id="diseno-titulo" className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
             Cómo desglosamos el diseño
           </h2>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/70 text-pretty">
@@ -199,11 +200,11 @@ export function DesgloseDiseno() {
                     aria-pressed={esActivo}
                     onClick={() => elegir(i)}
                     className={`relative w-full overflow-hidden rounded-xl border px-5 py-4 text-left transition-[border-color,background-color] duration-500 ${
-                      esActivo ? 'border-white/50 bg-white/[0.06]' : 'border-white/10 hover:border-white/25'
+                      esActivo ? 'border-senal/65 bg-white/[0.06]' : 'border-white/25 hover:border-white/45'
                     }`}
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-xs tabular-nums text-white/50">Nivel {i + 1}</span>
+                      <span className={`font-mono text-xs tabular-nums ${esActivo ? 'text-senal' : 'text-white/75'}`}>Nivel {i + 1}</span>
                       <span className="text-lg font-medium">{n.t}</span>
                     </span>
                     <span className={`grid transition-[grid-template-rows] duration-500 ease-salida ${esActivo ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
@@ -214,9 +215,9 @@ export function DesgloseDiseno() {
                         </span>
                       </span>
                     </span>
-                    {esActivo && corriendo && (
-                      <span className="absolute inset-x-0 bottom-0 h-0.5 bg-white/10" aria-hidden="true">
-                        <span key={activa} className="cuenta block h-full bg-white/60" style={{ animationDuration: `${permanenciaMs}ms` }} />
+                    {esActivo && (
+                      <span className={`absolute inset-x-0 bottom-0 h-0.5 bg-white/10 ${pausado ? 'invisible' : ''}`} aria-hidden="true">
+                        <span key={clave} className="cuenta block h-full bg-senal" style={{ animationDuration: `${permanenciaMs}ms`, animationPlayState: corriendo ? 'running' : 'paused' }} />
                       </span>
                     )}
                   </button>
@@ -224,12 +225,15 @@ export function DesgloseDiseno() {
               )
             })}
           </ol>
-          <button type="button" onClick={alternar} className="mt-2 min-h-10 font-mono text-xs text-white/55 underline-offset-4 hover:text-white hover:underline">
+          <button type="button" onClick={alternar} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-[7px] border border-white/25 px-3 font-mono text-xs text-white/80 transition-colors hover:border-senal/65 hover:text-white">
+            <svg viewBox="0 0 12 12" className="size-3" fill="currentColor" aria-hidden="true">
+              {pausado ? <path d="M3 1.8v8.4L10 6z" /> : <path d="M2.5 2h2.4v8H2.5zM7.1 2h2.4v8H7.1z" />}
+            </svg>
             {pausado ? 'Reproducir automáticamente' : 'Pausar'}
           </button>
         </div>
 
-        <div className="lg:sticky lg:top-24 lg:self-start" data-revelar>
+        <div className="lg:sticky lg:top-[var(--pin)] lg:self-start" data-revelar>
           <div className="rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between font-mono text-xs text-white/55">
               <span>pantalla de ejemplo / pedidos</span>

@@ -30,17 +30,17 @@ export function PreguntasEntrevista() {
     <div className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-[52ch]">
-          <h3 className="text-2xl font-medium tracking-[-0.02em]">Preguntas del relevamiento</h3>
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">Preguntas del relevamiento</h3>
           <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
             Según tu caso, usamos preguntas de dos tipos. Las <strong className="font-medium text-tinta">cerradas</strong> nos dan números para dimensionar el
-            proyecto; las <strong className="font-medium text-tinta">abiertas</strong> nos muestran lo que ningún número dice.
+            proyecto; las <strong className="font-medium text-tinta">abiertas</strong> nos muestran lo que ningún número dice. Los ejemplos son de referencia.
           </p>
         </div>
 
-        <div className="relative inline-grid shrink-0 grid-cols-2 whitespace-nowrap rounded-full bg-tinta/[0.06] p-1 text-sm" aria-label="Tipo de pregunta">
+        <div className="relative inline-grid shrink-0 grid-cols-2 whitespace-nowrap rounded-[7px] bg-tinta/[0.07] p-1 text-sm" aria-label="Tipo de pregunta">
           <span
             aria-hidden="true"
-            className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-tinta transition-transform duration-500 ease-resorte"
+            className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-[5px] bg-senal/60 transition-transform duration-500 ease-resorte"
             style={{ transform: tipo === 'abiertas' ? 'translateX(100%)' : 'none' }}
           />
           {(['cerradas', 'abiertas'] as const).map((t) => (
@@ -49,7 +49,7 @@ export function PreguntasEntrevista() {
               type="button"
               aria-pressed={tipo === t}
               onClick={() => setTipo(t)}
-              className={`relative z-10 rounded-full px-5 py-2 font-medium capitalize transition-colors duration-300 ${tipo === t ? 'text-papel' : 'text-tinta-suave hover:text-tinta'}`}
+              className={`relative z-10 rounded-[5px] px-3 py-2.5 font-medium capitalize sm:px-5 transition-colors duration-300 ${tipo === t ? 'text-tinta' : 'text-tinta-suave hover:text-tinta'}`}
             >
               {t} <span className="font-mono text-xs opacity-70">{t === 'cerradas' ? CERRADAS.length : ABIERTAS.length}</span>
             </button>
@@ -57,26 +57,27 @@ export function PreguntasEntrevista() {
         </div>
       </div>
 
-      <ul key={tipo} className="mt-8 grid gap-3 md:grid-cols-2">
+      <ul key={tipo} className="mt-6 grid gap-3 md:grid-cols-2">
         {lista.map((p, i) => (
           <li
             key={p.q}
-            className="fase-entra flex flex-col rounded-xl border border-tinta/10 bg-papel p-5"
+            className="fase-entra flex flex-col rounded-xl border border-tinta/10 bg-papel p-4"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <span className="font-mono text-[11px] tabular-nums text-tinta-suave">
               {tipo === 'cerradas' ? 'Cerrada' : 'Abierta'} · {String(i + 1).padStart(2, '0')}
             </span>
-            <p className="mt-2 text-[17px] font-medium leading-snug text-balance">{p.q}</p>
+            <p className="mt-2 text-[17px] font-semibold leading-snug text-balance">{p.q}</p>
 
             {'r' in p ? (
-              <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Opciones de respuesta">
-                {(p.r as string[]).map((r) => (
-                  <span key={r} className="rounded-full border border-tinta/15 px-3 py-1 text-sm text-tinta-suave">
+              <ul role="list" className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 py-1 text-sm text-tinta-suave" aria-label="Ejemplos de respuesta">
+                {(p.r as string[]).map((r, j) => (
+                  <li key={r} className="whitespace-nowrap">
+                    {j > 0 && <span aria-hidden="true" className="mr-3">·</span>}
                     {r}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
               <div className="mt-4 space-y-2" aria-hidden="true">
                 <span className="block h-px w-full bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-tinta)_25%,transparent)_0_4px,transparent_4px_8px)]" />
@@ -84,7 +85,7 @@ export function PreguntasEntrevista() {
               </div>
             )}
 
-            <p className="mt-auto flex items-center gap-2 pt-5 text-sm text-tinta-suave">
+            <p className="mt-auto flex items-center gap-2 pt-4 text-sm text-tinta">
               <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <circle cx="8" cy="8" r="6.5" />
                 <path d="M8 7.2V11M8 5v.3" strokeLinecap="round" />
@@ -117,7 +118,7 @@ export function AnatomiaSprint() {
     <div ref={ref} className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[58ch]">
-          <h3 className="text-2xl font-medium tracking-[-0.02em]">Anatomía de un ciclo</h3>
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">Anatomía de un ciclo</h3>
           <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
             Dividimos el proyecto en hitos. Cada ciclo de dos semanas termina en una entrega que funciona, que probás con tu equipo y contra la que pagás.
             Después arranca el siguiente.
@@ -134,8 +135,8 @@ export function AnatomiaSprint() {
             <span />
             {Array.from({ length: 10 }, (_, d) => (
               <span key={d} className={`text-center tabular-nums ${d === 5 ? 'border-l border-tinta/15' : ''}`}>
-                {d === 0 && <span className="mb-1 block text-left">Semana 1</span>}
-                {d === 5 && <span className="mb-1 block pl-1 text-left">Semana 2</span>}
+                {d === 0 && <span className="mb-1 block whitespace-nowrap font-semibold text-tinta">Semana 1</span>}
+                {d === 5 && <span className="mb-1 block whitespace-nowrap pl-1 font-semibold text-tinta">Semana 2</span>}
                 {d + 1}
               </span>
             ))}
@@ -143,21 +144,21 @@ export function AnatomiaSprint() {
 
           <ol>
             {TAREAS_CICLO.map((tarea, i) => (
-              <li key={tarea.t} className="grid grid-cols-[minmax(0,11rem)_repeat(10,minmax(0,1fr))] lg:grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/5 py-4">
+              <li key={tarea.t} className="grid grid-cols-[minmax(0,11rem)_repeat(10,minmax(0,1fr))] lg:grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-center gap-x-1 border-b border-tinta/12 py-5">
                 <div className="pr-4">
-                  <p className="font-medium leading-snug">{tarea.t}</p>
+                  <p className="font-semibold leading-snug">{tarea.t}</p>
                   <p className="mt-1 text-sm leading-snug text-tinta-suave">{tarea.d}</p>
                   <p className="mt-2 text-sm leading-snug">
-                    <span className="font-mono text-[11px] text-tinta-suave">Recibís:</span> {tarea.recibis}
+                    <span className="font-mono text-[11px] text-tinta-suave">Recibís:</span> <strong className="font-semibold">{tarea.recibis}</strong>
                   </p>
                 </div>
                 <div className="relative h-9" style={{ gridColumn: `${tarea.desde + 1} / ${tarea.hasta + 2}` }}>
                   <span
-                    className="absolute inset-0 origin-left rounded-md bg-tinta transition-transform duration-1000 ease-salida"
+                    className={`absolute inset-0 origin-left rounded-md ${i === 0 || i === 3 ? 'bg-senal' : 'bg-tinta'} transition-transform duration-1000 ease-salida`}
                     style={{ transform: visto ? 'scaleX(1)' : 'scaleX(0)', transitionDelay: `${200 + i * 220}ms` }}
                   />
                   <span
-                    className="absolute inset-y-0 left-1 flex whitespace-nowrap items-center font-mono text-[9px] lg:left-2 lg:text-[11px] text-papel transition-opacity duration-500"
+                    className={`absolute inset-y-0 left-1 flex whitespace-nowrap items-center font-mono text-[9px] lg:left-2 lg:text-[11px] ${i === 0 || i === 3 ? 'text-tinta' : 'text-papel'} transition-opacity duration-500`}
                     style={{ opacity: visto ? 1 : 0, transitionDelay: `${700 + i * 220}ms` }}
                   >
                     {tarea.desde === tarea.hasta ? `Día ${tarea.desde}` : `Días ${tarea.desde}–${tarea.hasta}`}
@@ -211,27 +212,27 @@ export function TraspasoPropiedad() {
     <div ref={ref} className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[52ch]">
-          <h3 className="text-2xl font-medium tracking-[-0.02em]">El traspaso: todo pasa a tu nombre</h3>
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">El traspaso: todo pasa a tu nombre</h3>
           <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
             Al terminar, cada pieza del sistema queda en cuentas de tu empresa. Si mañana querés seguir con otro equipo, podés.
           </p>
         </div>
-        <button type="button" onClick={repetir} className="rounded-full border border-tinta/15 px-4 py-2 text-sm text-tinta-suave transition-colors hover:border-tinta/40 hover:text-tinta">
+        <button type="button" onClick={repetir} className="min-h-11 rounded-[7px] border border-tinta/30 px-4 text-sm font-semibold transition-colors hover:border-senal-oscura hover:bg-senal/12">
           Ver de nuevo
         </button>
       </div>
 
-      <div className="relative mt-8 grid grid-cols-2 gap-4">
+      <div className="relative isolate mt-8 grid grid-cols-2 gap-4">
         {/* GEPI side */}
-        <div className="relative rounded-xl border border-dashed border-tinta/20 p-4">
-          <p className="mb-4 flex items-center gap-2 font-mono text-xs text-tinta-suave">
+        <div className="relative rounded-xl border border-tinta/25 p-4">
+          <p className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold text-tinta">
             <GepiMark className="size-6 text-tinta" /> GEPI
           </p>
           <ul key={vuelta} className="relative z-10 space-y-2">
             {ACTIVOS.map((a, i) => (
               <li
                 key={a}
-                className="flex items-center gap-2.5 rounded-lg border border-tinta/10 bg-papel px-3 py-2.5 text-sm shadow-[0_6px_14px_-10px_rgb(0_0_0/0.35)] transition-transform duration-700 ease-resorte"
+                className="flex items-center gap-2.5 rounded-lg border border-tinta/20 bg-papel px-3 py-2.5 text-sm text-tinta shadow-[0_6px_14px_-10px_rgb(0_0_0/0.35)] transition-transform duration-700 ease-resorte"
                 style={{
                   // Slide into the same slot on the right box: own width + both paddings + gap
                   transform: transferido ? 'translateX(calc(100% + 3rem + 2px))' : 'none',
@@ -239,7 +240,7 @@ export function TraspasoPropiedad() {
                 }}
               >
                 <IconoActivo i={i} />
-                <span className="text-[13px] leading-tight sm:text-sm">{a}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] text-[13px] leading-tight sm:text-sm">{a}</span>
               </li>
             ))}
           </ul>
@@ -252,10 +253,10 @@ export function TraspasoPropiedad() {
         </div>
 
         {/* Client side */}
-        <div className="rounded-xl border border-tinta/80 bg-tinta/[0.03] p-4">
-          <p className="mb-4 flex items-center justify-between gap-2 font-mono text-xs">
+        <div className="rounded-xl border border-senal-oscura/55 bg-tinta/[0.03] p-4">
+          <p className="mb-4 flex items-center justify-between gap-2 font-mono text-xs font-semibold">
             <span>Tu empresa</span>
-            <span className="tabular-nums text-tinta-suave transition-opacity duration-500" style={{ opacity: transferido ? 1 : 0, transitionDelay: transferido ? `${fin}ms` : '0ms' }}>
+            <span className="tabular-nums text-senal-oscura transition-opacity duration-500" style={{ opacity: transferido ? 1 : 0, transitionDelay: transferido ? `${fin}ms` : '0ms' }}>
               100%
             </span>
           </p>

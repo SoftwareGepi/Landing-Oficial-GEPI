@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type CSSProperties } from 'react'
 import { FASES } from './comoTrabajamos/fases'
 import { useRecorrido } from './comoTrabajamos/useRecorrido'
 import { duraciones, largo, ortogonal, usePlano, type P } from './comoTrabajamos/rutas'
@@ -41,9 +41,13 @@ function Puerto({ id, lado, encendido, recibe, emitiendo }: { id: string; lado: 
 }
 
 /** The travelling signal: a lit trail filling behind a glowing comet, plus its bright head. Constant speed. */
-function Senal({ d, ms, largoPx }: { d: string; ms: number; largoPx: number }) {
+function Senal({ d, ms, largoPx, corriendo, pausado }: { d: string; ms: number; largoPx: number; corriendo: boolean; pausado: boolean }) {
   const k = Math.min(0.3, 90 / Math.max(largoPx, 1)) // comet ≈ 90px long on any route
-  const t = { animationDuration: `${ms}ms` }
+  const t: CSSProperties = {
+    animationDuration: `${ms}ms`,
+    animationPlayState: corriendo ? 'running' : 'paused',
+    visibility: pausado ? 'hidden' : undefined,
+  }
   const cometa = { ...t, strokeDasharray: `${k} ${1 + k}`, ['--k' as string]: k }
   return (
     <>
@@ -84,12 +88,12 @@ export default function SeccionComoTrabajamos() {
   const largoRuta = useMemo(() => (rutas[ruta] ? largo(rutas[ruta]) : 1), [rutas, ruta])
 
   return (
-    <section ref={ref} id="como-trabajamos" aria-labelledby="como-trabajamos-titulo" className="px-5 py-24 sm:px-8 lg:py-32">
-      <div className="mx-auto grid max-w-[1440px] gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,34fr)_minmax(0,66fr)] lg:grid-rows-[auto_1fr]">
+    <section id="como-trabajamos" aria-labelledby="como-trabajamos-titulo" data-espacio-fin="compacto" className="espaciado-seccion">
+      <div className="contenedor-landing grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,34fr)_minmax(0,66fr)] lg:grid-rows-[auto_1fr]">
         <Encabezado id="como-trabajamos-titulo" />
         <DetalleFase activa={mostrada} anunciar={pausado} />
 
-        <div className="tablero-grilla relative overflow-hidden rounded-2xl text-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div ref={ref} className="tablero-grilla relative overflow-hidden rounded-2xl text-white shadow-[0_16px_34px_-22px_rgb(0_0_0/0.34)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="absolute inset-x-0 top-0 z-10 px-5 py-4">
             <BarraTablero titulo="proceso / cómo trabajamos" pausado={pausado} alternar={alternar} />
           </div>
@@ -101,14 +105,14 @@ export default function SeccionComoTrabajamos() {
                 const encendida = i < 4 && i <= activa
                 return (
                   <g key={i}>
-                    <path d={d} fill="none" stroke="white" strokeOpacity={encendida ? 0.35 : 0.1} strokeWidth="1.5" className="transition-[stroke-opacity] duration-700" />
-                    <path d={d} fill="none" stroke="white" strokeOpacity={encendida ? 0.75 : i === 4 ? 0.14 : 0.22} strokeWidth="1.5" className="flujo transition-[stroke-opacity] duration-700" />
+                    <path d={d} fill="none" stroke={i === activa ? 'var(--color-senal)' : 'white'} strokeOpacity={encendida ? 0.35 : 0.17} strokeWidth="1.5" className="transition-[stroke-opacity] duration-700" />
+                    <path d={d} fill="none" stroke={i === activa ? 'var(--color-senal)' : 'white'} strokeOpacity={encendida ? 0.75 : i === 4 ? 0.25 : 0.34} strokeWidth="1.5" className="flujo transition-[stroke-opacity] duration-700" />
                   </g>
                 )
               })}
             </svg>
 
-            {corriendo && rutas[ruta] && <Senal key={clave} d={rutas[ruta]} ms={duracion} largoPx={largoRuta} />}
+            {rutas[ruta] && <Senal key={clave} d={rutas[ruta]} ms={duracion} largoPx={largoRuta} corriendo={corriendo} pausado={pausado} />}
 
             {/* Trigger node: the signal starts here and returns here after the last phase */}
             <div data-node className="relative flex self-start md:absolute md:left-[2.6%] md:top-[20.5%]">
@@ -138,10 +142,10 @@ export default function SeccionComoTrabajamos() {
                   aria-pressed={esActiva}
                   className={`group relative block w-[calc(100%-1.75rem)] text-left transition-opacity duration-500 md:absolute md:w-[19%] ${POSICION[i]} ${
                     i % 2 ? 'ml-7 md:ml-0' : ''
-                  } ${esActiva ? 'opacity-100' : 'opacity-70 hover:opacity-95'}`}
+                  } ${esActiva ? 'opacity-100' : 'opacity-90 hover:opacity-100'}`}
                 >
                   <span className="block text-[13px] font-medium leading-tight text-balance text-white/90">{f.titulo}</span>
-                  <span className="mt-1 block text-[11px] text-white/55">{f.meta}</span>
+                  <span className="mt-1 block text-[11px] text-white/70">{f.meta}</span>
 
                   <span className="relative mt-2.5 block">
                     <Puerto id={`f${i}-in`} lado="in" encendido={i <= activa} recibe={esActiva ? clave : undefined} />
@@ -149,27 +153,27 @@ export default function SeccionComoTrabajamos() {
                     <span
                       className={`relative block rounded-xl border bg-nodo p-2.5 transition-[transform,border-color,box-shadow] duration-500 ease-resorte ${
                         esActiva
-                          ? 'scale-[1.05] border-white/55 shadow-[0_24px_40px_-18px_rgb(0_0_0/0.9)]'
-                          : 'border-white/10 group-hover:border-white/25'
+                          ? 'scale-[1.05] border-senal/75 shadow-[0_24px_40px_-18px_rgb(0_0_0/0.9)]'
+                          : 'border-white/25 group-hover:border-white/40'
                       }`}
                     >
                       {esActiva && <span key={activa} className="recibe pointer-events-none absolute inset-0 rounded-xl" aria-hidden="true" />}
                       <span className="flex items-center justify-between gap-2">
                         <span
                           className={`whitespace-nowrap rounded-md px-2 py-0.5 font-mono text-[10.5px] tabular-nums transition-colors duration-500 ${
-                            esActiva ? 'bg-white text-tablero' : 'bg-white/10 text-white/70'
+                            esActiva ? 'bg-senal/12 text-senal' : 'bg-white/10 text-white/85'
                           }`}
                         >
                           Fase {f.numero}
                         </span>
                         <span
                           aria-hidden="true"
-                          className={`size-1.5 rounded-full transition-colors duration-500 ${esActiva ? 'latido bg-white' : i < activa ? 'bg-white/50' : 'bg-white/15'}`}
+                          className={`size-1.5 rounded-full transition-colors duration-500 ${esActiva ? 'latido bg-senal' : i < activa ? 'bg-white/50' : 'bg-white/30'}`}
                         />
                       </span>
                       {/* On mobile only the active node shows its diagram, keeping the rail short */}
                       <span className={`relative mt-2.5 overflow-hidden rounded-lg bg-black/30 p-2 md:block ${esActiva ? 'block' : 'hidden'} ${esActiva && corriendo ? 'escaneo' : ''}`}>
-                        <PreviewFase indice={i} activa={esActiva} className={`block w-full transition-colors duration-500 ${esActiva ? 'text-white/90' : 'text-white/55'}`} />
+                        <PreviewFase indice={i} activa={esActiva} className={`block w-full transition-colors duration-500 ${esActiva ? 'text-white/90' : 'text-white/73'}`} />
                       </span>
                     </span>
                   </span>

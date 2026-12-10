@@ -7,6 +7,8 @@ import { AnatomiaSprint, PreguntasEntrevista, TraspasoPropiedad } from './Modulo
 import { DesgloseDiseno } from './DesgloseDiseno'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
 import { Logo, Sello } from '../components/Logo'
+import '../components/inicio/inicio.css'
+import './proceso.css'
 
 type Seccion = {
   id: string
@@ -79,23 +81,40 @@ const INDICE = [
   { id: 'relevamiento', t: 'Relevamiento', n: '01' },
   { id: 'propuesta', t: 'Propuesta', n: '02' },
   { id: 'desarrollo', t: 'Desarrollo', n: '03' },
-  { id: 'diseno', t: 'Diseño', n: '—' },
+  { id: 'diseno', t: 'Diseño' },
   { id: 'entrega', t: 'Entrega', n: '04' },
 ]
 
-/** Which index entry is currently in the middle of the viewport. */
 function useSeccionActual() {
   const [actual, setActual] = useState<string | null>(null)
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entradas) => entradas.forEach((e) => e.isIntersecting && setActual(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    INDICE.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
+    const secciones = INDICE.map(({ id }) => document.getElementById(id))
+    let frame: number | undefined
+    const medir = () => {
+      frame = undefined
+      const centro = window.innerHeight / 2
+      const visible = secciones.find((el) => {
+        if (!el) return false
+        const { top, bottom } = el.getBoundingClientRect()
+        return top <= centro && centro < bottom
+      })
+      setActual(visible?.id ?? null)
+    }
+    const actualizar = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(medir)
+    }
+    const main = document.querySelector('.proceso-pagina main')
+    const tamanos = new ResizeObserver(actualizar)
+    if (main) tamanos.observe(main)
+    window.addEventListener('scroll', actualizar, { passive: true })
+    window.addEventListener('resize', actualizar)
+    actualizar()
+    return () => {
+      tamanos.disconnect()
+      window.removeEventListener('scroll', actualizar)
+      window.removeEventListener('resize', actualizar)
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+    }
   }, [])
   return actual
 }
@@ -103,51 +122,34 @@ function useSeccionActual() {
 function Encabezado() {
   const actual = useSeccionActual()
   return (
-    <header className="sticky top-0 z-30 border-b border-tinta/[0.07] bg-papel/90 px-5 backdrop-blur-md sm:px-8">
-      {/* Una sola fila desde lg; en pantallas angostas las fases bajan a una segunda */}
-      <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
-        <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="flex h-20 items-center justify-self-start">
-          <Logo alto={56} className="text-tinta" />
-        </a>
-        <a href="/#como-trabajamos" className="group inline-flex min-h-10 items-center justify-self-end lg:col-start-3 gap-2 text-sm text-tinta-suave transition-colors hover:text-tinta">
-          <Flecha izquierda className="size-4 transition-transform duration-300 ease-salida group-hover:-translate-x-1" />
-          Volver al inicio
-        </a>
-        <nav aria-label="Fases del proceso" className="col-span-2 min-w-0 overflow-x-auto lg:col-span-1 lg:col-start-2 lg:row-start-1">
-          <ol className="mx-auto flex w-max gap-1 pb-3 text-sm lg:pb-0">
-          {INDICE.map((s) => {
-            const esActual = actual === s.id
-            return (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  aria-current={esActual ? 'location' : undefined}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 transition-colors duration-300 ${
-                    esActual ? 'bg-tinta text-papel' : 'text-tinta-suave hover:bg-tinta/[0.06] hover:text-tinta'
-                  }`}
-                >
-                  <span className="font-mono text-[11px] opacity-70">{s.n}</span>
-                  {s.t}
-                </a>
-              </li>
-            )
-          })}
-        </ol>
-        </nav>
-      </div>
-      {/* Reading progress (scroll-driven where supported) */}
-      <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-px origin-left bg-tinta" />
+    <header className="masthead shell proceso-navbar">
+      <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="wordmark">
+        <Logo alto={56} />
+      </a>
+      <nav aria-label="Fases del proceso" className="site-nav">
+        {INDICE.map((s) => (
+          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined}>
+            {s.n && <span aria-hidden="true" className="proceso-nav-numero font-mono text-[11px]">{s.n}</span>}
+            {s.t}
+          </a>
+        ))}
+      </nav>
+      <a href="/#como-trabajamos" className="nav-contact flex items-center gap-2 whitespace-nowrap">
+        <Flecha izquierda className="hidden size-4 shrink-0 sm:block" />
+        Volver al inicio
+      </a>
+      <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-0.5 origin-left bg-senal" />
     </header>
   )
 }
 
 function Portada() {
   return (
-    <section className="px-5 pb-20 pt-16 sm:px-8 lg:pb-28 lg:pt-24">
-      <div className="mx-auto grid max-w-[1200px] items-end gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <section className="espaciado-seccion">
+      <div className="contenedor-landing grid items-end gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="fase-entra">
           <Sello texto="Proceso" />
-          <h1 className="text-[calc(clamp(2.75rem,6.2vw,5.25rem)*var(--escala-display,1))] leading-[0.95] font-medium tracking-[-0.04em] text-balance">
+          <h1 className="text-[calc(clamp(2.75rem,6.2vw,5.25rem)*var(--escala-display,1))] leading-[0.95] font-semibold tracking-[-0.04em] text-balance">
             Cómo trabajamos, fase por fase
           </h1>
           <p className="mt-7 max-w-[52ch] text-xl leading-relaxed text-tinta-suave text-pretty">
@@ -192,8 +194,8 @@ function Portada() {
 function SeccionFase({ s }: { s: Seccion }) {
   const f = FASES[s.indice]
   return (
-    <section id={s.id} aria-labelledby={`${s.id}-titulo`} className="scroll-mt-32 lg:scroll-mt-20 border-t border-tinta/[0.08] px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-[1200px]">
+    <section id={s.id} aria-labelledby={`${s.id}-titulo`} className="proceso-fase espaciado-seccion">
+      <div className="contenedor-landing relative">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div data-revelar>
             <p className="flex items-center gap-2.5 font-mono text-sm tabular-nums text-tinta-suave">
@@ -202,16 +204,16 @@ function SeccionFase({ s }: { s: Seccion }) {
                 Fase {f.numero} <span className="opacity-60">/ 04</span> <span className="mx-1.5 opacity-40">·</span> {s.duracion}
               </span>
             </p>
-            <h2 id={`${s.id}-titulo`} className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
+            <h2 id={`${s.id}-titulo`} className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
               {f.titulo}
             </h2>
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty">{s.intro}</p>
 
-            <div className="mt-10 flex items-center gap-5 rounded-2xl bg-tablero p-4 text-white">
-              <PreviewFase indice={s.indice} activa className="w-28 shrink-0 text-white/85 sm:w-32" />
+            <div className="mt-8 flex items-center gap-4 rounded-xl bg-tablero p-4 text-white">
+              <PreviewFase indice={s.indice} activa className="w-16 shrink-0 text-white/90 sm:w-32" />
               <div>
-                <p className="font-mono text-[11px] text-white/50">Te llevás</p>
-                <ul className="mt-2 space-y-1 text-sm leading-snug">
+                <p className="font-mono text-xs font-medium text-white/85">Te llevás</p>
+                <ul className="mt-2 space-y-1.5 text-sm leading-snug text-white/90">
                   {f.entregables.map((e) => (
                     <li key={e}>{e}</li>
                   ))}
@@ -249,10 +251,10 @@ function SeccionFase({ s }: { s: Seccion }) {
 
 function Cierre() {
   return (
-    <section className="bg-tinta px-5 py-24 text-papel sm:px-8 lg:py-32">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
+    <section data-espacio-fin="compacto" className="proceso-cierre espaciado-seccion bg-tinta text-papel">
+      <div className="contenedor-landing flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
         <div>
-          <h2 className="text-[calc(clamp(2.25rem,5vw,4rem)*var(--escala-display,1))] leading-[1] font-medium tracking-[-0.035em] text-balance">El primer paso es una reunión sin cargo.</h2>
+          <h2 className="text-[calc(clamp(2.25rem,5vw,4rem)*var(--escala-display,1))] leading-[1] font-semibold tracking-[-0.035em] text-balance">El primer paso es una reunión sin cargo.</h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-papel/70 text-pretty">
             En 30 minutos nos contás cómo trabaja tu equipo hoy y te mostramos demos funcionando.
           </p>
@@ -260,12 +262,12 @@ function Cierre() {
         <div className="flex flex-wrap gap-3">
           <a
             href="/#contacto"
-            className="group inline-flex items-center gap-3 rounded-full bg-papel py-3.5 pl-6 pr-5 font-medium text-tinta transition-shadow duration-300 hover:shadow-[0_10px_30px_-10px_rgb(255_255_255/0.35)]"
+            className="cta-inicio proceso-cta-claro gap-3"
           >
             Agendar la reunión
-            <Flecha className="size-4 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
+            <Flecha className="size-4 shrink-0" />
           </a>
-          <a href="/#como-trabajamos" className="inline-flex items-center rounded-full border border-papel/25 px-6 py-3.5 font-medium transition-colors hover:border-papel/60">
+          <a href="/#como-trabajamos" className="cta-inicio proceso-cta-secundario">
             Volver al inicio
           </a>
         </div>
@@ -282,7 +284,7 @@ export default function ProcesoPage() {
     if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
   return (
-    <>
+    <div className="proceso-pagina">
       <Encabezado />
       <main>
         <Portada />
@@ -293,12 +295,12 @@ export default function ProcesoPage() {
         <SeccionFase s={SECCIONES[3]} />
         <Cierre />
       </main>
-      <footer className="bg-tinta px-5 pb-10 text-sm text-papel/50 sm:px-8">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-papel/10 pt-6">
+      <footer className="bg-tinta pb-7 text-sm text-papel/75">
+        <div className="contenedor-landing flex flex-wrap items-center justify-between gap-4 border-t border-papel/15 pt-5">
           <Logo alto={56} className="text-papel" />
           <span>© {new Date().getFullYear()} GEPI Software</span>
         </div>
       </footer>
-    </>
+    </div>
   )
 }
