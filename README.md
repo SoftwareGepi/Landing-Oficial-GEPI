@@ -12,18 +12,18 @@ React 19 + TypeScript, Vite 7 (tres páginas, sin router) y Tailwind CSS 4.
 
 ## Cómo correrlo
 
-Requiere Node.js 20 o superior.
+Requiere Node.js 20.19+ de la rama 20, o 22.12+.
 
 ```bash
 git clone https://github.com/MarcoBarzola22/Landing-Oficial-GEPI.git
 cd Landing-Oficial-GEPI
-npm install
+npm ci
 npm run dev       # servidor de desarrollo (http://localhost:5173)
 npm run build     # revisa tipos (tsc) y genera /dist
 npm run preview   # sirve el build generado
 ```
 
-Si el sistema operativo tiene desactivadas las animaciones (en Windows: *Configuración > Accesibilidad > Efectos visuales*), la intro se saltea y las capas del inicio cambian sin transición, a propósito.
+La intro se reproduce en la primera visita a la landing de la sesión de la pestaña. Se puede omitir con el botón «Omitir introducción» o Escape. Los enlaces directos a una sección tienen prioridad. Si el sistema operativo tiene desactivadas las animaciones (en Windows, *Configuración > Accesibilidad > Efectos visuales*), se omite la intro y las capas del inicio cambian sin transición.
 
 ### Probarlo en el celular
 
@@ -62,7 +62,7 @@ La G queda ajustada y se abre en capas: en computadora, pasando el mouse (la alt
 |---|---|
 | `/` | La landing |
 | `/proceso` | Detalle de cada fase de trabajo |
-| `/proyectos` | Biblioteca de proyectos en carriles |
+| `/proyectos` | Biblioteca de proyectos en retícula con filtros |
 
 ## Orden de la landing (`src/App.tsx`)
 
@@ -83,11 +83,11 @@ La G queda ajustada y se abre en capas: en computadora, pasando el mouse (la alt
 
 - Colores del tema en `src/index.css`: `papel`, `tinta`, `tinta-suave`, `tablero`, `senal` (ámbar) y `senal-oscura` (ámbar legible sobre claro).
 - Fuentes: Schibsted Grotesk y Martian Mono.
-- Margen de sección: `px-5 py-24 sm:px-8 lg:py-32`, contenido en `max-w-[1440px]`.
+- Retícula y espaciado exterior en `src/index.css` mediante `.contenedor-landing` y `.espaciado-seccion`, con contenido de hasta 1440 px. Los bloques pueden usar las variantes compacta y reducida.
 
 ## Pendientes antes de publicar
 
-- **Canal de contacto:** definir `CANAL` en `src/components/SeccionContacto.tsx` (hoy muestra un aviso visible).
+- **Canal de contacto**. Definir `VITE_GEPI_CONTACTO` en `.env.local` o en el entorno de compilación. Usar un enlace `https://wa.me/` con número internacional o una dirección con prefijo `mailto:`. Mientras falte un canal válido, el botón deshabilitado y el aviso solo aparecen en desarrollo.
 - **Precios (decidir en equipo):** en `src/components/datosPrecios.ts` los importes, rangos, alcances y el "No incluye" de cada servicio son de ejemplo. El aviso de la página queda hasta definirlos.
 - **Modalidades de contratación (decidir entre todo el equipo):**
   - ¿"Compra definitiva" incluye algún mantenimiento? Hoy la página dice que no.
