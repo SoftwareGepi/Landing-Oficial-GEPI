@@ -152,7 +152,6 @@ export default function SeccionInicio() {
 </svg>
     </div>
     <canvas className="intro-flight" hidden aria-hidden="true"></canvas>
-    <button type="button" className="intro-skip">Omitir introducción</button>
   </div>
     </div>
   )

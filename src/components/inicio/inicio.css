@@ -202,19 +202,6 @@
 #intro-giro, #intro-giro > path, .intro-letra { transform-box: fill-box; transform-origin: center; }
 .intro-letra, #intro-software > path { opacity: 0; }
 .intro-flight { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.intro-skip {
-  position: absolute;
-  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
-  min-height: 44px;
-  padding-inline: 1rem;
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  border-radius: 7px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: .875rem;
-  font-weight: 550;
-}
-.intro-skip:hover { border-color: var(--ink); }
 html.intro-cover { overflow: hidden; }
 .intro-cover .masthead { opacity: var(--arrival-nav, 0); }
 .intro-cover .hero-copy { opacity: var(--arrival-copy, 0); }

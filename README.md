@@ -23,7 +23,7 @@ npm run build     # revisa tipos (tsc) y genera /dist
 npm run preview   # sirve el build generado
 ```
 
-La intro se reproduce en la primera visita a la landing de la sesión de la pestaña. Se puede omitir con el botón «Omitir introducción» o Escape. Los enlaces directos a una sección tienen prioridad. Si el sistema operativo tiene desactivadas las animaciones (en Windows, *Configuración > Accesibilidad > Efectos visuales*), se omite la intro y las capas del inicio cambian sin transición.
+La intro completa se reproduce al entrar a la landing y al recargarla sin ancla. Los enlaces directos a una sección conservan su destino, también al volver desde Proceso o la Biblioteca. Durante la intro, Escape devuelve el control al visitante. Si el sistema operativo tiene desactivadas las animaciones (en Windows, *Configuración > Accesibilidad > Efectos visuales*), se omite la intro y las capas del inicio cambian sin transición.
 
 ### Probarlo en el celular
 

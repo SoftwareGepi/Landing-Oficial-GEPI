@@ -2,21 +2,6 @@
 // con el mouse encima, o de a una capa con cada toque.
 import { createAssemblyV2 } from './renderizador'
 
-const introSessionKey = 'gepi-intro-vista';
-let introVisited = false;
-
-function primeraVisita() {
-  if (introVisited) return false;
-  introVisited = true;
-  try {
-    if (sessionStorage.getItem(introSessionKey)) return false;
-    sessionStorage.setItem(introSessionKey, '1');
-  } catch {
-    // Si el navegador bloquea el almacenamiento, el registro dura solo mientras esta página siga montada.
-  }
-  return true;
-}
-
 export function montarEscena(raiz) {
   const abort = new AbortController()
   const { signal: señal } = abort
@@ -40,7 +25,6 @@ export function montarEscena(raiz) {
   const hint = $('.ayuda', visual);
   const title = $('#hero-title');
   const intro = $('#intro');
-  const skip = $('.intro-skip', intro);
   const flatLogo = $('.intro-identity', intro);
   const introLettering = $$('#intro-epi, #intro-software', intro);
   const introBg = $('.intro-paper', intro);
@@ -61,6 +45,7 @@ export function montarEscena(raiz) {
   let introViewport;
   let introRaf = 0;
   let introStart = 0;
+  let scrollRestoration;
   let introAnimations = [];
   const introInert = [];
   let frame = 0;
@@ -201,6 +186,7 @@ export function montarEscena(raiz) {
     intro.hidden = true;
     introInert.forEach(element => { element.inert = false; });
     root.classList.remove('intro-cover');
+    history.scrollRestoration = scrollRestoration;
     for (const variable of ['--arrival-nav', '--arrival-copy', '--arrival-controls']) root.style.removeProperty(variable);
     if (!montada) return;
     fit();
@@ -222,6 +208,8 @@ export function montarEscena(raiz) {
       }
     }
     root.classList.add('intro-cover');
+    scrollRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
     scrollTo({ top: 0, behavior: 'instant' });
     cancelAnimationFrame(frame);
     frame = 0;
@@ -313,9 +301,9 @@ export function montarEscena(raiz) {
   fit();
   previous = performance.now();
   paint(previous);
-  // Esperar un frame evita consumir la sesión en el montaje de comprobación de React StrictMode.
+  // Esperar al montaje real de React y dar prioridad a cualquier ancla explícita.
   introStart = requestAnimationFrame(() => {
-    if (!primeraVisita() || location.hash || reduce.matches || document.hidden || !flightRenderer || typeof key.animate !== 'function') return;
+    if (location.hash || reduce.matches || document.hidden || !flightRenderer || typeof key.animate !== 'function') return;
     if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') startIntro();
   });
 
@@ -346,15 +334,10 @@ export function montarEscena(raiz) {
     if (introPhase && introViewport.width === innerWidth && introViewport.height === innerHeight) return;
     resize();
   }, { signal: señal });
-  skip.addEventListener('click', finishIntro, { signal: señal });
   window.addEventListener('keydown', event => {
-    if (!introPhase) return;
-    if (event.key === 'Escape') {
+    if (introPhase && event.key === 'Escape') {
       event.preventDefault();
       finishIntro();
-    } else if (event.key === 'Tab') {
-      event.preventDefault();
-      skip.focus({ preventScroll: true });
     }
   }, { signal: señal });
   window.addEventListener('hashchange', () => {
