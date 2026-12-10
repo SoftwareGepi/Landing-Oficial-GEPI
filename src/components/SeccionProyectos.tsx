@@ -25,15 +25,15 @@ export default function SeccionProyectos() {
   const p = DESTACADOS[activo]
 
   return (
-    <section id="proyectos" aria-labelledby="proyectos-titulo" className="px-5 py-24 sm:px-8 lg:py-32">
-      <div className="mx-auto max-w-[1440px]">
+    <section id="proyectos" aria-labelledby="proyectos-titulo" data-espacio-inicio="compacto" data-espacio-fin="compacto" className="espaciado-seccion">
+      <div className="contenedor-landing">
         <EncabezadoProyectos id="proyectos-titulo" />
 
         <div className="mt-16 grid gap-x-16 lg:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           {/* Escenario fijo (lg+) */}
           <div className="hidden lg:block">
-            <div className="sticky top-24">
-              <div className="tablero-grilla overflow-hidden rounded-2xl p-4 text-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.55)]">
+            <div className="sticky top-[calc(var(--pin)+10px)]">
+              <div className="tablero-grilla overflow-hidden rounded-2xl p-4 text-white shadow-[0_16px_34px_-22px_rgb(0_0_0/0.34)]">
                 <div className="mb-4 flex items-center justify-between font-mono text-xs text-white/55">
                   <span className="flex items-center gap-2.5">
                     <GepiMark className="size-6 text-white" />
@@ -58,9 +58,9 @@ export default function SeccionProyectos() {
                   <a
                     key={q.numero}
                     href={`#proyecto-${q.numero}`}
-                    aria-current={i === activo}
-                    className={`rounded-full border px-4 py-1.5 font-mono text-xs tabular-nums transition-colors ${
-                      i === activo ? 'border-tinta bg-tinta text-papel' : 'border-tinta/20 text-tinta-suave hover:border-tinta/50 hover:text-tinta'
+                    aria-current={i === activo ? 'location' : undefined}
+                    className={`inline-grid min-h-10 min-w-11 place-items-center rounded-[7px] border px-3 font-mono text-xs tabular-nums transition-colors ${
+                      i === activo ? 'border-senal-oscura/60 bg-senal/65 font-semibold text-tinta' : 'border-tinta/20 text-tinta-suave hover:border-tinta/50 hover:text-tinta'
                     }`}
                   >
                     {q.numero}
@@ -71,7 +71,7 @@ export default function SeccionProyectos() {
           </div>
 
           {/* Capítulos */}
-          <div className="space-y-20 lg:space-y-0">
+          <div className="space-y-16 lg:space-y-0">
             {DESTACADOS.map((q, i) => (
               <article
                 key={q.numero}
@@ -80,17 +80,17 @@ export default function SeccionProyectos() {
                 ref={(el) => {
                   capitulos.current[i] = el
                 }}
-                className={`flex scroll-mt-24 flex-col justify-center transition-opacity duration-500 lg:min-h-[85vh] ${i === activo ? '' : 'lg:opacity-35'}`}
+                className="flex scroll-mt-[var(--pin)] flex-col justify-center lg:min-h-[70vh] lg:py-6"
               >
                 <VistaDemo p={q} className="mb-8 rounded-xl lg:hidden" />
 
-                <p aria-hidden="true" className="font-mono text-[clamp(4.5rem,11vw,9rem)] leading-[0.85] font-medium tracking-[-0.06em] text-tinta/12 tabular-nums">
+                <p aria-hidden="true" className={`font-mono text-[clamp(2.5rem,6vw,5rem)] leading-[0.85] font-medium tracking-[-0.06em] text-tinta/30 tabular-nums transition-opacity duration-500 ${i === activo ? '' : 'lg:opacity-75'}`}>
                   {q.numero}
                 </p>
-                <p className="mt-6 font-mono text-xs text-tinta-suave">
+                <p className="mt-3 font-mono text-xs text-tinta-suave">
                   {q.tipo} / {q.contexto}
                 </p>
-                <h3 className="mt-3 text-[calc(clamp(1.75rem,3vw,2.5rem)*var(--escala-display,1))] leading-[1.05] font-medium tracking-[-0.03em] text-balance">{q.titulo}</h3>
+                <h3 className="mt-3 text-[calc(clamp(1.75rem,3vw,2.5rem)*var(--escala-display,1))] leading-[1.05] font-semibold tracking-[-0.03em] text-balance">{q.titulo}</h3>
                 <p className="mt-4 max-w-[48ch] text-lg text-tinta-suave text-pretty">{q.resumen}</p>
 
                 <div className="mt-10 grid gap-5 border-l border-tinta/20 pl-6">
@@ -99,12 +99,12 @@ export default function SeccionProyectos() {
                     <p className="mt-1 max-w-[46ch] text-tinta-suave text-pretty">{q.desafio}</p>
                   </div>
                   <div>
-                    <p className="font-mono text-xs text-tinta-suave">Resultado</p>
-                    <p className="mt-1 max-w-[30ch] text-2xl leading-snug font-medium tracking-[-0.02em] text-pretty">{q.resultado}</p>
+                    <p className="font-mono text-xs text-senal-oscura">Resultado</p>
+                    <p className="mt-1 max-w-[30ch] text-2xl leading-snug font-semibold tracking-[-0.02em] text-pretty">{q.resultado}</p>
                   </div>
                 </div>
 
-                <Etiquetas tags={q.tags} className="mt-8 text-tinta-suave" />
+                <Etiquetas tags={q.tags} className="mt-8 text-tinta-suave [&>li]:whitespace-nowrap [&>li]:border-tinta/15 [&>li]:text-tinta-suave" />
               </article>
             ))}
           </div>

@@ -7,7 +7,7 @@ export function EncabezadoProyectos({ id, className = '' }: { id: string; classN
   return (
     <header className={className}>
       <Sello texto="Proyectos" />
-      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-medium tracking-[-0.035em] text-balance">
+      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-semibold tracking-[-0.035em] text-balance">
         Proyectos y prototipos
       </h2>
       <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-tinta-suave text-pretty">
@@ -21,7 +21,7 @@ export function CtaBiblioteca({ className = '' }: { className?: string }) {
   return (
     <a
       href="/proyectos"
-      className={`group inline-flex items-center gap-3 rounded-full bg-tinta py-3.5 pl-6 pr-5 font-medium text-papel transition-[background-color,box-shadow] duration-300 hover:bg-tinta/85 hover:shadow-[0_10px_24px_-12px_rgb(0_0_0/0.55)] ${className}`}
+      className={`cta-inicio group max-w-full gap-3 focus-visible:outline-tinta ${className}`}
     >
       Explorar la biblioteca completa de proyectos
       <Flecha className="size-4 shrink-0 transition-transform duration-300 ease-salida group-hover:translate-x-1" />

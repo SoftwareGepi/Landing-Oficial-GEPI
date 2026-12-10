@@ -14,14 +14,38 @@ export const SECCIONES = [
 export default function Navbar() {
   const [actual, setActual] = useState('inicio')
   useEffect(() => {
-    // La sección que cruza el medio de la pantalla
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActual(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    // "contacto" no tiene enlace propio en el menú
-    ;[...SECCIONES.map((s) => s.id), 'contacto'].forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
+    const secciones = [...SECCIONES.map((s) => s.id), 'contacto']
+      .map((id) => document.getElementById(id))
+      .filter((seccion) => seccion !== null)
+    const pie = document.querySelector<HTMLElement>('.pie-landing')
+    if (pie) secciones.push(pie)
+
+    let frame: number | undefined
+    const actualizar = () => {
+      frame = undefined
+      const centro = window.innerHeight / 2
+      // Una sola sección contiene el centro, también al cruzar un límite hacia arriba.
+      const visible = secciones.find((seccion) => {
+        const { top, bottom } = seccion.getBoundingClientRect()
+        return top <= centro && centro < bottom
+      })
+      if (visible) setActual(visible.id || 'contacto')
+    }
+    const solicitarActualizacion = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(actualizar)
+    }
+
+    const tamanos = new ResizeObserver(solicitarActualizacion)
+    secciones.forEach((seccion) => tamanos.observe(seccion))
+    window.addEventListener('scroll', solicitarActualizacion, { passive: true })
+    window.addEventListener('resize', solicitarActualizacion)
+    solicitarActualizacion()
+    return () => {
+      tamanos.disconnect()
+      window.removeEventListener('scroll', solicitarActualizacion)
+      window.removeEventListener('resize', solicitarActualizacion)
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   return (
