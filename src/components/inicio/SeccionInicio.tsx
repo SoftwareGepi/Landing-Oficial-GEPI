@@ -40,8 +40,10 @@ export default function SeccionInicio() {
         <text x="1327" y="216" className="dimension-name">ARCO GUÍA</text>
         <text x="1498" y="381" className="dimension-name">ESPESOR DEL CABEZAL</text>
         <text x="1498" y="400" data-head-dimension>26 u</text>
-        <text x="1380" y="709">272 u</text>
-        <text x="1380" y="723" className="dimension-name">ANCHO DE BASE</text>
+        <g className="plan-base-dimension">
+          <text x="1498" y="719">272 u</text>
+          <text x="1498" y="733" className="dimension-name">ANCHO DE BASE</text>
+        </g>
       </g>
       <g className="plan-response" fill="none">
         <path className="guide" pathLength="100" d="M842 462a307 286 0 0 1 614 0" stroke="#777267" strokeWidth="1" />
@@ -108,10 +110,12 @@ export default function SeccionInicio() {
             </div>
             <figcaption className="scene-caption">
               <h2 id="hero-proceso" className="visually-hidden" tabIndex={-1}>Capas del software</h2>
-              <div className="outcome" hidden>
-                <p>Todo conectado.</p>
+              <div className="scene-guide">
+                <div className="outcome" hidden>
+                  <p>Explorá las capas del software.</p>
+                </div>
+                <p className="ayuda" hidden></p>
               </div>
-              <p className="ayuda" hidden></p>
             </figcaption>
           </figure>
         </div>
@@ -148,6 +152,7 @@ export default function SeccionInicio() {
 </svg>
     </div>
     <canvas className="intro-flight" hidden aria-hidden="true"></canvas>
+    <button type="button" className="intro-skip">Omitir introducción</button>
   </div>
     </div>
   )

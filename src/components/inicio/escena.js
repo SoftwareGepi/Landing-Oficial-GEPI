@@ -2,6 +2,21 @@
 // con el mouse encima, o de a una capa con cada toque.
 import { createAssemblyV2 } from './renderizador'
 
+const introSessionKey = 'gepi-intro-vista';
+let introVisited = false;
+
+function primeraVisita() {
+  if (introVisited) return false;
+  introVisited = true;
+  try {
+    if (sessionStorage.getItem(introSessionKey)) return false;
+    sessionStorage.setItem(introSessionKey, '1');
+  } catch {
+    // Si el navegador bloquea el almacenamiento, el registro dura solo mientras esta página siga montada.
+  }
+  return true;
+}
+
 export function montarEscena(raiz) {
   const abort = new AbortController()
   const { signal: señal } = abort
@@ -18,11 +33,14 @@ export function montarEscena(raiz) {
   const storyBox = $('.stories', stage);
   const layerKey = $('.layer-key', visual);
   const drawing = $('.drawing-field', site);
+  const plan = $('svg', drawing);
+  const guide = $('.scene-guide', visual);
   const stories = $$('.story', stage);
   const outcome = $('.outcome', visual);
   const hint = $('.ayuda', visual);
   const title = $('#hero-title');
   const intro = $('#intro');
+  const skip = $('.intro-skip', intro);
   const flatLogo = $('.intro-identity', intro);
   const introLettering = $$('#intro-epi, #intro-software', intro);
   const introBg = $('.intro-paper', intro);
@@ -42,7 +60,9 @@ export function montarEscena(raiz) {
   let introPhase = false;
   let introViewport;
   let introRaf = 0;
+  let introStart = 0;
   let introAnimations = [];
+  const introInert = [];
   let frame = 0;
   let height = 0;
   let width = 0;
@@ -82,9 +102,25 @@ export function montarEscena(raiz) {
     stories.forEach((story, i) => { story.hidden = i !== index; });
     outcome.hidden = !done;
     hint.hidden = !renderer || (mouse.matches && index >= 0);
-    hint.textContent = mouse.matches ? 'Pasá el mouse por la G'
-      : index < 0 ? 'Tocá la G para abrirla'
+    hint.textContent = mouse.matches ? 'Mové el mouse de arriba hacia abajo sobre la G.'
+      : index < 0 ? 'Tocá la G para recorrer las capas.'
       : index < 3 ? 'Tocá otra vez para la siguiente capa' : 'Tocá otra vez para ajustar';
+  }
+
+  function alignReadingMask() {
+    if (hovered < 0) {
+      plan.style.removeProperty("--plan-reading-mask");
+      return;
+    }
+    const text = stories[hovered].getBoundingClientRect();
+    const background = plan.getBoundingClientRect();
+    const x = text.left + text.width / 2 - background.left;
+    const y = text.top + text.height / 2 - background.top;
+    const radiusX = text.width * .73 + 21;
+    const radiusY = text.height * .78 + 30;
+    plan.style.setProperty("--plan-reading-mask",
+      "radial-gradient(ellipse " + radiusX + "px " + radiusY + "px at " + x + "px " + y +
+      "px, rgb(0 0 0 / .17) 50%, rgb(0 0 0 / .42) 68%, #000 100%)");
   }
 
   function startPose(hideKey = false, signal = 0, contact = 0) {
@@ -141,6 +177,13 @@ export function montarEscena(raiz) {
       const center = clamp(pose.anchor[1] / height, .34, .67);
       storyBox.style.setProperty('--story-center', (50 + (center * 100 - 50) * .76).toFixed(2) + '%');
     }
+    if (pose.baseBounds) {
+      const { left, right, bottom } = pose.baseBounds;
+      guide.style.setProperty("--mechanism-center", ((left + right) / 2) + "px");
+      const lift = Math.max(0, Math.min(compact.matches ? 12 : 26, height - bottom - 21));
+      guide.style.setProperty("--guide-lift", -lift + "px");
+    }
+    alignReadingMask();
     if (moving) schedule();
   }
 
@@ -151,16 +194,15 @@ export function montarEscena(raiz) {
   function finishIntro() {
     if (!introPhase) return;
     introPhase = false;
-    const restoreFocus = intro.contains(document.activeElement);
+    const restoreFocus = intro.contains(document.activeElement) && !location.hash;
     cancelAnimationFrame(introRaf);
     introAnimations.forEach(animation => animation.cancel());
     introAnimations = [];
     intro.hidden = true;
-    site.inert = false;
+    introInert.forEach(element => { element.inert = false; });
     root.classList.remove('intro-cover');
     for (const variable of ['--arrival-nav', '--arrival-copy', '--arrival-controls']) root.style.removeProperty(variable);
     if (!montada) return;
-    scrollTo({ top: 0, behavior: 'instant' });
     fit();
     previous = performance.now();
     paint(previous);
@@ -171,7 +213,14 @@ export function montarEscena(raiz) {
     introPhase = true;
     introViewport = { width: innerWidth, height: innerHeight };
     intro.hidden = false;
-    site.inert = true;
+    // Dejar alcanzable solo la intro, incluso por teclado, hasta que se cierre.
+    for (let layer = intro; layer.parentElement !== document.body; layer = layer.parentElement) {
+      for (const sibling of layer.parentElement.children) {
+        if (sibling === layer || !(sibling instanceof HTMLElement) || sibling.inert) continue;
+        sibling.inert = true;
+        introInert.push(sibling);
+      }
+    }
     root.classList.add('intro-cover');
     scrollTo({ top: 0, behavior: 'instant' });
     cancelAnimationFrame(frame);
@@ -264,14 +313,11 @@ export function montarEscena(raiz) {
   fit();
   previous = performance.now();
   paint(previous);
-  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-  const reload = navigationType === 'reload';
-  const mayAnimate = flightRenderer && !reduce.matches && !document.hidden && typeof key.animate === 'function';
-  if (mayAnimate && (reload || (!location.hash && navigationType !== 'back_forward'))) {
-    history.scrollRestoration = 'manual';
-    if (reload && location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
-    startIntro();
-  }
+  // Esperar un frame evita consumir la sesión en el montaje de comprobación de React StrictMode.
+  introStart = requestAnimationFrame(() => {
+    if (!primeraVisita() || location.hash || reduce.matches || document.hidden || !flightRenderer || typeof key.animate !== 'function') return;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') startIntro();
+  });
 
   const next = () => open(hovered >= 3 ? -1 : hovered + 1);
   // Con mouse, la altura del puntero elige la capa
@@ -300,12 +346,27 @@ export function montarEscena(raiz) {
     if (introPhase && introViewport.width === innerWidth && introViewport.height === innerHeight) return;
     resize();
   }, { signal: señal });
+  skip.addEventListener('click', finishIntro, { signal: señal });
   window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && introPhase) finishIntro();
+    if (!introPhase) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      finishIntro();
+    } else if (event.key === 'Tab') {
+      event.preventDefault();
+      skip.focus({ preventScroll: true });
+    }
+  }, { signal: señal });
+  window.addEventListener('hashchange', () => {
+    if (location.hash && introPhase) finishIntro();
   }, { signal: señal });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && introPhase) finishIntro();
   }, { signal: señal });
+  window.addEventListener('scroll', () => {
+    if (hovered >= 0) alignReadingMask();
+  }, { passive: true, signal: señal });
+  mouse.addEventListener('change', schedule, { signal: señal });
   reduce.addEventListener('change', resize, { signal: señal });
   document.fonts?.ready.then(() => {
     if (montada && !introPhase) { fit(); schedule(); }
@@ -314,6 +375,7 @@ export function montarEscena(raiz) {
   return () => {
     montada = false;
     abort.abort();
+    cancelAnimationFrame(introStart);
     finishIntro();
     cancelAnimationFrame(frame);
   };

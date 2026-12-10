@@ -565,7 +565,13 @@ export function createAssemblyV2(canvas, context) {
         brushing: .18, engraving: reflection, tint: wrench ? studioPalette.key : undefined, tintWeight: studio, ...keyFinish
       });
       if (!wrench) tracePin(view, pin, lidZ - .15, signal, pinSize);
-      return { anchor: anchor?.position, keyView, keyZ, thickness, keyFinish, studio, keySurface: surface.key };
+      const basePoints = open === 0 && !hideKey && platformMesh.flatMap(point => [view(point, -3), view(point, -3 - deckDepth)]);
+      const baseBounds = basePoints ? {
+        left: Math.min(...basePoints.map(([x]) => x)),
+        right: Math.max(...basePoints.map(([x]) => x)),
+        bottom: Math.max(...basePoints.map(([, y]) => y))
+      } : null;
+      return { anchor: anchor?.position, keyView, keyZ, thickness, keyFinish, studio, keySurface: surface.key, baseBounds };
     }
 
     function fly(width, height, source, dest, pose) {
