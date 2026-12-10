@@ -1,0 +1,60 @@
+.inversion-modalidades :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+}
+
+.inversion-modalidades tbody th {
+  font-weight: 400;
+}
+
+@media (width < 48rem) {
+  .inversion-modalidades,
+  .inversion-modalidades tbody {
+    display: block;
+  }
+
+  .inversion-modalidades tbody tr {
+    display: grid;
+    gap: 0.875rem;
+    padding: 1.25rem 0.5rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .inversion-detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .inversion-modalidades {
+    table-layout: fixed;
+  }
+
+  .inversion-modalidades :is(th, td) {
+    padding: 1.25rem;
+  }
+
+  .inversion-modalidades thead {
+    border-bottom: 1px solid rgb(20 20 19 / 0.2);
+  }
+
+  .inversion-modalidades thead th {
+    font: 500 0.75rem / 1.4 var(--font-mono);
+    color: var(--color-senal-oscura);
+  }
+
+  .inversion-modalidades thead th:first-child {
+    width: 40%;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .inversion-detalle > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+@media (width >= 64rem) {
+  .inversion-detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
