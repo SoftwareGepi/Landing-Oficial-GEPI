@@ -1,11 +1,62 @@
+import { useEffect, useRef } from 'react'
 import { Sello } from './Logo'
 import { SERVICIOS } from './datosServicios'
 import './servicios.css'
 
+const SEÑALES = [
+  ['M47 28h19v20h12', 'M108 48h12V28h19', 'M108 48h12v20h19'],
+  ['M48 21h24v25h18', 'M48 46h42', 'M48 71h24V46h18'],
+  ['M12 18h82v52H12z', 'M112 12h62v40h-62z'],
+  ['M20 31 69 12l49 19 12 0v-8h9', 'M20 46l49 19 49-19v8h21', 'M20 61l49 19 49-19h12v8h9'],
+]
+
 /** Problema y servicios en una sola sección: lo que te pasa → lo que armamos. */
 export default function SeccionServicios() {
+  const seccion = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!seccion.current) return
+    const diagramas = seccion.current.querySelectorAll<SVGSVGElement>('.servicios-diagrama')
+    const movimiento = matchMedia('(max-width: 740px) and (prefers-reduced-motion: no-preference)')
+    let cuadro = 0
+
+    function actualizar() {
+      cuadro = 0
+      const alto = window.innerHeight
+      const avances = Array.from(diagramas, (diagrama) => {
+        const rect = diagrama.getBoundingClientRect()
+        return Math.max(0, Math.min(1, (alto - rect.top) / (alto * .72 + rect.height)))
+      })
+      diagramas.forEach((diagrama, i) => diagrama.style.setProperty('--avance-diagrama', String(avances[i])))
+    }
+
+    function programar() {
+      if (movimiento.matches && !cuadro) cuadro = requestAnimationFrame(actualizar)
+    }
+
+    function configurar() {
+      window.removeEventListener('scroll', programar)
+      window.removeEventListener('resize', programar)
+      cancelAnimationFrame(cuadro)
+      cuadro = 0
+      if (!movimiento.matches) return
+      window.addEventListener('scroll', programar, { passive: true })
+      window.addEventListener('resize', programar)
+      programar()
+    }
+
+    configurar()
+    movimiento.addEventListener('change', configurar)
+    return () => {
+      movimiento.removeEventListener('change', configurar)
+      window.removeEventListener('scroll', programar)
+      window.removeEventListener('resize', programar)
+      cancelAnimationFrame(cuadro)
+    }
+  }, [])
+
   return (
-    <section id="servicios" aria-labelledby="servicios-titulo" className="espaciado-seccion tablero-grilla text-white">
+    <section ref={seccion} id="servicios" aria-labelledby="servicios-titulo" className="espaciado-seccion tablero-grilla text-white">
       <div className="contenedor-landing">
         <header>
           <Sello texto="Servicios" className="text-white/75 [&_svg]:text-white" />
@@ -18,10 +69,10 @@ export default function SeccionServicios() {
           </p>
         </header>
 
-        <ol className="mt-10 divide-y divide-white/20 border-y border-white/20 lg:mt-12">
+        <ol className="servicios-lista mt-10 divide-y divide-white/20 border-y border-white/20 lg:mt-12">
           {SERVICIOS.map((s, i) => (
             <li key={s.nombre} data-revelar className="servicios-fila grid gap-6 py-8 lg:py-12">
-              <div>
+              <div className="servicios-problema">
                 <p className="font-mono text-xs text-senal">0{i + 1} · Lo que te pasa</p>
                 <p className="mt-2.5 max-w-[26ch] text-xl leading-tight font-medium tracking-[-0.02em] text-white/80 sm:text-[1.5rem] lg:text-[1.75rem]">“{s.dolor}”</p>
               </div>
@@ -43,9 +94,13 @@ export default function SeccionServicios() {
                   <svg
                     viewBox="0 0 186 92"
                     aria-hidden="true"
-                    className="w-full max-w-[12rem] fill-none stroke-white/80 stroke-[1] lg:max-w-[13.5rem] [&_.datum]:stroke-white/40 [&_.datum]:[stroke-dasharray:3_3] [&_.signal]:fill-senal [&_.signal]:stroke-senal"
-                    dangerouslySetInnerHTML={{ __html: s.dibujo }}
-                  />
+                    className="servicios-diagrama w-full max-w-[12rem] fill-none stroke-white/80 stroke-[1] lg:max-w-[13.5rem] [&_.datum]:stroke-white/40 [&_.datum]:[stroke-dasharray:3_3] [&_.signal]:fill-senal [&_.signal]:stroke-senal"
+                  >
+                    <g dangerouslySetInnerHTML={{ __html: s.dibujo }} />
+                    <g className={i === 2 ? 'servicios-trazas servicios-trazas-pantallas' : 'servicios-trazas'}>
+                      {SEÑALES[i].map((trazo) => <path key={trazo} d={trazo} pathLength="1" />)}
+                    </g>
+                  </svg>
                   <figcaption className="mt-1.5 font-mono text-xs leading-relaxed text-white/75">
                     {s.tecnologia.split(' · ').map((grupo) => grupo.replaceAll(' ', '\u00a0')).join('\u00a0· ')}
                   </figcaption>

@@ -7,8 +7,10 @@ import { AnatomiaSprint, PreguntasEntrevista, TraspasoPropiedad } from './Modulo
 import { DesgloseDiseno } from './DesgloseDiseno'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
 import { Logo, Sello } from '../components/Logo'
+import { ControlMenuMobile, useMenuMobile } from '../components/MenuMobile'
 import '../components/inicio/inicio.css'
 import './proceso.css'
+import './proceso-mobile.css'
 
 type Seccion = {
   id: string
@@ -121,23 +123,39 @@ function useSeccionActual() {
 
 function Encabezado() {
   const actual = useSeccionActual()
-  return (
-    <header className="masthead shell proceso-navbar">
-      <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="wordmark">
-        <Logo alto={56} />
-      </a>
-      <nav aria-label="Fases del proceso" className="site-nav">
-        {INDICE.map((s) => (
-          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined}>
+  const menu = useMenuMobile()
+  useEffect(() => {
+    if (!menu.abierto) return
+    const lista = document.getElementById(menu.id)?.querySelector<HTMLElement>('.proceso-nav-lista')
+    const enlace = lista?.querySelector<HTMLElement>('[aria-current]')
+    if (lista && enlace) lista.scrollTop = Math.max(0, enlace.offsetTop + enlace.offsetHeight - lista.clientHeight)
+  }, [menu.abierto, menu.id])
+  const enlaces = INDICE.map((s) => (
+          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
             {s.n && <span aria-hidden="true" className="proceso-nav-numero font-mono text-[11px]">{s.n}</span>}
             {s.t}
           </a>
-        ))}
+        ))
+  return (
+    <header ref={menu.barra} className="masthead shell proceso-navbar masthead--disclosure" data-menu-open={menu.abierto || undefined}>
+      <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="wordmark">
+        <Logo alto={56} />
+      </a>
+      <nav aria-label="Fases del proceso" className="site-nav proceso-nav-escritorio">
+        {enlaces}
+      </nav>
+      <nav id={menu.id} aria-label="Fases del proceso" className="proceso-nav-mobile" inert={!menu.abierto} aria-hidden={!menu.abierto}>
+        <div className="proceso-nav-recorte">
+          <div className="proceso-nav-lista">
+            {enlaces}
+          </div>
+        </div>
       </nav>
       <a href="/#como-trabajamos" className="nav-contact flex items-center gap-2 whitespace-nowrap">
         <Flecha izquierda className="hidden size-4 shrink-0 sm:block" />
         Volver al inicio
       </a>
+      <ControlMenuMobile menu={menu} etiqueta="Índice" />
       <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-0.5 origin-left bg-senal" />
     </header>
   )
@@ -145,7 +163,7 @@ function Encabezado() {
 
 function Portada() {
   return (
-    <section className="espaciado-seccion">
+    <section className="proceso-portada espaciado-seccion">
       <div className="contenedor-landing grid items-end gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="fase-entra">
           <Sello texto="Proceso" />
@@ -159,8 +177,8 @@ function Portada() {
         </div>
 
         {/* Mini map: a packet keeps travelling down the four phases */}
-        <ol className="tablero-grilla relative rounded-2xl p-3 text-white fase-entra" style={{ animationDelay: '120ms' }}>
-          <span aria-hidden="true" className="absolute bottom-10 left-[33px] top-10 w-px bg-white/15">
+        <ol className="proceso-mapa tablero-grilla relative rounded-2xl p-3 text-white fase-entra" style={{ animationDelay: '120ms' }}>
+          <span aria-hidden="true" className="proceso-mapa-recorrido absolute bottom-10 left-[33px] top-10 w-px bg-white/15">
             <span
               className="absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_2px_rgb(255_255_255/0.5)]"
               style={{ animation: 'recorre-y 5s cubic-bezier(0.55,0,0.3,1) infinite' }}
@@ -171,7 +189,7 @@ function Portada() {
             return (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="group relative flex items-center gap-4 rounded-xl px-4 py-3.5 transition-colors hover:bg-white/[0.06]">
-                  <span className="relative z-10 grid size-[18px] shrink-0 place-items-center rounded-full border border-white/40 bg-tablero">
+                  <span className="proceso-mapa-nodo relative z-10 grid size-[18px] shrink-0 place-items-center rounded-full border border-white/40 bg-tablero">
                     <span className="size-1.5 rounded-full bg-white/70" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -196,7 +214,7 @@ function SeccionFase({ s }: { s: Seccion }) {
   return (
     <section id={s.id} aria-labelledby={`${s.id}-titulo`} className="proceso-fase espaciado-seccion">
       <div className="contenedor-landing relative">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="proceso-fase-reticula grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div data-revelar>
             <p className="flex items-center gap-2.5 font-mono text-sm tabular-nums text-tinta-suave">
               <GepiMark className="size-6 shrink-0 text-tinta" />
@@ -209,7 +227,7 @@ function SeccionFase({ s }: { s: Seccion }) {
             </h2>
             <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty">{s.intro}</p>
 
-            <div className="mt-8 flex items-center gap-4 rounded-xl bg-tablero p-4 text-white">
+            <div className="proceso-entregable mt-8 flex items-center gap-4 rounded-xl bg-tablero p-4 text-white">
               <PreviewFase indice={s.indice} activa className="w-16 shrink-0 text-white/90 sm:w-32" />
               <div>
                 <p className="font-mono text-xs font-medium text-white/85">Te llevás</p>
@@ -225,7 +243,7 @@ function SeccionFase({ s }: { s: Seccion }) {
           {/* What we do: a small node rail, echoing the canvas */}
           <div data-revelar style={{ ['--retraso' as string]: '120ms' }}>
             <h3 className="font-mono text-sm text-tinta-suave">Qué hacemos</h3>
-            <ol className="relative mt-6">
+            <ol className="proceso-pasos relative mt-6">
               <span aria-hidden="true" className="absolute bottom-6 left-[8.5px] top-3 w-px bg-tinta/15" />
               {s.pasos.map((p, i) => (
                 <li key={p.t} className="relative pb-8 pl-10 last:pb-0">
@@ -252,14 +270,14 @@ function SeccionFase({ s }: { s: Seccion }) {
 function Cierre() {
   return (
     <section data-espacio-fin="compacto" className="proceso-cierre espaciado-seccion bg-tinta text-papel">
-      <div className="contenedor-landing flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
+      <div className="proceso-cierre-contenido contenedor-landing flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
         <div>
           <h2 className="text-[calc(clamp(2.25rem,5vw,4rem)*var(--escala-display,1))] leading-[1] font-semibold tracking-[-0.035em] text-balance">El primer paso es una reunión sin cargo.</h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-papel/70 text-pretty">
             En 30 minutos nos contás cómo trabaja tu equipo hoy y te mostramos demos funcionando.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="proceso-cierre-acciones flex flex-wrap gap-3">
           <a
             href="/#contacto"
             className="cta-inicio proceso-cta-claro gap-3"
@@ -295,7 +313,7 @@ export default function ProcesoPage() {
         <SeccionFase s={SECCIONES[3]} />
         <Cierre />
       </main>
-      <footer className="bg-tinta pb-7 text-sm text-papel/75">
+      <footer className="proceso-pie bg-tinta pb-7 text-sm text-papel/75">
         <div className="contenedor-landing flex flex-wrap items-center justify-between gap-4 border-t border-papel/15 pt-5">
           <Logo alto={56} className="text-papel" />
           <span>© {new Date().getFullYear()} GEPI Software</span>

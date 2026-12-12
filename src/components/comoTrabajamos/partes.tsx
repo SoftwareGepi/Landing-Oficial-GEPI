@@ -42,14 +42,20 @@ export function DetalleFase({ activa, anunciar }: { activa: number; anunciar: bo
         ))}
       </div>
 
-      <a
-        href="/proceso"
-        className="cta-inicio group mt-10 max-w-full gap-3 focus-visible:outline-tinta"
-      >
-        Ver detalle completo de cada fase
-        <Flecha className="size-4 shrink-0 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
-      </a>
+      <EnlaceProceso />
     </div>
+  )
+}
+
+export function EnlaceProceso() {
+  return (
+    <a
+      href="/proceso"
+      className="cta-inicio group mt-10 max-w-full gap-3 focus-visible:outline-tinta"
+    >
+      Ver detalle completo de cada fase
+      <Flecha className="size-4 shrink-0 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
+    </a>
   )
 }
 

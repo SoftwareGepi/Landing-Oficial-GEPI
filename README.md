@@ -125,7 +125,7 @@ Las secciones comparten contenedor, márgenes laterales y espaciado vertical. El
 | Instrucciones iniciales de entrega | `20169d9` |
 | UX02.1 · Reproducción completa de la intro | `fe2722b` |
 
-## Cómo revisar la entrega
+## Cómo revisar la entrega desktop
 
 Desde un clon del repositorio, correr la rama de trabajo en el puerto 5174.
 
@@ -160,9 +160,39 @@ Abrir las rutas `/`, `/proceso` y `/proyectos` en ambos puertos con el mismo anc
 - UX02.1 se comparó con `main` a **1440×900 y 390×844**. El logotipo completo coincidió píxel a píxel en ambos tamaños. Se verificaron formación, transferencia, encastre, recargas consecutivas, acceso directo con anclas, regreso desde ambas páginas, Escape y movimiento reducido.
 - El toque se emuló en Playwright. La suspensión fuera de vista se probó con scroll y la de pestaña oculta con un evento simulado. Queda pendiente la revisión en dispositivos físicos.
 
+## Registro de cambios de la entrega responsive
+
+La rama `feat/mobile-responsive` parte de la entrega desktop en `83993a0`. El trabajo cubre la landing, Proceso y Biblioteca. Los recorridos animados mantienen alternativas para orientación horizontal y movimiento reducido.
+
+### Landing
+
+- **Inicio · MOBILE-01–05.** Cinematic V5 reutiliza el renderizador de la G en mobile vertical táctil de hasta 740 px con movimiento normal. El scroll extrae y reinserta una placa a la vez, sincroniza los textos y el plano técnico y oscurece la escena hacia Servicios. Se compactaron la portada y su transición, se redujo la distancia de extracción y se fijó el encuadre móvil desde el primer cuadro. [Inicio](src/components/inicio/SeccionInicio.tsx) · [Motor de la escena](src/components/inicio/escena.js).
+- **Servicios · MOBILE-06–07.** Los diagramas pasan junto al problema del cliente y responden al scroll. Las etiquetas y CTA usan el amarillo GEPI, y las tecnologías monoespaciadas quedan debajo de la descripción, antes del CTA. [Servicios](src/components/SeccionServicios.tsx) · [Estilos](src/components/servicios.css).
+- **Proceso · MOBILE-08–14 y MOBILE-27.** Las cuatro fases usan paneles que se superponen de forma progresiva y reversible con scroll nativo. El relevo respeta el espacio de lectura y sincroniza las microanimaciones de los diagramas. El CTA aparece al final del recorrido visual y se revela antes al recibir foco de teclado. Durante el apilado, una lista equivalente expone las cuatro fases a tecnologías asistivas. Con movimiento reducido, las tarjetas se muestran en una secuencia estática. [Proceso mobile](src/components/comoTrabajamos/ProcesoMobile.tsx).
+- **Proyectos · MOBILE-15–16.** Las capturas estáticas ganan presencia en marcos técnicos y pueden ampliarse con «Explorar captura». Product Focus aplica un movimiento reversible a la captura, con una variante estática para movimiento reducido. El visor permite cerrar con Escape y devuelve el foco al disparador. [Proyectos](src/components/SeccionProyectos.tsx) · [Capturas y visor](src/components/proyectos/MuestraProyectoMobile.tsx).
+- **Inversión · MOBILE-17–19.** Las opciones y modalidades se presentan en filas editoriales, con precios claros y separadores discretos. El acordeón permite abrir una sola opción y cerrarlas todas. La primera opción inicia cerrada en mobile y desktop. [Inversión](src/components/SeccionPrecios.tsx) · [Estilos](src/components/precios.css).
+- **Equipo · MOBILE-20–22.** Tres retratos horizontales seleccionan un único perfil. El estado activo se distingue a color y con una línea amarilla. Se puede cambiar de integrante tocando un retrato, usando las flechas del teclado o deslizando el perfil. [Equipo mobile](src/components/equipo/EquipoMobile.tsx).
+- **Contacto, footer y navbar · MOBILE-23–24.** Contacto destaca la primera reunión sin cargo de 30 minutos y usa el canal definido en `VITE_GEPI_CONTACTO`. El pie agrupa la navegación en dos columnas y permite volver arriba. El menú se expande desde la barra, señala la sección activa y cierra al elegir un enlace, tocar fuera o pulsar Escape. [Contacto](src/components/SeccionContacto.tsx) · [Footer](src/components/PiePagina.tsx) · [Menú compartido](src/components/MenuMobile.tsx).
+
+### Página independiente de Proceso
+
+- **MOBILE-25 y MOBILE-27.** El índice se integra con la barra móvil. Se compactaron las cuatro fases y sus entregables, las preguntas abiertas y cerradas, y el calendario completo de diez días hábiles. Los cuatro niveles de Diseño se seleccionan manualmente en mobile. El traspaso conserva sus seis elementos y muestra el estado final con movimiento reducido. Los diagramas de Diseño tienen marcadores propios por instancia para conservar las puntas de flecha en escritorio. [Página de Proceso](src/proceso/ProcesoPage.tsx) · [Módulos](src/proceso/ModulosFases.tsx) · [Niveles de Diseño](src/proceso/DesgloseDiseno.tsx).
+
+### Biblioteca de Proyectos
+
+- **MOBILE-26–27.** El índice móvil salta a Prototipos o Sistemas en producción y ajusta el filtro si la categoría está oculta. Los enlaces directos y las recargas por fragmento sitúan el encabezado debajo de la navbar y los filtros. Los tres filtros conservan sus conteos 8 / 4 / 4. En mobile, los ocho SVG de muestra se pueden ampliar en el visor y Product Focus usa una amplitud menor que en la landing. La biblioteca reutiliza el CTA de Contacto y el footer conserva el regreso a la landing. [Biblioteca](src/proyectos/ProyectosPage.tsx) · [Retícula](src/proyectos/BibliotecaReticula.tsx).
+
+### Validación responsive
+
+Para revisar esta entrega, usar `feat/mobile-responsive` con `npm run dev` y abrir `/`, `/proceso` y `/proyectos`. La referencia de escritorio para esta comparación es `83993a0`.
+
+- Pasaron `npm run build` y `git diff --check`.
+- Se probaron las tres rutas en Chromium a **320×568, 360×800, 390×844, 430×932, 844×390, 768×1024, 1280×800 y 1440×900**. La revisión incluyó anclas con carga ralentizada, recarga e historial, menú y foco, visores, recorrido reversible y movimiento reducido.
+- Quedan pendientes Safari, dispositivos físicos y lectores de pantalla reales. Los cambios técnicos verificados están listos para subir como rama de desarrollo. La publicación en producción sigue sujeta a los pendientes de abajo.
+
 ## Pendientes antes de publicar
 
-- **Canal de contacto**. Definir `VITE_GEPI_CONTACTO` en `.env.local` o en el entorno de compilación. Usar un enlace `https://wa.me/` con número internacional o una dirección con prefijo `mailto:`. Mientras falte un canal válido, el botón deshabilitado y el aviso solo aparecen en desarrollo.
+- **Canal de contacto.** Definir `VITE_GEPI_CONTACTO` en `.env.local` o en el entorno de compilación. Usar un enlace `https://wa.me/` con número internacional o una dirección con prefijo `mailto:`. En mobile, si falta un canal válido, el CTA permanece deshabilitado y muestra un aviso. El detalle de configuración se muestra solo en desarrollo.
 - **Precios (decidir en equipo):** en `src/components/datosPrecios.ts` los importes, rangos, alcances y el "No incluye" de cada servicio son de ejemplo. El aviso de la página queda hasta definirlos.
 - **Modalidades de contratación (decidir entre todo el equipo):**
   - ¿"Compra definitiva" incluye algún mantenimiento? Hoy la página dice que no.

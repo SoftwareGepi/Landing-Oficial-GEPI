@@ -1,0 +1,24 @@
+.visual-track[data-experimento-g="umbrales"]::after {
+  content: "";
+  display: block;
+  block-size: calc((100svh - var(--pin)) * 1.35);
+}
+
+.visual-track[data-experimento-g="umbrales"] .visual {
+  position: sticky;
+  top: var(--pin);
+  min-block-size: calc(100svh - var(--pin) - 8px);
+  justify-content: center;
+}
+
+[data-machined] .visual-track[data-experimento-g="umbrales"] {
+  --canvas-height: clamp(205px, 38svh, 330px);
+}
+
+.visual-track[data-experimento-g="umbrales"] .stage { display: flex; flex-direction: column; }
+.visual-track[data-experimento-g="umbrales"] .stories { min-block-size: 7.4rem; }
+.visual-track[data-experimento-g="umbrales"] .story > p { margin-top: 5px; }
+
+@media (max-height: 620px) {
+  .visual-track[data-experimento-g="umbrales"] .stories { min-block-size: 6.8rem; }
+}

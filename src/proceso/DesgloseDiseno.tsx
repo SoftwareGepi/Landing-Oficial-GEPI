@@ -1,3 +1,4 @@
+import { useId, useState } from 'react'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
 import { useFaseActiva } from '../components/comoTrabajamos/useFaseActiva'
 
@@ -67,10 +68,11 @@ function Caja({ x, y, w, texto }: { x: number; y: number; w: number; texto: stri
 }
 
 function Dibujo({ nivel }: { nivel: number }) {
+  const punta = useId()
   return (
     <svg viewBox="0 0 480 340" fill="none" className="w-full text-white" aria-hidden="true">
       <defs>
-        <marker id="punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <marker id={punta} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
           <path d="M1 1l6 3-6 3" stroke="white" strokeOpacity=".7" strokeWidth="1.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </marker>
       </defs>
@@ -83,7 +85,7 @@ function Dibujo({ nivel }: { nivel: number }) {
         <Caja x={330} y={70} w={134} texto="Preparar envío" />
         <Caja x={176} y={230} w={128} texto="Pedir al proveedor" />
         <Caja x={330} y={230} w={134} texto="Avisar al cliente" />
-        <g stroke="currentColor" strokeOpacity=".6" strokeWidth="1.3" markerEnd="url(#punta)">
+        <g stroke="currentColor" strokeOpacity=".6" strokeWidth="1.3" markerEnd={`url(#${punta})`}>
           <path d="M140 94h52" className="trazo-dibujo" />
           <path d="M284 94h42" className="trazo-dibujo" style={{ animationDelay: '200ms' }} />
           <path d="M240 138v88" className="trazo-dibujo" style={{ animationDelay: '350ms' }} />
@@ -170,13 +172,37 @@ function Dibujo({ nivel }: { nivel: number }) {
   )
 }
 
+function DisenoManualMobile() {
+  const [activo, elegir] = useState(0)
+  const nivel = NIVELES[activo]
+  return (
+    <div className="proceso-diseno-mobile">
+      <div className="proceso-diseno-controles" role="group" aria-label="Niveles de diseño">
+        {NIVELES.map((opcion, i) => (
+          <button type="button" key={opcion.t} aria-pressed={i === activo} aria-controls="diseno-panel-mobile" onClick={() => elegir(i)}>
+            <span aria-hidden="true">0{i + 1}</span> {opcion.t}
+          </button>
+        ))}
+      </div>
+      <div id="diseno-panel-mobile" className="proceso-diseno-panel">
+        <p className="proceso-diseno-nivel">Nivel {activo + 1} de {NIVELES.length}</p>
+        <h3>{nivel.t}</h3>
+        <p>{nivel.d}</p>
+        <p><strong>Qué validás vos:</strong> {nivel.valida}</p>
+        <Dibujo nivel={activo} />
+      </div>
+    </div>
+  )
+}
+
 export function DesgloseDiseno() {
   const permanenciaMs = 4600
   const { ref, activa, clave, corriendo, pausado, elegir, alternar } = useFaseActiva(NIVELES.length, permanenciaMs)
 
   return (
     <section id="diseno" aria-labelledby="diseno-titulo" className="proceso-diseno espaciado-seccion tablero-grilla text-white">
-      <div ref={ref} className="contenedor-landing grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="proceso-diseno-reticula contenedor-landing grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div ref={ref} className="proceso-diseno-observador" aria-hidden="true" />
         <div data-revelar>
           <p className="flex items-center gap-2.5 font-mono text-sm text-white/55">
             <GepiMark className="size-6 text-white" />
@@ -190,7 +216,7 @@ export function DesgloseDiseno() {
             cambios se hacen cuando todavía son baratos.
           </p>
 
-          <ol className="mt-10 space-y-2">
+          <ol className="proceso-diseno-anterior mt-10 space-y-2">
             {NIVELES.map((n, i) => {
               const esActivo = i === activa
               return (
@@ -225,15 +251,16 @@ export function DesgloseDiseno() {
               )
             })}
           </ol>
-          <button type="button" onClick={alternar} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-[7px] border border-white/25 px-3 font-mono text-xs text-white/80 transition-colors hover:border-senal/65 hover:text-white">
+          <button type="button" onClick={alternar} className="proceso-diseno-pausa mt-4 inline-flex min-h-11 items-center gap-2 rounded-[7px] border border-white/25 px-3 font-mono text-xs text-white/80 transition-colors hover:border-senal/65 hover:text-white">
             <svg viewBox="0 0 12 12" className="size-3" fill="currentColor" aria-hidden="true">
               {pausado ? <path d="M3 1.8v8.4L10 6z" /> : <path d="M2.5 2h2.4v8H2.5zM7.1 2h2.4v8H7.1z" />}
             </svg>
             {pausado ? 'Reproducir automáticamente' : 'Pausar'}
           </button>
+          <DisenoManualMobile />
         </div>
 
-        <div className="lg:sticky lg:top-[var(--pin)] lg:self-start" data-revelar>
+        <div className="proceso-diseno-anterior lg:sticky lg:top-[var(--pin)] lg:self-start" data-revelar>
           <div className="rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between font-mono text-xs text-white/55">
               <span>pantalla de ejemplo / pedidos</span>

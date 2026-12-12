@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Logo } from './Logo'
+import { ControlMenuMobile, useMenuMobile } from './MenuMobile'
 
 export const SECCIONES = [
   { id: 'inicio', nombre: 'Inicio' },
@@ -10,9 +11,12 @@ export const SECCIONES = [
   { id: 'equipo', nombre: 'Equipo' },
 ]
 
+const SECCIONES_MOBILE = [...SECCIONES, { id: 'contacto', nombre: 'Contacto' }]
+
 /** Barra flotante de la landing. Sus estilos viven en inicio/inicio.css, igual que en la referencia. */
 export default function Navbar() {
   const [actual, setActual] = useState('inicio')
+  const menu = useMenuMobile()
   useEffect(() => {
     const secciones = [...SECCIONES.map((s) => s.id), 'contacto']
       .map((id) => document.getElementById(id))
@@ -48,21 +52,43 @@ export default function Navbar() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!menu.abierto) return
+    const lista = document.getElementById(menu.id)?.querySelector<HTMLElement>('.landing-nav-lista')
+    const enlace = lista?.querySelector<HTMLElement>('[aria-current]')
+    if (!lista || !enlace) return
+    // Revelar el enlace activo dentro del panel, sin desplazar la página.
+    lista.scrollTop = Math.max(0, enlace.offsetTop + enlace.offsetHeight - lista.clientHeight)
+  }, [menu.abierto, menu.id])
+
   return (
-    <header className="masthead shell">
-      <a className="wordmark" href="#inicio" aria-label="GEPI Software, ir al inicio">
+    <header ref={menu.barra} className="masthead shell masthead--disclosure landing-navbar" data-menu-open={menu.abierto || undefined}>
+      <a className="wordmark" href="#inicio" aria-label="GEPI Software, ir al inicio" onClick={menu.cerrar}>
         <Logo alto={56} />
       </a>
-      <nav className="site-nav" aria-label="Navegación principal">
+      <nav className="site-nav landing-nav-escritorio" aria-label="Navegación principal">
         {SECCIONES.map((s) => (
-          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined}>
+          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
             {s.nombre}
           </a>
         ))}
       </nav>
-      <a className="nav-contact" href="#contacto">
+      <a className="nav-contact" href="#contacto" aria-current={actual === 'contacto' ? 'location' : undefined} onClick={menu.cerrar}>
         Contacto
       </a>
+      <ControlMenuMobile menu={menu} etiqueta="Menú" />
+      <nav className="landing-nav-mobile" id={menu.id} aria-label="Navegación principal" inert={!menu.abierto} aria-hidden={!menu.abierto}>
+        <div className="landing-nav-recorte">
+          <div className="landing-nav-lista">
+            {SECCIONES_MOBILE.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
+                <span className="landing-nav-numero" aria-hidden="true">0{i + 1}</span>
+                {s.id === 'precios' ? 'Inversión' : s.nombre}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
       <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-0.5 origin-left bg-senal" />
     </header>
   )

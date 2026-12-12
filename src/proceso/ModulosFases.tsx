@@ -27,7 +27,7 @@ export function PreguntasEntrevista() {
   const lista = tipo === 'cerradas' ? CERRADAS : ABIERTAS
 
   return (
-    <div className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
+    <div className="proceso-preguntas mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-[52ch]">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">Preguntas del relevamiento</h3>
@@ -57,7 +57,7 @@ export function PreguntasEntrevista() {
         </div>
       </div>
 
-      <ul key={tipo} className="mt-6 grid gap-3 md:grid-cols-2">
+      <ul key={tipo} className="proceso-preguntas-lista mt-6 grid gap-3 md:grid-cols-2">
         {lista.map((p, i) => (
           <li
             key={p.q}
@@ -79,13 +79,13 @@ export function PreguntasEntrevista() {
                 ))}
               </ul>
             ) : (
-              <div className="mt-4 space-y-2" aria-hidden="true">
+              <div className="proceso-preguntas-renglones mt-4 space-y-2" aria-hidden="true">
                 <span className="block h-px w-full bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-tinta)_25%,transparent)_0_4px,transparent_4px_8px)]" />
                 <span className="block h-px w-4/5 bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-tinta)_25%,transparent)_0_4px,transparent_4px_8px)]" />
               </div>
             )}
 
-            <p className="mt-auto flex items-center gap-2 pt-4 text-sm text-tinta">
+            <p className="proceso-pregunta-finalidad mt-auto flex items-center gap-2 pt-4 text-sm text-tinta">
               <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <circle cx="8" cy="8" r="6.5" />
                 <path d="M8 7.2V11M8 5v.3" strokeLinecap="round" />
@@ -115,7 +115,7 @@ const TAREAS_CICLO = [
 export function AnatomiaSprint() {
   const [ref, visto] = useEnVista<HTMLDivElement>(0.3)
   return (
-    <div ref={ref} className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
+    <div ref={ref} className="proceso-ciclo mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[58ch]">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">Anatomía de un ciclo</h3>
@@ -127,8 +127,34 @@ export function AnatomiaSprint() {
         <p className="font-mono text-xs text-tinta-suave">10 días hábiles</p>
       </div>
 
-      <p className="mt-4 font-mono text-[11px] text-tinta-suave sm:hidden">Deslizá el calendario para ver las dos semanas →</p>
-      <div className="mt-8 overflow-x-auto">
+      <p className="proceso-ciclo-ayuda mt-4 font-mono text-[11px] text-tinta-suave sm:hidden">Deslizá el calendario para ver las dos semanas →</p>
+      <div className="proceso-ciclo-mobile">
+        <div className="proceso-semanas">
+          {[0, 1].map((semana) => (
+            <div key={semana}>
+              <p>Semana {semana + 1}</p>
+              <ol aria-label={`Días hábiles de la semana ${semana + 1}`}>
+                {Array.from({ length: 5 }, (_, i) => {
+                  const dia = semana * 5 + i + 1
+                  const tarea = TAREAS_CICLO.find((t) => dia >= t.desde && dia <= t.hasta)!
+                  return <li key={dia} aria-label={`Día ${dia}, ${tarea.t}`} data-extremo={dia === 1 || dia === 10 || undefined}>{dia}</li>
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <ol className="proceso-ciclo-etapas">
+          {TAREAS_CICLO.map((tarea) => (
+            <li key={tarea.t}>
+              <p className="proceso-ciclo-dias">{tarea.desde === tarea.hasta ? `Día ${tarea.desde}` : `Días ${tarea.desde}–${tarea.hasta}`}</p>
+              <h4>{tarea.t}</h4>
+              <p>{tarea.d}</p>
+              <p className="proceso-ciclo-entrega">Recibís: <strong>{tarea.recibis}</strong></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="proceso-ciclo-anterior mt-8 overflow-x-auto">
         <div className="min-w-[560px]">
           {/* Day ruler */}
           <div className="grid grid-cols-[minmax(0,11rem)_repeat(10,minmax(0,1fr))] lg:grid-cols-[minmax(0,18rem)_repeat(10,minmax(0,1fr))] items-end gap-x-1 border-b border-tinta/10 pb-2 font-mono text-[11px] text-tinta-suave">
@@ -209,7 +235,7 @@ export function TraspasoPropiedad() {
   }
 
   return (
-    <div ref={ref} className="mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
+    <div ref={ref} className="proceso-traspaso mt-14 rounded-2xl border border-tinta/10 bg-tinta/[0.025] p-5 sm:p-8" data-revelar>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[52ch]">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">El traspaso: todo pasa a tu nombre</h3>
@@ -217,12 +243,12 @@ export function TraspasoPropiedad() {
             Al terminar, cada pieza del sistema queda en cuentas de tu empresa. Si mañana querés seguir con otro equipo, podés.
           </p>
         </div>
-        <button type="button" onClick={repetir} className="min-h-11 rounded-[7px] border border-tinta/30 px-4 text-sm font-semibold transition-colors hover:border-senal-oscura hover:bg-senal/12">
+        <button type="button" onClick={repetir} className="proceso-traspaso-repetir min-h-11 rounded-[7px] border border-tinta/30 px-4 text-sm font-semibold transition-colors hover:border-senal-oscura hover:bg-senal/12">
           Ver de nuevo
         </button>
       </div>
 
-      <div className="relative isolate mt-8 grid grid-cols-2 gap-4">
+      <div className="proceso-traspaso-zonas relative isolate mt-8 grid grid-cols-2 gap-4">
         {/* GEPI side */}
         <div className="relative rounded-xl border border-tinta/25 p-4">
           <p className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold text-tinta">
@@ -232,10 +258,10 @@ export function TraspasoPropiedad() {
             {ACTIVOS.map((a, i) => (
               <li
                 key={a}
-                className="flex items-center gap-2.5 rounded-lg border border-tinta/20 bg-papel px-3 py-2.5 text-sm text-tinta shadow-[0_6px_14px_-10px_rgb(0_0_0/0.35)] transition-transform duration-700 ease-resorte"
+                className="proceso-traspaso-activo flex items-center gap-2.5 rounded-lg border border-tinta/20 bg-papel px-3 py-2.5 text-sm text-tinta shadow-[0_6px_14px_-10px_rgb(0_0_0/0.35)] transition-transform duration-700 ease-resorte"
                 style={{
                   // Slide into the same slot on the right box: own width + both paddings + gap
-                  transform: transferido ? 'translateX(calc(100% + 3rem + 2px))' : 'none',
+                  transform: transferido ? 'translateX(calc(100% + var(--traspaso-distancia, 3rem) + 2px))' : 'none',
                   transitionDelay: transferido ? `${300 + i * 260}ms` : '0ms',
                 }}
               >
@@ -245,7 +271,7 @@ export function TraspasoPropiedad() {
             ))}
           </ul>
           <p
-            className="pointer-events-none absolute inset-x-4 bottom-5 text-center text-sm text-tinta-suave transition-opacity duration-700"
+            className="proceso-traspaso-estado pointer-events-none absolute inset-x-4 bottom-5 text-center text-sm text-tinta-suave transition-opacity duration-700"
             style={{ opacity: transferido ? 1 : 0, transitionDelay: transferido ? `${fin}ms` : '0ms' }}
           >
             Nada queda de nuestro lado.
@@ -256,7 +282,7 @@ export function TraspasoPropiedad() {
         <div className="rounded-xl border border-senal-oscura/55 bg-tinta/[0.03] p-4">
           <p className="mb-4 flex items-center justify-between gap-2 font-mono text-xs font-semibold">
             <span>Tu empresa</span>
-            <span className="tabular-nums text-senal-oscura transition-opacity duration-500" style={{ opacity: transferido ? 1 : 0, transitionDelay: transferido ? `${fin}ms` : '0ms' }}>
+            <span className="proceso-traspaso-estado tabular-nums text-senal-oscura transition-opacity duration-500" style={{ opacity: transferido ? 1 : 0, transitionDelay: transferido ? `${fin}ms` : '0ms' }}>
               100%
             </span>
           </p>

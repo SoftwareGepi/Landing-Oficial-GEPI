@@ -3,6 +3,9 @@
   justify-content: space-between;
 }
 
+.biblioteca-pagina { --alto-filtros: calc(44px + 1.5rem + 2px); }
+.biblioteca-grupo { scroll-margin-block-start: calc(var(--pin) + var(--alto-filtros) + 12px); }
+
 .biblioteca-ficha {
   container-type: inline-size;
 }
@@ -29,7 +32,89 @@
 
 @media (width <= 740px) {
   .biblioteca-pagina {
-    --nav-height: 52px;
-    --pin: calc(var(--nav-top) + var(--nav-height) + 8px);
+    --pin: calc(var(--nav-top) + var(--nav-height) + 10px);
+    --espacio-seccion: 28px;
+    --espacio-seccion-compacto: 24px;
+    --borde-editorial: rgb(20 20 19 / .18);
+    --alto-filtros: 46px;
+    scroll-margin-block-start: var(--nav-top);
   }
+
+  .biblioteca-intro { --espacio-inicio: 20px; --espacio-fin: 16px; }
+  .biblioteca-intro .fase-entra { opacity: 1; transform: none; animation: none; }
+  .biblioteca-intro h1 { font-size: clamp(2.125rem, 9.8vw, 3rem); }
+  .biblioteca-intro h1 + p { margin-block-start: 12px; font-size: 1.025rem; line-height: 1.5; }
+
+  .biblioteca-filtros { scroll-margin-block-start: var(--pin); }
+  .biblioteca-filtros-lista {
+    display: grid;
+    grid-template-columns: .8fr 1fr 1.2fr;
+    gap: 0;
+    padding-block: 0;
+    border-color: var(--borde-editorial);
+  }
+
+  .biblioteca-filtros-lista button {
+    justify-content: center;
+    gap: 4px;
+    min-inline-size: 0;
+    min-block-size: calc(var(--alto-filtros) - 2px);
+    padding: 3px;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-tinta-suave);
+    white-space: normal;
+    line-height: 1.2;
+    transition: none;
+  }
+
+  .biblioteca-filtros-lista button[aria-pressed="true"] {
+    border-block-end-color: var(--color-senal);
+    color: var(--color-tinta);
+    font-weight: 700;
+  }
+
+  .biblioteca-filtros-lista button:focus-visible { outline-offset: -3px; }
+  #biblioteca-resultados { --espacio-inicio: 20px; --espacio-fin: 24px; }
+  .biblioteca-grupo + .biblioteca-grupo { border-block-start: 1px solid var(--color-tinta); margin-block-start: 25px; padding-block-start: 17px; }
+  .biblioteca-grupo-conteo { display: none; }
+  .biblioteca-grupo h2 { margin-block-start: 0; font-size: clamp(1.48rem, 6vw, 1.8rem); line-height: 1.1; }
+  .biblioteca-grupo h2:focus:not(:focus-visible) { outline: none; }
+  .biblioteca-grupo h2 + p { margin-block-start: 7px; line-height: 1.45; }
+  .biblioteca-lista { grid-template-columns: minmax(0, 1fr); margin-block-start: 16px; gap: 18px; }
+  .biblioteca-lista > li + li { padding-block-start: 18px; border-block-start: 1px solid var(--borde-editorial); }
+  .biblioteca-ficha { border: 0; padding: 0; border-radius: 0; transition: none; }
+  .biblioteca-ficha-texto { padding: 12px 0 0; }
+  .biblioteca-ficha-texto h3 { margin-block-start: 0; font-size: 1.32rem; line-height: 1.15; }
+  .biblioteca-ficha-texto dl { margin-block-start: 12px; padding-block-start: 9px; }
+  .biblioteca-ficha-texto dl > div + div { padding-block-start: 9px; border-block-start: 1px solid var(--borde-editorial); }
+  .biblioteca-ficha-texto dt { font-weight: 650; }
+  .biblioteca-ficha-texto dd { margin-block-start: 3px; line-height: 1.42; }
+  .biblioteca-tecnologias { margin-block-start: 10px; padding: 0; gap: 3px 12px; }
+  .biblioteca-tecnologias > li { padding: 0; border: 0; border-radius: 0; white-space: normal; }
+
+  .biblioteca-pagina #contacto { --espacio-inicio: 22px; border-block-start: 1px solid var(--borde-editorial); }
+  .biblioteca-pagina #contacto h2 + p { margin-block-start: 10px; }
+  .biblioteca-pie { padding-block: 20px max(18px, env(safe-area-inset-bottom)); }
+  .biblioteca-pie-contenido { display: grid; gap: 8px; }
+  .biblioteca-pie-marca { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px; }
+  .biblioteca-pie-marca > svg { width: auto; height: 45px; max-inline-size: 100%; }
+  .biblioteca-pie-marca p { grid-column: 1 / -1; font-size: 1rem; }
+  .biblioteca-subir,
+  .biblioteca-pagina .biblioteca-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 44px;
+    padding-inline: 9px;
+    border: 1px solid rgb(255 255 255 / .4);
+    border-radius: 5px;
+    font-size: .83rem;
+  }
+
+  .biblioteca-pagina .biblioteca-volver { justify-self: start; }
+  .biblioteca-pie a:focus-visible { outline-color: var(--color-senal); }
+  .biblioteca-pie-legal { margin-block-start: 10px; padding-block-start: 10px; gap: 3px 12px; }
 }

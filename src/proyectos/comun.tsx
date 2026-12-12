@@ -3,6 +3,11 @@ import type { Proyecto } from '../components/proyectos/datos'
 export type Origen = Proyecto['origen']
 export type Filtro = 'todos' | Origen
 
+export const ANCLAS: Record<Origen, string> = {
+  lab: 'prototipos',
+  produccion: 'sistemas-en-produccion',
+}
+
 export const GRUPOS: { origen: Origen; titulo: string; bajada: string }[] = [
   {
     origen: 'lab',

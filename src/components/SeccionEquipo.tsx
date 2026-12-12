@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import EquipoMobile from './equipo/EquipoMobile'
+import './equipo/equipo-mobile.css'
 import { GepiMark } from './comoTrabajamos/GepiMark'
 import { EncabezadoEquipo, Enlaces, Etiquetas, FUNDADORES, Retrato } from './equipo/partes'
 
@@ -14,7 +16,9 @@ export default function SeccionEquipo() {
       <div className="contenedor-landing">
         <EncabezadoEquipo id="equipo-titulo" />
 
-        <div className="mt-16 flex flex-col gap-3 lg:h-[30rem] lg:flex-row lg:mt-20">
+        <EquipoMobile activo={activo} elegir={setActivo} />
+
+        <div className="equipo-paneles-anteriores mt-16 flex flex-col gap-3 lg:h-[30rem] lg:flex-row lg:mt-20">
           {FUNDADORES.map((f, i) => {
             const es = activo === i
             const nombre = f.nombre ?? 'Nombre pendiente'

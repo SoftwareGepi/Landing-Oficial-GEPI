@@ -65,7 +65,19 @@ export default function SeccionInicio() {
             <div className="stage">
               <div className="model">
                 <GepiMark className="model-fallback" />
+                <div className="cine-depth cine-only" aria-hidden="true"></div>
+                <div className="cine-plan cine-only" aria-hidden="true">
+                  <span className="cine-cross">+</span><span className="cine-cross">+</span>
+                  <span className="cine-cross">+</span><span className="cine-cross">+</span>
+                  <span className="cine-axis"></span><span className="cine-scan"></span>
+                </div>
                 <canvas id="model" role="img" aria-label="Isotipo de GEPI sobre una plataforma con cuatro capas de software" hidden></canvas>
+                <div className="cine-instrument cine-only" aria-hidden="true">
+                  <svg preserveAspectRatio="none" focusable="false">
+                    <path className="cine-leader" /><circle className="cine-point" r="3" />
+                  </svg>
+                  <div className="cine-readout"><b>FIG. 00 / 04</b><span>VISTA GENERAL</span></div>
+                </div>
               </div>
               <div className="layer-key" aria-hidden="true">
                 <svg viewBox="0 -5 118 125" fill="none" focusable="false" stroke="currentColor" strokeWidth=".8">
@@ -86,25 +98,39 @@ export default function SeccionInicio() {
                 </ol></div>
               </div>
               <div className="stories" aria-label="Etapas del proceso">
+                <article className="cine-card cine-only">
+                  <div className="cine-label" aria-hidden="true"><span>SISTEMA / VISTA TÉCNICA</span><b>00 / 04</b></div>
+                  <h3>Explorá las capas del software.</h3>
+                  <p>Deslizá para extraer cada placa y devolverla a su lugar.</p>
+                </article>
                 <article className="story" id="capa-interfaz">
                   <span className="stage-number">01</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>01 — INTEGRACIÓN</span><b>01 / 04</b></div>
                   <h3>Conectar</h3>
                   <p>Conectá tus planillas y sistemas para cargar cada dato una sola vez.</p>
                 </article>
                 <article className="story" id="capa-automatizacion">
                   <span className="stage-number">02</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>02 — AUTOMATIZACIÓN</span><b>02 / 04</b></div>
                   <h3>Automatizar</h3>
                   <p>Hacé que los avisos, recordatorios y validaciones se activen solos.</p>
                 </article>
                 <article className="story" id="capa-integraciones">
                   <span className="stage-number">03</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>03 — CONTROL</span><b>03 / 04</b></div>
                   <h3>Optimizar</h3>
                   <p>Seguí pedidos y tareas desde un solo lugar y detectá dónde se traban.</p>
                 </article>
                 <article className="story" id="capa-operacion">
                   <span className="stage-number">04</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>04 — ESCALA</span><b>04 / 04</b></div>
                   <h3>Evolucionar</h3>
                   <p>Sumá usuarios, funciones e integraciones a medida que crece tu operación.</p>
+                </article>
+                <article className="cine-card cine-only">
+                  <div className="cine-label" aria-hidden="true"><span>SISTEMA INTEGRADO</span><b>04 / 04</b></div>
+                  <h3>Todo trabaja en conjunto.</h3>
+                  <p>Continuá hacia nuestros servicios.</p>
                 </article>
               </div>
             </div>
@@ -117,12 +143,18 @@ export default function SeccionInicio() {
                 <p className="ayuda" hidden></p>
               </div>
             </figcaption>
+            <div className="cine-meta cine-only" aria-hidden="true">
+              <div><span>GEPI / EXPLORACIÓN</span><b>000%</b></div>
+              <div className="cine-progress"><i></i></div>
+            </div>
+            <div className="cine-seam cine-only" aria-hidden="true"></div>
           </figure>
         </div>
       </section>
         </div>
       </div>
       <div className="intro" id="intro" role="dialog" aria-modal="true" aria-label="Introducción de GEPI Software" tabIndex={-1} hidden>
+    <div className="intro-stage">
     <div className="intro-paper"></div>
     <div className="intro-identity">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 570 256" width="570" height="256" role="img" aria-label="GEPI Software">
@@ -152,6 +184,13 @@ export default function SeccionInicio() {
 </svg>
     </div>
     <canvas className="intro-flight" hidden aria-hidden="true"></canvas>
+    <p className="intro-scroll-hint" id="intro-scroll-hint">
+      Deslizá hacia arriba para mover la llave
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M8 13V3M4 7l4-4 4 4" />
+      </svg>
+    </p>
+    </div>
   </div>
     </div>
   )

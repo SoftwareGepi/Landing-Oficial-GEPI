@@ -25,22 +25,114 @@
   outline-color: var(--color-senal);
 }
 
+.servicios-trazas { display: none; }
+
 @media (max-width: 740px) {
-  #servicios .servicios-cta {
-    gap: 6px;
-    padding-inline: 10px;
+  #servicios .servicios-lista {
+    display: grid;
+    gap: 14px;
+    border: 0;
   }
+
+  #servicios .servicios-fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "problema diagrama" "solucion solucion" "tecnologias tecnologias" "accion accion";
+    align-items: start;
+    gap: 14px 12px;
+    padding: 14px;
+    border: 1px solid rgb(255 255 255 / .2);
+  }
+
+  #servicios .servicios-fila[data-revelar] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #servicios .servicios-problema { grid-area: problema; }
+
+  #servicios .servicios-problema > p:first-child {
+    display: inline-block;
+    padding: 4px 7px;
+    color: var(--color-nodo);
+    background: var(--color-senal);
+  }
+
+  #servicios .servicios-problema > p + p {
+    margin-block-start: 8px;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  #servicios .servicios-solucion {
+    grid-area: solucion;
+    border-block-start: 1px solid rgb(255 255 255 / .14);
+    padding-block-start: 12px;
+  }
+
+  #servicios .servicios-solucion > h3 { margin-block-start: 6px; }
+  #servicios .servicios-referencia { display: contents; }
+  #servicios .servicios-referencia figure { display: contents; }
+
+  #servicios .servicios-diagrama {
+    display: block;
+    grid-area: diagrama;
+    align-self: center;
+    max-inline-size: none;
+    border-inline-end: 2px solid var(--color-senal);
+  }
+
+  #servicios .servicios-referencia figcaption {
+    grid-area: tecnologias;
+    margin-block-start: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #servicios .servicios-cta {
+    grid-area: accion;
+    min-block-size: 44px;
+    color: var(--color-nodo);
+    background: var(--color-senal);
+    border-color: var(--color-senal);
+  }
+
+  #servicios .servicios-cta:hover { background: var(--color-senal); }
+  #servicios .servicios-cta svg { color: currentColor; }
 }
 
-@media (max-width: 360px) {
-  #servicios .servicios-cta {
-    gap: 5px;
-    padding-inline: 7px;
+@media (max-width: 350px) {
+  #servicios .servicios-fila {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "problema" "diagrama" "solucion" "tecnologias" "accion";
   }
+
+  #servicios .servicios-diagrama { max-inline-size: 15rem; }
 }
 
-@media (max-width: 740px) and (max-height: 700px) {
-  #servicios .servicios-cta { min-height: 44px; }
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  #servicios .servicios-trazas {
+    display: block;
+    stroke: var(--color-senal);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    opacity: .9;
+  }
+
+  #servicios .servicios-trazas > path {
+    --fase-traza: clamp(0, calc((var(--avance-diagrama, 0) - var(--demora, 0)) / .72), 1);
+    stroke-dasharray: .16 1;
+    stroke-dashoffset: calc(.16 - var(--fase-traza) * 1.16);
+  }
+
+  #servicios .servicios-trazas > path:nth-child(2) { --demora: .10; }
+  #servicios .servicios-trazas > path:nth-child(3) { --demora: .20; }
+
+  #servicios .servicios-trazas-pantallas > path {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--avance-diagrama, 0) - var(--umbral, .24)) * 4, 1));
+  }
+
+  #servicios .servicios-trazas-pantallas > path:nth-child(2) { --umbral: .53; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
