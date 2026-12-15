@@ -120,11 +120,11 @@ export function AnatomiaSprint() {
         <div className="max-w-[58ch]">
           <h3 className="text-2xl font-semibold tracking-[-0.02em]">Anatomía de un ciclo</h3>
           <p className="mt-3 leading-relaxed text-tinta-suave text-pretty">
-            Dividimos el proyecto en hitos. Cada ciclo de dos semanas termina en una entrega que funciona, que probás con tu equipo y contra la que pagás.
-            Después arranca el siguiente.
+            Dividimos el proyecto en hitos. Cada hito termina en una entrega que funciona, que probás con tu equipo y contra la que pagás.
+            Su duración se acuerda en la propuesta; abajo, un ejemplo de un hito de dos semanas.
           </p>
         </div>
-        <p className="font-mono text-xs text-tinta-suave">10 días hábiles</p>
+        <p className="font-mono text-xs text-tinta-suave">Ejemplo · 10 días hábiles</p>
       </div>
 
       <p className="proceso-ciclo-ayuda mt-4 font-mono text-[11px] text-tinta-suave sm:hidden">Deslizá el calendario para ver las dos semanas →</p>

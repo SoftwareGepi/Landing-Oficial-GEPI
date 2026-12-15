@@ -29,7 +29,7 @@ export const FASES: Fase[] = [
   {
     numero: '03',
     titulo: 'Desarrollo por Hitos Verificables',
-    meta: 'Avances cada 2 semanas',
+    meta: 'Pagás por hito cumplido',
     explicacion:
       'Construimos tu sistema en ciclos cortos. Vas probando avances reales paso a paso y pagás contra entregas funcionales, sin esperar meses a oscuras.',
     entregables: ['Entorno de pruebas activo'],

@@ -52,12 +52,12 @@ const SECCIONES: Seccion[] = [
   {
     id: 'desarrollo',
     indice: 2,
-    duracion: 'Avances cada 2 semanas',
+    duracion: 'Pagás por hito cumplido',
     intro:
       'Construimos tu sistema en ciclos cortos. Vas probando avances reales paso a paso y pagás contra entregas funcionales, sin esperar meses a oscuras.',
     pasos: [
       { t: 'Entorno de pruebas', d: 'Tenés un entorno activo donde probás cada avance con tu equipo.' },
-      { t: 'Demo en vivo', d: 'Cada dos semanas te mostramos lo nuevo funcionando y lo prueban quienes lo van a usar.' },
+      { t: 'Demo en vivo', d: 'Al cerrar cada hito te mostramos lo nuevo funcionando y lo prueban quienes lo van a usar.' },
       { t: 'Pago por hito', d: 'Pagás contra entregas que funcionan y podés verificar, no contra porcentajes de avance.' },
       { t: 'Cambios con orden', d: 'Si surge algo nuevo, lo conversamos y lo planificamos sin frenar lo que está en curso.' },
     ],
