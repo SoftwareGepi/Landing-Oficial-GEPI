@@ -64,7 +64,7 @@ export default function EquipoMobile({ activo, elegir }: { activo: number; elegi
               <p>{f.resumen}</p>
               <p className="equipo-perfil-stack">{f.stack.join(' · ')}</p>
               <p className="equipo-perfil-formacion">{f.formacion}</p>
-              <Enlaces className="equipo-perfil-enlaces" />
+              <Enlaces enlaces={f.enlaces} className="equipo-perfil-enlaces" />
             </div>
           </article>
         ))}

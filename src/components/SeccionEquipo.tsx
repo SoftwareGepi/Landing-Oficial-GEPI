@@ -18,7 +18,7 @@ export default function SeccionEquipo() {
 
         <EquipoMobile activo={activo} elegir={setActivo} />
 
-        <div className="equipo-paneles-anteriores mt-16 flex flex-col gap-3 lg:h-[30rem] lg:flex-row lg:mt-20">
+        <div className="equipo-paneles-anteriores mt-16 flex flex-col gap-3 lg:min-h-[30rem] lg:flex-row lg:mt-20">
           {FUNDADORES.map((f, i) => {
             const es = activo === i
             const nombre = f.nombre ?? 'Nombre pendiente'
@@ -51,7 +51,7 @@ export default function SeccionEquipo() {
                     <p className="mt-3 text-tinta-suave text-pretty">{f.resumen}</p>
                     <Etiquetas tags={f.stack} className="mt-4 text-tinta-suave" />
                     <p className="mt-4 font-mono text-[11px] text-tinta-suave">{f.formacion}</p>
-                    <Enlaces className="mt-6 border-t border-tinta/15 pt-4 lg:mt-auto" />
+                    <Enlaces enlaces={f.enlaces} className="mt-6 border-t border-tinta/15 pt-4 lg:mt-auto" />
                   </div>
                 )}
 
