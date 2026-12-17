@@ -18,40 +18,87 @@ export default function SeccionServicios() {
     if (!seccion.current) return
     const diagramas = seccion.current.querySelectorAll<SVGSVGElement>('.servicios-diagrama')
     const movimiento = matchMedia('(max-width: 740px) and (prefers-reduced-motion: no-preference)')
+    const visibles = new Map<SVGSVGElement, { inicio: number; fin: number }>()
+    const avances = new Map<SVGSVGElement, number>()
+    let observador: IntersectionObserver | undefined
     let cuadro = 0
+    let ultimoScroll = NaN
+
+    const enPantalla = (limites: { inicio: number; fin: number }, scroll: number, alto: number) =>
+      limites.fin > scroll && limites.inicio < scroll + alto
 
     function actualizar() {
       cuadro = 0
+      const scroll = window.scrollY
       const alto = window.innerHeight
-      const avances = Array.from(diagramas, (diagrama) => {
+      ultimoScroll = scroll
+      const cambios: { diagrama: SVGSVGElement; avance: number }[] = []
+      visibles.forEach((limites, diagrama) => {
+        if (!enPantalla(limites, scroll, alto)) return
         const rect = diagrama.getBoundingClientRect()
-        return Math.max(0, Math.min(1, (alto - rect.top) / (alto * .72 + rect.height)))
+        visibles.set(diagrama, { inicio: rect.top + scroll, fin: rect.bottom + scroll })
+        if (rect.bottom <= 0 || rect.top >= alto) return
+        const avance = Math.max(0, Math.min(1, (alto - rect.top) / (alto * .72 + rect.height)))
+        cambios.push({ diagrama, avance })
       })
-      diagramas.forEach((diagrama, i) => diagrama.style.setProperty('--avance-diagrama', String(avances[i])))
+      cambios.forEach(({ diagrama, avance }) => {
+        if (avances.get(diagrama) === avance) return
+        diagrama.style.setProperty('--avance-diagrama', String(avance))
+        avances.set(diagrama, avance)
+      })
     }
 
     function programar() {
-      if (movimiento.matches && !cuadro) cuadro = requestAnimationFrame(actualizar)
+      const scroll = window.scrollY
+      if (!movimiento.matches || cuadro || scroll === ultimoScroll) return
+      // La notificación de intersección puede llegar después de un salto de scroll.
+      const alto = window.innerHeight
+      if (Array.from(visibles.values()).some((limites) => enPantalla(limites, scroll, alto))) {
+        cuadro = requestAnimationFrame(actualizar)
+      }
+    }
+
+    function detener() {
+      window.removeEventListener('scroll', programar)
+      window.removeEventListener('resize', configurar)
+      observador?.disconnect()
+      observador = undefined
+      visibles.clear()
+      cancelAnimationFrame(cuadro)
+      cuadro = 0
+      ultimoScroll = NaN
     }
 
     function configurar() {
-      window.removeEventListener('scroll', programar)
-      window.removeEventListener('resize', programar)
-      cancelAnimationFrame(cuadro)
-      cuadro = 0
+      detener()
       if (!movimiento.matches) return
+      observador = new IntersectionObserver((entradas, origen) => {
+        if (observador !== origen) return
+        const scroll = window.scrollY
+        entradas.forEach(({ target, isIntersecting, boundingClientRect }) => {
+          const diagrama = target as SVGSVGElement
+          if (isIntersecting) {
+            visibles.set(diagrama, { inicio: boundingClientRect.top + scroll, fin: boundingClientRect.bottom + scroll })
+          }
+          else visibles.delete(diagrama)
+        })
+        ultimoScroll = NaN
+        if (visibles.size) programar()
+        else {
+          cancelAnimationFrame(cuadro)
+          cuadro = 0
+        }
+      })
+      diagramas.forEach((diagrama) => observador!.observe(diagrama))
       window.addEventListener('scroll', programar, { passive: true })
-      window.addEventListener('resize', programar)
-      programar()
+      window.addEventListener('resize', configurar)
     }
 
     configurar()
     movimiento.addEventListener('change', configurar)
     return () => {
       movimiento.removeEventListener('change', configurar)
-      window.removeEventListener('scroll', programar)
-      window.removeEventListener('resize', programar)
-      cancelAnimationFrame(cuadro)
+      detener()
     }
   }, [])
 
