@@ -47,37 +47,37 @@
 .nucleo-senal { stroke: var(--signal); stroke-width: 2.5; opacity: 0; stroke-dasharray: 9 110; }
 .intro-cover .nucleo-operativo { opacity: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-nucleo-flujo] .nucleo-senal { animation: nucleo-recorrer .56s linear; }
-  [data-nucleo-flujo] .nucleo-senal-2 { animation-delay: .07s; }
-  [data-nucleo-flujo] .nucleo-senal-3 { animation-delay: .14s; }
-  [data-nucleo-flujo] .nucleo-pieza { animation: nucleo-encastrar .22s .70s cubic-bezier(.3, 0, .25, 1); }
-  [data-nucleo-flujo] .nucleo-isotipo path { animation: nucleo-confirmar .22s .78s ease-out; }
-  [data-nucleo-flujo] .nucleo-senal-salida { animation-duration: .42s; animation-delay: .92s; }
+/* The original marks are visible when no staged handoff is running. */
+.nucleo-capa-encastre { visibility: hidden; pointer-events: none; }
+.nucleo-diagrama[data-encastre] .nucleo-capa-encastre { visibility: visible; }
+.nucleo-diagrama[data-encastre] > .nucleo-esquinas,
+.nucleo-diagrama[data-encastre] .nucleo-conexion:not(.nucleo-trazo-encastre) { visibility: hidden; }
+.nucleo-trazo-encastre { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.nucleo-diagrama .nucleo-pulso-encastre,
+.nucleo-diagrama[data-encastre] .nucleo-pulso-encastre {
+  fill: none;
+  stroke: #e8b932;
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-dasharray: .13 1;
+  visibility: hidden;
 }
-@keyframes nucleo-recorrer {
-  0% { stroke-dashoffset: 9; opacity: 0; }
-  12%, 88% { opacity: 1; }
-  100% { stroke-dashoffset: -109; opacity: 0; }
-}
-@keyframes nucleo-encastrar {
-  0%, 100% { transform: translateY(0) scale(1); }
-  45%, 60% { transform: translateY(3px) scale(1.015); }
-}
-@keyframes nucleo-confirmar {
-  35%, 65% { stroke: var(--signal); stroke-width: 2.4; }
-}
+.nucleo-llave-encastre { transform-origin: 180px 119px; transform-box: view-box; }
+.intro-cover[data-vuelo-nucleo] .nucleo-operativo { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .nucleo-operativo { transition: none; }
 }
 
-[data-escena="marca"] .intro-marca-vuelo {
+[data-escena="marca"] .intro-nucleo-vuelo {
   position: fixed;
-  z-index: 1;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  transform-origin: top left;
   pointer-events: none;
 }
+.intro-nucleo-vuelo path { transform-origin: 0 0; transform-box: view-box; }
 
 @media (orientation: landscape) and (max-height: 500px) {
   [data-escena="marca"] .inicio { padding-block: 18px 36px; }
