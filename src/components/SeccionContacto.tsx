@@ -2,15 +2,13 @@ import { Flecha } from './comoTrabajamos/partes'
 import { Sello } from './Logo'
 import './contacto-footer-mobile.css'
 
-const enlace = import.meta.env.VITE_GEPI_CONTACTO?.trim() ?? ''
-const esWhatsApp = /^https:\/\/wa\.me\/[1-9]\d{6,14}(?:\?[^\s#]*)?$/.test(enlace)
-const esCorreo = /^mailto:[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+(?:\?[^\s#]*)?$/.test(enlace)
-const CANAL = esWhatsApp || esCorreo ? enlace : null
+const NUMERO_WHATSAPP = '2657 24-9135'
+const ENLACE_WHATSAPP = 'https://wa.me/5492657249135'
 
 export default function SeccionContacto() {
   const textoBoton = (
     <>
-      Coordinar una reunión
+      Escribinos por WhatsApp
       <Flecha className="size-4 shrink-0" />
     </>
   )
@@ -26,6 +24,9 @@ export default function SeccionContacto() {
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-tinta-suave text-pretty">
             Conocemos tu necesidad, evaluamos el alcance y definimos una propuesta adaptada a tu empresa.
           </p>
+          <p className="mt-3 text-tinta-suave">
+            WhatsApp: <a href={ENLACE_WHATSAPP} className="inline-block whitespace-nowrap font-medium text-tinta underline underline-offset-4">{NUMERO_WHATSAPP}</a>
+          </p>
         </div>
 
         <div className="contacto-mobile">
@@ -40,39 +41,16 @@ export default function SeccionContacto() {
               <p>30 minutos para conocer tu necesidad.</p>
             </div>
           </div>
-          {CANAL ? (
-            <a href={CANAL} className="cta-inicio contacto-mobile-cta">
-              Coordinemos una reunión
-              <Flecha className="size-4 shrink-0" />
-            </a>
-          ) : (
-            <>
-              <button type="button" disabled aria-describedby="contacto-canal" className="cta-inicio contacto-mobile-cta">
-                Coordinemos una reunión
-                <Flecha className="size-4 shrink-0" />
-              </button>
-              <p id="contacto-canal" className="contacto-aviso">Canal de contacto aún no disponible.</p>
-              {import.meta.env.DEV && <p role="note" className="contacto-aviso">Pendiente en desarrollo: configurar el canal de contacto en VITE_GEPI_CONTACTO.</p>}
-            </>
-          )}
+          <a href={ENLACE_WHATSAPP} className="cta-inicio contacto-mobile-cta">
+            {textoBoton}
+          </a>
         </div>
 
         <div className="contacto-panel-anterior flex shrink-0 flex-col items-start gap-3">
-          {CANAL ? (
-            <a href={CANAL} className="cta-inicio max-w-full gap-3 focus-visible:outline-tinta">
-              {textoBoton}
-            </a>
-          ) : import.meta.env.DEV && (
-            <button type="button" disabled className="cta-inicio max-w-full gap-3 opacity-70">
-              {textoBoton}
-            </button>
-          )}
+          <a href={ENLACE_WHATSAPP} className="cta-inicio max-w-full gap-3 focus-visible:outline-tinta">
+            {textoBoton}
+          </a>
           <p className="text-sm text-tinta-suave">Primera reunión sin cargo.</p>
-          {!CANAL && import.meta.env.DEV && (
-            <p role="note" className="max-w-[38ch] font-mono text-xs text-tinta-suave">
-              Pendiente en desarrollo: configurar el canal de contacto en VITE_GEPI_CONTACTO.
-            </p>
-          )}
         </div>
       </div>
     </section>
