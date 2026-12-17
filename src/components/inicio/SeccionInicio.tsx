@@ -1,17 +1,53 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from 'react'
 import { GepiMark } from '../comoTrabajamos/GepiMark'
-import { montarEscena } from './escena'
+import { montarIntroMobile } from './intro-mobile'
 import './inicio.css'
+import './inicio-v6.css'
 
-/** Inicio: plano técnico, isotipo 3D que se abre en capas con el mouse o al tocarlo, y la intro con la llave inglesa. */
+// Keep this predicate in sync with the CSS dimensions and use it for exactly one controller.
+const MOVIL = '(max-width: 740px), (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse)'
+const REDUCIR = '(prefers-reduced-motion: reduce)'
+const esMovil = () => matchMedia(MOVIL).matches
+function observarMovil(actualizar: () => void) {
+  const media = matchMedia(MOVIL)
+  media.addEventListener('change', actualizar)
+  return () => media.removeEventListener('change', actualizar)
+}
+
 export default function SeccionInicio() {
+  const movil = useSyncExternalStore(observarMovil, esMovil)
+  const ingresoPreparado = useRef(false)
+  return <EscenaInicio key={movil ? 'marca' : 'interactiva'} movil={movil} ingresoPreparado={ingresoPreparado} />
+}
+
+function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPreparado: RefObject<boolean> }) {
   const raiz = useRef<HTMLDivElement>(null)
-  useEffect(() => montarEscena(raiz.current!), [])
+  useLayoutEffect(() => {
+    let cancelado = false
+    let desmontar: (() => void) | undefined
+    const elemento = raiz.current!
+    // Do not count the discarded StrictMode mount, or replay the cover on resize.
+    queueMicrotask(() => {
+      if (cancelado) return
+      const permitirIntro = !ingresoPreparado.current
+      ingresoPreparado.current = true
+      if (movil) {
+        if (!permitirIntro || matchMedia(REDUCIR).matches || location.hash || document.hidden ||
+            (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward') return
+        desmontar = montarIntroMobile(elemento)
+      } else {
+        void import('./escena').then(({ montarEscena }) => {
+          if (!cancelado) desmontar = montarEscena(elemento, permitirIntro)
+        }).catch(() => { /* Keep the existing plain fallback visible. */ })
+      }
+    })
+    return () => { cancelado = true; desmontar?.() }
+  }, [movil, ingresoPreparado])
 
   return (
-    <div ref={raiz} id="inicio">
+    <div ref={raiz} id="inicio" data-escena={movil ? 'marca' : undefined}>
       <div className="gepi-inicio">
-        <div className="drawing-field" aria-hidden="true">
+        {!movil && <div className="drawing-field" aria-hidden="true">
     <svg viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" focusable="false">
       <defs>
         <pattern id="plan-minor" width="41" height="36" patternUnits="userSpaceOnUse"><path d="M41 0H0V36" stroke="#68655e" strokeOpacity=".13" strokeWidth=".62" /></pattern>
@@ -51,7 +87,7 @@ export default function SeccionInicio() {
       </g>
       <g className="plan-signals" stroke="#d9a615" strokeWidth="2" opacity=".92"><path d="M1026 189q21-12 40-16M1429 495l16 24M403 837l32-29" /><circle cx="655" cy="433" r="2" fill="#d9a615" stroke="none" /><circle cx="1468" cy="484" r="2" fill="#d9a615" stroke="none" /></g>
     </svg>
-  </div>
+  </div>}
         <div className="inicio shell">
           <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -60,7 +96,7 @@ export default function SeccionInicio() {
           <a className="cta-inicio" href="#contacto">Hablemos de tu proyecto</a>
         </div>
 
-        <div className="visual-track">
+        {!movil && <div className="visual-track">
           <figure className="visual" aria-labelledby="hero-proceso">
             <div className="stage">
               <div className="model">
@@ -149,7 +185,7 @@ export default function SeccionInicio() {
             </div>
             <div className="cine-seam cine-only" aria-hidden="true"></div>
           </figure>
-        </div>
+        </div>}
       </section>
         </div>
       </div>
@@ -183,13 +219,13 @@ export default function SeccionInicio() {
   </g>
 </svg>
     </div>
-    <canvas className="intro-flight" hidden aria-hidden="true"></canvas>
-    <p className="intro-scroll-hint" id="intro-scroll-hint">
+    {!movil && <canvas className="intro-flight" hidden aria-hidden="true"></canvas>}
+    {!movil && <p className="intro-scroll-hint" id="intro-scroll-hint">
       Deslizá hacia arriba para mover la llave
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d="M8 13V3M4 7l4-4 4 4" />
       </svg>
-    </p>
+    </p>}
     </div>
   </div>
     </div>

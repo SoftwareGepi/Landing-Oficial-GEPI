@@ -1,0 +1,19 @@
+/* The desktop scene's CSS is loaded on demand. */
+.cine-only { display: none; }
+
+[data-escena="marca"] .gepi-inicio { background: none; }
+[data-escena="marca"] .inicio { padding-block: 32px 40px; }
+[data-escena="marca"] .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+[data-escena="marca"] .hero-copy { padding-top: 0; }
+
+[data-escena="marca"] .intro-marca-vuelo {
+  position: fixed;
+  z-index: 1;
+  overflow: visible;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  [data-escena="marca"] .inicio { padding-block: 16px 28px; }
+}

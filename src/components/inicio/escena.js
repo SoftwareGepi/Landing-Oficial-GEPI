@@ -5,7 +5,7 @@ import { montarExperimentoScroll } from './experimentoScroll'
 import { montarCinematica } from './cinematica'
 import './cinematica.css'
 
-export function montarEscena(raiz) {
+export function montarEscena(raiz, permitirIntro = true) {
   const abort = new AbortController()
   const { signal: señal } = abort
   let montada = true
@@ -36,7 +36,7 @@ export function montarEscena(raiz) {
   const flight = $('.intro-flight', intro);
   const context = canvas.getContext('2d');
   const renderer = context && createAssemblyV2(canvas, context);
-  const flightContext = renderer && flight.getContext('2d');
+  const flightContext = permitirIntro && renderer && flight.getContext('2d');
   const flightRenderer = flightContext && createAssemblyV2(flight, flightContext);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const introTactil = matchMedia('(max-width: 740px) and (orientation: portrait) and (pointer: coarse)');
@@ -421,7 +421,7 @@ export function montarEscena(raiz) {
   previous = performance.now();
   paint(previous);
   // Esperar al montaje real de React y dar prioridad a cualquier ancla explícita.
-  introStart = requestAnimationFrame(() => {
+  if (permitirIntro) introStart = requestAnimationFrame(() => {
     if (location.hash || reduce.matches || document.hidden || !flightRenderer || typeof key.animate !== 'function') return;
     if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') startIntro();
   });
