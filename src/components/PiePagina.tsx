@@ -1,10 +1,12 @@
 import { Logo } from './Logo'
-import { SECCIONES } from './Navbar'
+import { hrefSeccion, SECCIONES } from './Navbar'
 import './contacto-footer-mobile.css'
 
-export default function PiePagina() {
+export default function PiePagina({ movil }: { movil: boolean }) {
   const enlaces = 'flex min-h-11 items-center py-1 text-papel/85 transition-colors hover:text-senal focus-visible:outline-senal'
   const secciones = [...SECCIONES, { id: 'contacto', nombre: 'Contacto' }]
+  const exploracion = movil ? secciones.filter((s) => s.id !== 'como-trabajamos') : secciones
+  const corte = movil ? 3 : 4
   return (
     <footer className="pie-landing bg-tinta pb-10 text-papel">
       <div className="pie-contenido contenedor-landing grid gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
@@ -23,7 +25,7 @@ export default function PiePagina() {
           <ul className="mt-3 grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-5">
             {secciones.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className={enlaces}>{s.nombre}</a>
+                <a href={hrefSeccion(s.id, movil)} className={enlaces}>{s.nombre}</a>
               </li>
             ))}
           </ul>
@@ -32,16 +34,16 @@ export default function PiePagina() {
           <div>
             <p>Explorá</p>
             <ul>
-              {secciones.slice(0, 4).map((s) => (
-                <li key={s.id}><a href={`#${s.id}`} className={enlaces}>{s.nombre}</a></li>
+              {exploracion.slice(0, corte).map((s) => (
+                <li key={s.id}><a href={hrefSeccion(s.id, movil)} className={enlaces}>{s.nombre}</a></li>
               ))}
             </ul>
           </div>
           <div>
             <p>GEPI</p>
             <ul>
-              {secciones.slice(4).map((s) => (
-                <li key={s.id}><a href={`#${s.id}`} className={enlaces}>{s.id === 'precios' ? 'Inversión' : s.nombre}</a></li>
+              {exploracion.slice(corte).map((s) => (
+                <li key={s.id}><a href={hrefSeccion(s.id, movil)} className={enlaces}>{s.id === 'precios' ? 'Inversión' : s.nombre}</a></li>
               ))}
             </ul>
           </div>

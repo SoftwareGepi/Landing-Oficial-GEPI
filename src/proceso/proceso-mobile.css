@@ -60,6 +60,9 @@
   }
 }
 
+.proceso-pagina[data-vista-movil] .proceso-portada { --espacio-fin: 20px; }
+.proceso-pagina[data-vista-movil] .proceso-portada > .contenedor-landing { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
 @media (max-width: 740px) {
   .proceso-pagina { --espacio-seccion: 30px; }
 
@@ -71,15 +74,8 @@
 
   .proceso-pagina .fase-entra { animation: none; }
 
-  .proceso-portada > .contenedor-landing { gap: 20px; }
   .proceso-portada h1 { font-size: clamp(2.05rem, 9.8vw, 3rem); }
   .proceso-portada h1 + p { margin-block-start: 13px; font-size: 1rem; }
-  .proceso-mapa { border-radius: 6px; padding: 6px 10px; }
-  .proceso-mapa-recorrido,
-  .proceso-mapa-nodo { display: none; }
-  .proceso-mapa li + li { border-block-start: 1px solid rgb(255 255 255 / .14); }
-  .proceso-mapa li a { padding: 10px 3px; min-block-size: 44px; border-radius: 0; }
-  .proceso-mapa li a span > span:first-child { color: var(--color-senal); }
 
   .proceso-fase-reticula,
   .proceso-diseno-reticula { gap: 20px; }

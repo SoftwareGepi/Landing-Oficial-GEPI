@@ -9,8 +9,10 @@ import SeccionEquipo from './components/SeccionEquipo'
 import SeccionContacto from './components/SeccionContacto'
 import PiePagina from './components/PiePagina'
 import { useRevelar } from './proceso/hooks'
+import { useVistaMovil } from './useVistaMovil'
 
 export default function App() {
+  const movil = useVistaMovil()
   useRevelar()
   // El navegador busca el #ancla antes de que React dibuje: saltar cuando las secciones ya existen.
   useEffect(() => {
@@ -20,17 +22,17 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
-      <main>
+      <Navbar movil={movil} />
+      <main data-vista-movil={movil || undefined}>
         <SeccionInicio />
         <SeccionServicios />
-        <SeccionComoTrabajamos />
+        {!movil && <SeccionComoTrabajamos />}
         <SeccionProyectos />
         <SeccionPrecios />
         <SeccionEquipo />
         <SeccionContacto />
       </main>
-      <PiePagina />
+      <PiePagina movil={movil} />
     </>
   )
 }

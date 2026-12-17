@@ -3,6 +3,7 @@ import { FASES } from '../components/comoTrabajamos/fases'
 import { Flecha } from '../components/comoTrabajamos/partes'
 import { PreviewFase } from '../components/comoTrabajamos/PreviewFase'
 import { useRevelar } from './hooks'
+import { useVistaMovil } from '../useVistaMovil'
 import { AnatomiaSprint, PreguntasEntrevista, TraspasoPropiedad } from './ModulosFases'
 import { DesgloseDiseno } from './DesgloseDiseno'
 import { GepiMark } from '../components/comoTrabajamos/GepiMark'
@@ -83,7 +84,6 @@ const INDICE = [
   { id: 'relevamiento', t: 'Relevamiento', n: '01' },
   { id: 'propuesta', t: 'Propuesta', n: '02' },
   { id: 'desarrollo', t: 'Desarrollo', n: '03' },
-  { id: 'diseno', t: 'Diseño' },
   { id: 'entrega', t: 'Entrega', n: '04' },
 ]
 
@@ -121,7 +121,7 @@ function useSeccionActual() {
   return actual
 }
 
-function Encabezado() {
+function Encabezado({ enlaceInicio }: { enlaceInicio: string }) {
   const actual = useSeccionActual()
   const menu = useMenuMobile()
   useEffect(() => {
@@ -138,7 +138,7 @@ function Encabezado() {
         ))
   return (
     <header ref={menu.barra} className="masthead shell proceso-navbar masthead--disclosure" data-menu-open={menu.abierto || undefined}>
-      <a href="/#como-trabajamos" aria-label="GEPI Software, volver a la página principal" className="wordmark">
+      <a href={enlaceInicio} aria-label="GEPI Software, volver a la página principal" className="wordmark">
         <Logo alto={56} />
       </a>
       <nav aria-label="Fases del proceso" className="site-nav proceso-nav-escritorio">
@@ -151,7 +151,7 @@ function Encabezado() {
           </div>
         </div>
       </nav>
-      <a href="/#como-trabajamos" className="nav-contact flex items-center gap-2 whitespace-nowrap">
+      <a href={enlaceInicio} className="nav-contact flex items-center gap-2 whitespace-nowrap">
         <Flecha izquierda className="hidden size-4 shrink-0 sm:block" />
         Volver al inicio
       </a>
@@ -161,7 +161,7 @@ function Encabezado() {
   )
 }
 
-function Portada() {
+function Portada({ movil }: { movil: boolean }) {
   return (
     <section className="proceso-portada espaciado-seccion">
       <div className="contenedor-landing grid items-end gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -177,7 +177,7 @@ function Portada() {
         </div>
 
         {/* Mini map: a packet keeps travelling down the four phases */}
-        <ol className="proceso-mapa tablero-grilla relative rounded-2xl p-3 text-white fase-entra" style={{ animationDelay: '120ms' }}>
+        {!movil && <ol className="proceso-mapa tablero-grilla relative rounded-2xl p-3 text-white fase-entra" style={{ animationDelay: '120ms' }}>
           <span aria-hidden="true" className="proceso-mapa-recorrido absolute bottom-10 left-[33px] top-10 w-px bg-white/15">
             <span
               className="absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_2px_rgb(255_255_255/0.5)]"
@@ -203,7 +203,7 @@ function Portada() {
               </li>
             )
           })}
-        </ol>
+        </ol>}
       </div>
     </section>
   )
@@ -267,7 +267,7 @@ function SeccionFase({ s }: { s: Seccion }) {
   )
 }
 
-function Cierre() {
+function Cierre({ enlaceInicio }: { enlaceInicio: string }) {
   return (
     <section data-espacio-fin="compacto" className="proceso-cierre espaciado-seccion bg-tinta text-papel">
       <div className="proceso-cierre-contenido contenedor-landing flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between" data-revelar>
@@ -285,7 +285,7 @@ function Cierre() {
             Agendar la reunión
             <Flecha className="size-4 shrink-0" />
           </a>
-          <a href="/#como-trabajamos" className="cta-inicio proceso-cta-secundario">
+          <a href={enlaceInicio} className="cta-inicio proceso-cta-secundario">
             Volver al inicio
           </a>
         </div>
@@ -295,6 +295,8 @@ function Cierre() {
 }
 
 export default function ProcesoPage() {
+  const movil = useVistaMovil()
+  const enlaceInicio = movil ? '/#inicio' : '/#como-trabajamos'
   useRevelar()
   // The browser tries the #hash before React renders; jump there once the sections exist.
   useEffect(() => {
@@ -302,16 +304,16 @@ export default function ProcesoPage() {
     if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
   return (
-    <div className="proceso-pagina">
-      <Encabezado />
+    <div className="proceso-pagina" data-vista-movil={movil || undefined}>
+      <Encabezado enlaceInicio={enlaceInicio} />
       <main>
-        <Portada />
+        <Portada movil={movil} />
         <SeccionFase s={SECCIONES[0]} />
         <SeccionFase s={SECCIONES[1]} />
         <SeccionFase s={SECCIONES[2]} />
         <DesgloseDiseno />
         <SeccionFase s={SECCIONES[3]} />
-        <Cierre />
+        <Cierre enlaceInicio={enlaceInicio} />
       </main>
       <footer className="proceso-pie bg-tinta pb-7 text-sm text-papel/75">
         <div className="contenedor-landing flex flex-wrap items-center justify-between gap-4 border-t border-papel/15 pt-5">
