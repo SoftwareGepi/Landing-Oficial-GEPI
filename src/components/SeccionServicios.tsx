@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Sello } from './Logo'
 import { SERVICIOS } from './datosServicios'
+import { enlaceWhatsApp } from './whatsapp'
 import './servicios.css'
 
 const SEÑALES = [
@@ -152,7 +153,7 @@ export default function SeccionServicios() {
                     {s.tecnologia.split(' · ').map((grupo) => grupo.replaceAll(' ', '\u00a0')).join('\u00a0· ')}
                   </figcaption>
                 </figure>
-                <a href="#contacto" className="cta-inicio servicios-cta" aria-label={`Consultar por esto: ${s.nombre}`}>
+                <a href={enlaceWhatsApp(s.mensajeWhatsApp)} className="cta-inicio servicios-cta" aria-label={`Consultar por esto: ${s.nombre} (WhatsApp)`}>
                   <span>Consultar por esto</span>
                   <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0 text-senal" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 8h9m-4-4 4 4-4 4" />

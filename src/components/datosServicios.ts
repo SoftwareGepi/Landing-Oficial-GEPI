@@ -2,6 +2,7 @@
 export const SERVICIOS = [
   {
     nombre: 'Automatización e IA',
+    mensajeWhatsApp: 'Hola, te hablo desde la página de GEPI. Quería consultar por automatización e IA para reducir tareas repetitivas en mi negocio.',
     dolor: 'Contestamos lo mismo por WhatsApp todo el día.',
     armamos: [
       'Bots de WhatsApp para turnos, seguimiento de pedidos y cobranzas.',
@@ -14,6 +15,7 @@ export const SERVICIOS = [
   },
   {
     nombre: 'Integraciones y datos',
+    mensajeWhatsApp: 'Hola, te hablo desde la página de GEPI. Quería consultar por integraciones y datos para conectar los sistemas de mi empresa.',
     dolor: 'Cargamos la misma venta tres veces.',
     armamos: [
       'Conectamos Mercado Pago, bancos, facturación en ARCA, tu tienda online y tu sistema de gestión (Tango, Bejerman).',
@@ -26,6 +28,7 @@ export const SERVICIOS = [
   },
   {
     nombre: 'Programas de escritorio',
+    mensajeWhatsApp: 'Hola, te hablo desde la página de GEPI. Quería consultar por un programa de escritorio que funcione sin conexión.',
     dolor: 'Se cortó internet y no pudimos vender.',
     armamos: [
       'Punto de venta y control de stock para comercios, depósitos, gimnasios y plantas.',
@@ -37,6 +40,7 @@ export const SERVICIOS = [
   },
   {
     nombre: 'Sistemas a medida y web',
+    mensajeWhatsApp: 'Hola, te hablo desde la página de GEPI. Quería consultar por un sistema a medida o una aplicación web para mi empresa.',
     dolor: 'Ningún sistema se adapta a cómo trabajamos.',
     armamos: [
       'Sistemas de gestión y de clientes hechos para tus procesos.',
