@@ -3,7 +3,8 @@ import { Sello } from './Logo'
 import './contacto-footer-mobile.css'
 
 const NUMERO_WHATSAPP = '2657 24-9135'
-const ENLACE_WHATSAPP = 'https://wa.me/5492657249135'
+const MENSAJE_WHATSAPP = 'Hola, te hablo desde la página de GEPI'
+const ENLACE_WHATSAPP = `https://wa.me/5492657249135?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`
 
 export default function SeccionContacto() {
   const textoBoton = (

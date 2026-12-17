@@ -5,6 +5,8 @@ import { duraciones, largo, ortogonal, usePlano, type P } from './comoTrabajamos
 import { PreviewFase } from './comoTrabajamos/PreviewFase'
 import { GepiMark } from './comoTrabajamos/GepiMark'
 import { BarraTablero, DetalleFase, Encabezado } from './comoTrabajamos/partes'
+import { ProcesoMobile } from './comoTrabajamos/ProcesoMobile'
+import './comoTrabajamos/proceso-mobile.css'
 
 const TRAMO_MS = 5200 // time a phase stays on screen = time the signal takes to reach the next one
 
@@ -91,7 +93,8 @@ export default function SeccionComoTrabajamos() {
     <section id="como-trabajamos" aria-labelledby="como-trabajamos-titulo" data-espacio-fin="compacto" className="espaciado-seccion">
       <div className="contenedor-landing grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,34fr)_minmax(0,66fr)] lg:grid-rows-[auto_1fr]">
         <Encabezado id="como-trabajamos-titulo" />
-        <div className="contents">
+        <ProcesoMobile />
+        <div className="proceso-escritorio">
           <DetalleFase activa={mostrada} anunciar={pausado} />
 
         <div ref={ref} className="tablero-grilla relative overflow-hidden rounded-2xl text-white shadow-[0_16px_34px_-22px_rgb(0_0_0/0.34)] lg:col-start-2 lg:row-span-2 lg:row-start-1">

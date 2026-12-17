@@ -22,17 +22,17 @@ export default function App() {
 
   return (
     <>
-      <Navbar movil={movil} />
-      <main data-vista-movil={movil || undefined}>
+      <Navbar />
+      <main>
         <SeccionInicio />
         <SeccionServicios />
-        {!movil && <SeccionComoTrabajamos />}
+        <SeccionComoTrabajamos />
         <SeccionProyectos />
-        <SeccionPrecios />
+        <SeccionPrecios movil={movil} />
         <SeccionEquipo />
         <SeccionContacto />
       </main>
-      <PiePagina movil={movil} />
+      <PiePagina />
     </>
   )
 }

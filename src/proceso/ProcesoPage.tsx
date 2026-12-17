@@ -296,7 +296,7 @@ function Cierre({ enlaceInicio }: { enlaceInicio: string }) {
 
 export default function ProcesoPage() {
   const movil = useVistaMovil()
-  const enlaceInicio = movil ? '/#inicio' : '/#como-trabajamos'
+  const enlaceInicio = '/#como-trabajamos'
   useRevelar()
   // The browser tries the #hash before React renders; jump there once the sections exist.
   useEffect(() => {

@@ -13,12 +13,8 @@ export const SECCIONES = [
 
 const SECCIONES_MOBILE = [...SECCIONES, { id: 'contacto', nombre: 'Contacto' }]
 
-export function hrefSeccion(id: string, movil: boolean) {
-  return movil && id === 'como-trabajamos' ? '/proceso' : `#${id}`
-}
-
 /** Barra flotante de la landing. Sus estilos viven en inicio/inicio.css, igual que en la referencia. */
-export default function Navbar({ movil }: { movil: boolean }) {
+export default function Navbar() {
   const [actual, setActual] = useState('inicio')
   const menu = useMenuMobile()
   useEffect(() => {
@@ -54,7 +50,7 @@ export default function Navbar({ movil }: { movil: boolean }) {
       window.removeEventListener('resize', solicitarActualizacion)
       if (frame !== undefined) window.cancelAnimationFrame(frame)
     }
-  }, [movil])
+  }, [])
 
   useEffect(() => {
     if (!menu.abierto) return
@@ -72,7 +68,7 @@ export default function Navbar({ movil }: { movil: boolean }) {
       </a>
       <nav className="site-nav landing-nav-escritorio" aria-label="Navegación principal">
         {SECCIONES.map((s) => (
-          <a key={s.id} href={hrefSeccion(s.id, movil)} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
+          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
             {s.nombre}
           </a>
         ))}
@@ -85,7 +81,7 @@ export default function Navbar({ movil }: { movil: boolean }) {
         <div className="landing-nav-recorte">
           <div className="landing-nav-lista">
             {SECCIONES_MOBILE.map((s, i) => (
-              <a key={s.id} href={hrefSeccion(s.id, movil)} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
+              <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
                 <span className="landing-nav-numero" aria-hidden="true">0{i + 1}</span>
                 {s.id === 'precios' ? 'Inversión' : s.nombre}
               </a>

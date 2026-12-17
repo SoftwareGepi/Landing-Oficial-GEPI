@@ -74,9 +74,6 @@ html { font-synthesis: none; transition: background-color 400ms ease, color 400m
   scroll-margin-block-start: max(0px, calc(var(--pin) - var(--espacio-inicio, var(--espacio-seccion))));
 }
 
-main[data-vista-movil] > #servicios:has(+ #proyectos) { --espacio-fin: 30px; }
-main[data-vista-movil] > #servicios + #proyectos { --espacio-inicio: 30px; }
-
 .pie-landing {
   padding-block-start: calc(var(--espacio-seccion) - 0.5rem);
 }

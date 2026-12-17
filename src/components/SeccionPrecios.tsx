@@ -32,7 +32,7 @@ function Importe({ desde, hasta }: { desde: number | null; hasta?: number }) {
   )
 }
 
-export default function SeccionPrecios() {
+export default function SeccionPrecios({ movil }: { movil: boolean }) {
   return (
     <section id="precios" aria-labelledby="precios-titulo" data-espacio-inicio="compacto" data-espacio-fin="reducido" className="espaciado-seccion">
       <div className="contenedor-landing">
@@ -109,7 +109,7 @@ export default function SeccionPrecios() {
           ))}
         </div>
       </div>
-      <div className="contenedor-landing inversion-contratacion mt-20">
+      {!movil && <div className="contenedor-landing inversion-contratacion mt-20">
         <h3 id="modalidades-titulo" className="text-[calc(clamp(1.75rem,3vw,2.5rem)*var(--escala-display,1))] leading-none font-semibold tracking-[-0.03em]">Modalidades de contratación</h3>
         <p className="mt-4 max-w-[60ch] text-tinta-suave text-pretty">Adaptamos la modalidad de contratación a las necesidades de tu empresa y a las características de la solución.</p>
         <table role="table" aria-labelledby="modalidades-titulo" className="inversion-modalidades mt-8 w-full border-collapse border-y border-tinta/20">
@@ -142,7 +142,7 @@ export default function SeccionPrecios() {
           <br />
           Modalidades pendientes de validación comercial y contractual.
         </p>
-      </div>
+      </div>}
     </section>
   )
 }
