@@ -16,15 +16,6 @@ export default function NucleoOperativo() {
       <svg className="nucleo-diagrama" viewBox="0 0 360 240" role="img" aria-labelledby="nucleo-titulo nucleo-descripcion">
         <title id="nucleo-titulo">Núcleo de integración GEPI</title>
         <desc id="nucleo-descripcion">Planillas, datos y mensajes llegan al núcleo GEPI y se conectan en un sistema integrado.</desc>
-        <defs>
-          <linearGradient id="nucleo-metal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f3f2dd" />
-            <stop offset=".46" stopColor="#b6bdb3" />
-            <stop offset=".64" stopColor="#e6e8d9" />
-            <stop offset="1" stopColor="#899487" />
-          </linearGradient>
-        </defs>
-
         <path d="M105 43V29H119M241 29H255V43M105 207V221H119M241 221H255V207" className="nucleo-esquinas" />
 
         {entradas.map(({ nombre, y, icono, conexion }, i) => (
