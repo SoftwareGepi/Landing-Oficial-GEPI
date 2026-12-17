@@ -18,10 +18,61 @@ function observarMovil(actualizar: () => void) {
 export default function SeccionInicio() {
   const movil = useSyncExternalStore(observarMovil, esMovil)
   const ingresoPreparado = useRef(false)
-  return <EscenaInicio key={movil ? 'marca' : 'interactiva'} movil={movil} ingresoPreparado={ingresoPreparado} />
+  const flujoReproducido = useRef(false)
+  return <EscenaInicio key={movil ? 'marca' : 'interactiva'} movil={movil} ingresoPreparado={ingresoPreparado} flujoReproducido={flujoReproducido} />
 }
 
-function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPreparado: RefObject<boolean> }) {
+function prepararFlujoNucleo(elemento: HTMLElement, reproducido: RefObject<boolean>) {
+  const documento = document.documentElement
+  const reduce = matchMedia(REDUCIR)
+  const nucleo = elemento.querySelector('.nucleo-isotipo')
+  const salida = elemento.querySelector('.nucleo-senal-salida')
+  if (reduce.matches) reproducido.current = true
+  if (reproducido.current || !nucleo || !salida) return () => {}
+
+  let nucleoVisible = false
+  const detenerObservacion = () => {
+    interseccion.disconnect()
+    cierreIntro.disconnect()
+    document.removeEventListener('visibilitychange', iniciarSiCorresponde)
+  }
+  const limpiarFlujo = () => {
+    detenerObservacion()
+    delete elemento.dataset.nucleoFlujo
+    salida.removeEventListener('animationend', limpiarFlujo)
+    salida.removeEventListener('animationcancel', limpiarFlujo)
+    reduce.removeEventListener('change', reducirFlujo)
+  }
+  const reducirFlujo = () => {
+    if (!reduce.matches) return
+    reproducido.current = true
+    limpiarFlujo()
+  }
+  const iniciarSiCorresponde = () => {
+    if (reproducido.current || !nucleoVisible || document.hidden || documento.classList.contains('intro-cover')) return
+    reproducido.current = true
+    detenerObservacion()
+    salida.addEventListener('animationend', limpiarFlujo, { once: true })
+    salida.addEventListener('animationcancel', limpiarFlujo, { once: true })
+    elemento.dataset.nucleoFlujo = ''
+  }
+  const interseccion = new IntersectionObserver(([entrada]) => {
+    nucleoVisible = entrada.isIntersecting && entrada.intersectionRatio >= .5
+    iniciarSiCorresponde()
+  }, { threshold: .5 })
+  const cierreIntro = new MutationObserver(iniciarSiCorresponde)
+  interseccion.observe(nucleo)
+  if (documento.classList.contains('intro-cover')) cierreIntro.observe(documento, { attributes: true, attributeFilter: ['class'] })
+  document.addEventListener('visibilitychange', iniciarSiCorresponde)
+  reduce.addEventListener('change', reducirFlujo)
+  return limpiarFlujo
+}
+
+function EscenaInicio({ movil, ingresoPreparado, flujoReproducido }: {
+  movil: boolean
+  ingresoPreparado: RefObject<boolean>
+  flujoReproducido: RefObject<boolean>
+}) {
   const raiz = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     let cancelado = false
@@ -33,29 +84,12 @@ function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPrep
       const permitirIntro = !ingresoPreparado.current
       ingresoPreparado.current = true
       if (movil) {
-        if (!permitirIntro || matchMedia(REDUCIR).matches || location.hash || document.hidden ||
-            (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward') return
-        const cerrarIntro = montarIntroMobile(elemento)
-        const documento = document.documentElement
-        const reduce = matchMedia(REDUCIR)
-        const salida = elemento.querySelector('.nucleo-senal-salida')
-        const limpiarFlujo = () => {
-          delete elemento.dataset.nucleoFlujo
-          salida?.removeEventListener('animationend', limpiarFlujo)
-          salida?.removeEventListener('animationcancel', limpiarFlujo)
-          reduce.removeEventListener('change', limpiarFlujo)
-        }
-        const observador = new MutationObserver(() => {
-          if (documento.classList.contains('intro-cover')) return
-          observador.disconnect()
-          if (reduce.matches || location.hash || document.hidden) return
-          salida?.addEventListener('animationend', limpiarFlujo, { once: true })
-          salida?.addEventListener('animationcancel', limpiarFlujo, { once: true })
-          reduce.addEventListener('change', limpiarFlujo, { once: true })
-          elemento.dataset.nucleoFlujo = ''
-        })
-        if (documento.classList.contains('intro-cover')) observador.observe(documento, { attributes: true, attributeFilter: ['class'] })
-        desmontar = () => { observador.disconnect(); limpiarFlujo(); cerrarIntro() }
+        const cerrarIntro = permitirIntro && !matchMedia(REDUCIR).matches && !location.hash && !document.hidden &&
+          (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'back_forward'
+          ? montarIntroMobile(elemento)
+          : undefined
+        const limpiarFlujo = prepararFlujoNucleo(elemento, flujoReproducido)
+        desmontar = () => { limpiarFlujo(); cerrarIntro?.() }
       } else {
         void import('./escena').then(({ montarEscena }) => {
           if (!cancelado) desmontar = montarEscena(elemento, permitirIntro)
@@ -63,7 +97,7 @@ function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPrep
       }
     })
     return () => { cancelado = true; desmontar?.() }
-  }, [movil, ingresoPreparado])
+  }, [movil, ingresoPreparado, flujoReproducido])
 
   return (
     <div ref={raiz} id="inicio" data-escena={movil ? 'marca' : undefined}>

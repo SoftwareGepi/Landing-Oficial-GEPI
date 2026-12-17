@@ -2,76 +2,70 @@
 .cine-only { display: none; }
 
 [data-escena="marca"] .gepi-inicio {
-  background-color: #20211e;
-  background-image: radial-gradient(circle, rgb(244 244 241 / .09) .8px, transparent .9px);
-  background-size: 18px 18px;
-  color: var(--paper);
-  border-bottom: 1px solid rgb(244 244 241 / .1);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, rgb(20 20 19 / .065) .8px, transparent .9px),
+    linear-gradient(to bottom, var(--paper) calc(100% - 68px), #d7d8d1 calc(100% - 44px), #777a72 calc(100% - 23px), var(--color-tablero) 100%);
+  background-size: 18px 18px, 100% 100%;
 }
-[data-escena="marca"] .inicio { padding-block: 29px 24px; }
+[data-escena="marca"] .inicio { padding-block: 29px 36px; }
 [data-escena="marca"] .hero { grid-template-columns: minmax(0, 1fr); gap: 25px; }
 [data-escena="marca"] .hero-copy { padding-top: 0; }
-[data-escena="marca"] .hero-copy h1 { color: #dedfd6; }
-[data-escena="marca"] .hero-copy h1 strong { color: var(--paper); }
-[data-escena="marca"] .hero-copy > p { color: #c5c7bd; }
-[data-escena="marca"] .hero-copy .cta-inicio {
-  background: var(--signal);
-  color: var(--ink);
-}
-[data-escena="marca"] .hero-copy .cta-inicio:hover { background: #ffdb77; }
-[data-escena="marca"] .hero-copy .cta-inicio:focus-visible { outline-color: var(--paper); }
 
 .nucleo-operativo {
   width: min(100%, 490px);
   margin: 0 auto;
   padding-top: 12px;
-  border-top: 1px solid rgb(244 244 241 / .19);
+  border-top: 1px solid rgb(20 20 19 / .17);
   transition: opacity .2s ease;
 }
-.nucleo-operativo figcaption { font-size: .875rem; font-weight: 620; color: var(--paper); }
+.nucleo-operativo figcaption { font-size: 1.0625rem; font-weight: 680; color: var(--ink); }
 .nucleo-diagrama { display: block; width: 100%; height: auto; margin-top: 8px; }
 .nucleo-etiqueta, .nucleo-nombre {
-  fill: #d6d9ce;
+  fill: #50564c;
   font: 11.5px var(--font-mono);
   text-anchor: middle;
 }
-.nucleo-nombre { fill: var(--signal); font-size: 11px; letter-spacing: .45px; }
-.nucleo-terminal { fill: #272a24; stroke: #697066; stroke-width: 1; }
-.nucleo-terminal-salida { stroke: #ac9250; }
+.nucleo-nombre { fill: var(--trace); font-size: 11px; letter-spacing: .45px; }
+.nucleo-terminal { fill: #efefe8; stroke: #858a7d; stroke-width: 1; }
+.nucleo-terminal-salida { stroke: #9a7626; }
 .nucleo-icono {
   fill: none;
-  stroke: #c0c6b7;
+  stroke: #4d584d;
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.nucleo-marco { fill: #292c25; stroke: #77785f; stroke-width: 1; }
-.nucleo-esquinas { fill: none; stroke: var(--signal); stroke-width: 1.4; }
-.nucleo-borde-interior { fill: none; stroke: #4a4e42; stroke-width: .7; }
+.nucleo-esquinas { fill: none; stroke: #929788; stroke-width: 1.25; }
+.nucleo-pieza { transform-box: fill-box; transform-origin: center; }
 .nucleo-isotipo { width: 100%; height: 100%; overflow: visible; }
-.nucleo-isotipo path { fill: url(#nucleo-metal); stroke: #eceddd; stroke-width: .95; stroke-linejoin: round; }
+.nucleo-isotipo path { fill: url(#nucleo-metal); stroke: #697266; stroke-width: 1.2; stroke-linejoin: round; }
 .nucleo-conexion, .nucleo-senal { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.nucleo-conexion { stroke: #8c845d; stroke-width: 1.25; }
-.nucleo-conexion-salida { stroke: #c4a54d; }
-.nucleo-puerto { fill: var(--signal); }
+.nucleo-conexion { stroke: #76796c; stroke-width: 1.25; }
+.nucleo-conexion-salida { stroke: #9a7626; }
+.nucleo-puerto { fill: var(--signal); stroke: var(--trace); stroke-width: .6; }
 .nucleo-senal { stroke: var(--signal); stroke-width: 2.5; opacity: 0; stroke-dasharray: 9 110; }
 .intro-cover .nucleo-operativo { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-nucleo-flujo] .nucleo-senal { animation: nucleo-recorrer .85s linear; }
-  [data-nucleo-flujo] .nucleo-senal-1 { animation-delay: .12s; }
-  [data-nucleo-flujo] .nucleo-senal-2 { animation-delay: .24s; }
-  [data-nucleo-flujo] .nucleo-senal-3 { animation-delay: .36s; }
-  [data-nucleo-flujo] .nucleo-marco { animation: nucleo-conectar .65s .87s ease-out; }
-  [data-nucleo-flujo] .nucleo-senal-salida { animation-delay: 1.24s; }
+  [data-nucleo-flujo] .nucleo-senal { animation: nucleo-recorrer .56s linear; }
+  [data-nucleo-flujo] .nucleo-senal-2 { animation-delay: .07s; }
+  [data-nucleo-flujo] .nucleo-senal-3 { animation-delay: .14s; }
+  [data-nucleo-flujo] .nucleo-pieza { animation: nucleo-encastrar .22s .70s cubic-bezier(.3, 0, .25, 1); }
+  [data-nucleo-flujo] .nucleo-isotipo path { animation: nucleo-confirmar .22s .78s ease-out; }
+  [data-nucleo-flujo] .nucleo-senal-salida { animation-duration: .42s; animation-delay: .92s; }
 }
 @keyframes nucleo-recorrer {
   0% { stroke-dashoffset: 9; opacity: 0; }
   12%, 88% { opacity: 1; }
   100% { stroke-dashoffset: -109; opacity: 0; }
 }
-@keyframes nucleo-conectar {
-  50% { stroke: var(--signal); }
+@keyframes nucleo-encastrar {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45%, 60% { transform: translateY(3px) scale(1.015); }
+}
+@keyframes nucleo-confirmar {
+  35%, 65% { stroke: var(--signal); stroke-width: 2.4; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nucleo-operativo { transition: none; }
@@ -86,6 +80,6 @@
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-  [data-escena="marca"] .inicio { padding-block: 18px 22px; }
+  [data-escena="marca"] .inicio { padding-block: 18px 36px; }
   [data-escena="marca"] .hero { gap: 18px; }
 }

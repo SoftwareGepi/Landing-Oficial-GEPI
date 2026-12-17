@@ -25,9 +25,7 @@ export default function NucleoOperativo() {
           </linearGradient>
         </defs>
 
-        <rect x="105" y="29" width="150" height="192" rx="3" className="nucleo-marco" />
         <path d="M105 43V29H119M241 29H255V43M105 207V221H119M241 221H255V207" className="nucleo-esquinas" />
-        <path d="M113 38H247V212H113Z" className="nucleo-borde-interior" />
 
         {entradas.map(({ nombre, y, icono, conexion }, i) => (
           <g key={nombre}>
@@ -41,9 +39,11 @@ export default function NucleoOperativo() {
           </g>
         ))}
 
-        <svg x="110" y="49" width="140" height="140" viewBox="0 0 256 256">
-          <GepiMark className="nucleo-isotipo" />
-        </svg>
+        <g className="nucleo-pieza">
+          <svg x="110" y="49" width="140" height="140" viewBox="0 0 256 256">
+            <GepiMark className="nucleo-isotipo" />
+          </svg>
+        </g>
         <text className="nucleo-nombre" x="180" y="202">NÚCLEO GEPI</text>
 
         <path className="nucleo-conexion nucleo-conexion-salida" d={salida} />
