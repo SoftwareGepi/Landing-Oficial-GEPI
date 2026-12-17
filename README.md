@@ -180,7 +180,7 @@ La rama `feat/mobile-responsive` parte de la entrega desktop en `83993a0`. El tr
 
 ### Biblioteca de Proyectos
 
-- **MOBILE-26–27.** El índice móvil salta a Prototipos o Sistemas en producción y ajusta el filtro si la categoría está oculta. Los enlaces directos y las recargas por fragmento sitúan el encabezado debajo de la navbar y los filtros. Los tres filtros conservan sus conteos 8 / 4 / 4. En mobile, los ocho SVG de muestra se pueden ampliar en el visor y Product Focus usa una amplitud menor que en la landing. La biblioteca reutiliza el CTA de Contacto y el footer conserva el regreso a la landing. [Biblioteca](src/proyectos/ProyectosPage.tsx) · [Retícula](src/proyectos/BibliotecaReticula.tsx).
+- **MOBILE-26–27.** El índice móvil salta a Prototipos o Sistemas en producción y ajusta el filtro si la categoría está oculta. Los enlaces directos y las recargas por fragmento sitúan el encabezado debajo de la navbar y los filtros. Los tres filtros conservan sus conteos 7 / 4 / 3. En mobile, las capturas se pueden ampliar en el visor y Product Focus usa una amplitud menor que en la landing. La biblioteca reutiliza el CTA de Contacto y el footer conserva el regreso a la landing. [Biblioteca](src/proyectos/ProyectosPage.tsx) · [Retícula](src/proyectos/BibliotecaReticula.tsx).
 
 ### Validación responsive
 

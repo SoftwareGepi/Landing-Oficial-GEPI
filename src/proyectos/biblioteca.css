@@ -6,16 +6,6 @@
 .biblioteca-pagina { --alto-filtros: calc(44px + 1.5rem + 2px); }
 .biblioteca-grupo { scroll-margin-block-start: calc(var(--pin) + var(--alto-filtros) + 12px); }
 
-.biblioteca-ficha {
-  container-type: inline-size;
-}
-
-@container (width < 22rem) {
-  .biblioteca-vista > span:last-child {
-    inset-block: 0.75rem auto;
-  }
-}
-
 .biblioteca-pagina .biblioteca-volver {
   border: 1px solid rgb(255 255 255 / 0.32);
   background: transparent;

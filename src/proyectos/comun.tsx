@@ -17,7 +17,7 @@ export const GRUPOS: { origen: Origen; titulo: string; bajada: string }[] = [
   {
     origen: 'produccion',
     titulo: 'Sistemas en producción',
-    bajada: 'Software que hoy sostiene la operación diaria de un negocio real.',
+    bajada: 'Sistemas completos, desarrollados para resolver una necesidad concreta.',
   },
 ]
 

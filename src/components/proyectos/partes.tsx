@@ -1,5 +1,4 @@
 import { Flecha } from '../comoTrabajamos/partes'
-import { GepiMark } from '../comoTrabajamos/GepiMark'
 import { Sello } from '../Logo'
 import type { Proyecto } from './datos'
 
@@ -41,28 +40,11 @@ export function Etiquetas({ tags, className = '' }: { tags: string[]; className?
   )
 }
 
-/** Grayscale 16:9 stand-in for the video / interactive demo. Swap its contents for a <video> or iframe later. */
+/** 16:9 project screenshot. */
 export function VistaDemo({ p, className = '' }: { p: Proyecto; className?: string }) {
   return (
-    <div
-      role="img"
-      aria-label={`Vista previa de ${p.titulo} (imagen de muestra)`}
-      className={`tablero-grilla relative aspect-video overflow-hidden text-white grayscale ${className}`}
-    >
-      {/* shortcut: capturas de muestra (public/proyectos/NN.svg); reemplazar por capturas o video reales con el mismo nombre */}
-      <img src={`/proyectos/${p.numero}.svg`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-      <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-tablero/85 py-1 pl-2 pr-3 font-mono text-[11px] text-white/80 backdrop-blur-sm">
-        <GepiMark className="size-4 text-white" />
-        demo · {p.numero}
-      </span>
-      <span className="absolute inset-0 grid place-items-center">
-        <span className="grid size-12 place-items-center rounded-full border border-white/30 bg-tablero/70 backdrop-blur-sm">
-          <svg viewBox="0 0 12 12" className="ml-0.5 size-4" fill="currentColor" aria-hidden="true">
-            <path d="M3 1.8v8.4L10 6z" />
-          </svg>
-        </span>
-      </span>
-      <span className="absolute bottom-3 right-3 hidden sm:block rounded-full bg-tablero/85 px-3 py-1 font-mono text-[11px] text-white/70 backdrop-blur-sm">video / demo interactiva</span>
+    <div className={`tablero-grilla relative aspect-video overflow-hidden ${className}`}>
+      <img src={`/proyectos/${p.numero}.webp`} alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
     </div>
   )
 }

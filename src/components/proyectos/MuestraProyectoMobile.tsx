@@ -5,7 +5,7 @@ const MOBILE = '(max-width: 740px)'
 const MOVIMIENTO = '(max-width: 740px) and (prefers-reduced-motion: no-preference)'
 
 export function MuestraProyectoMobile({ p }: { p: Proyecto }) {
-  const imagen = `/proyectos/${p.numero}.svg`
+  const imagen = `/proyectos/${p.numero}.webp`
   const miniatura = useRef<HTMLImageElement>(null)
   const ampliada = useRef<HTMLImageElement>(null)
   const visor = useRef<HTMLDialogElement>(null)
@@ -43,7 +43,7 @@ export function MuestraProyectoMobile({ p }: { p: Proyecto }) {
           <span className="proyecto-ficha-acento" aria-hidden="true" />
         </div>
         <div className="proyecto-pantalla">
-          <img ref={miniatura} src={imagen} alt={`Vista previa de ${p.titulo}`} width="1280" height="720" loading="lazy" decoding="async" />
+          <img ref={miniatura} src={imagen} alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" />
         </div>
         <figcaption className="proyecto-muestra-pie">
           <span>Captura estática</span>
@@ -55,8 +55,8 @@ export function MuestraProyectoMobile({ p }: { p: Proyecto }) {
       </figure>
       <dialog ref={visor} className="proyecto-visor" aria-label={`Captura ampliada de ${p.titulo}`} onClose={() => disparador.current?.focus({ preventScroll: true })}>
         <form method="dialog"><button type="submit">Cerrar</button></form>
-        <img ref={ampliada} src={imagen} alt={`Captura ampliada de ${p.titulo}`} width="1280" height="720" loading="lazy" />
-        <a href={imagen}>Abrir SVG original</a>
+        <img ref={ampliada} src={imagen} alt={p.captura} width="1600" height="900" loading="lazy" />
+        <a href={imagen}>Abrir imagen original</a>
       </dialog>
     </>
   )
