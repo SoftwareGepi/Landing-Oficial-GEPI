@@ -1,0 +1,25 @@
+{
+  "titulo": "Sitio web para empresas constructoras",
+  "tipo": "Prototipo",
+  "contexto": "Sitio web",
+  "origen": "lab",
+  "resumen": "Web para que una constructora muestre sus servicios y obras y reciba consultas por WhatsApp.",
+  "desafio": "Explicar qué hace la constructora y facilitar el pedido de presupuesto.",
+  "resultado": "Calcular un presupuesto orientativo y simular el margen",
+  "tags": ["React", "TypeScript", "Tailwind CSS"],
+  "flujo": ["Visita a la web", "Obras y calculadora", "Consulta por WhatsApp"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Primera pantalla del sitio, con la propuesta de la constructora y los accesos a presupuesto y obras." },
+    { "archivo": "alternativa-1.png", "descripcion": "Ficha del servicio de naves industriales, con su alcance, la modalidad de contrato y el botón de consulta." },
+    { "archivo": "alternativa-2.png", "descripcion": "Galería de obras, con una nave logística abierta que muestra el rol, el desafío técnico y el resultado." },
+    { "archivo": "alternativa-3.png", "descripcion": "Simulador de desvío de obra, con los supuestos de una vivienda modelo y el estado del margen." }
+  ],
+  "evidencia": "origen y tipo: indicados en el pedido (la landing es una demo). desafio: se desprende de la estructura del sitio (src/App.tsx, Portada, Servicios, Portafolio); no hay un problema relevado con un cliente. resultado: funciones presentes en src/components/Calculadora.tsx y src/components/Simulador.tsx (ruta /simulador). Capturas tomadas de la app corriendo en local.",
+  "pendientes": [
+    "Confirmar el desafío: está redactado a partir de lo que hace el sitio, no de un problema contado por un cliente.",
+    "El nombre 'GEPI Construcciones', las obras, sus superficies, plazos y resultados son contenido de demostración (se ven en principal y alternativa-2). Confirmar que se pueden publicar sin que parezcan obras reales de GEPI o aclararlo en el portfolio.",
+    "Las fotos son ilustrativas. Confirmar que hay licencia para mostrarlas en el portfolio, en especial la de la portada, que no tiene la leyenda 'Imagen ilustrativa' y muestra personas y vehículos de lejos.",
+    "Los valores de la calculadora y del simulador son de referencia, sin calibrar con una obra real. No presentarlos como precios o márgenes reales.",
+    "Teléfono y número de WhatsApp están sin cargar en el código. No publicar un enlace a la demo como canal de contacto hasta completarlos."
+  ]
+}

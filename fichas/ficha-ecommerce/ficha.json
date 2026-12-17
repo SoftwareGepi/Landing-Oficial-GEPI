@@ -1,0 +1,26 @@
+{
+  "titulo": "Tienda online con pedidos por WhatsApp",
+  "tipo": "Caso",
+  "contexto": "Tienda online",
+  "origen": "produccion",
+  "resumen": "Catálogo de yerbas y hierbas para vender por menor y por mayor, con pedidos por WhatsApp.",
+  "desafio": "Tomar pedidos minoristas y mayoristas, con precios y mínimos distintos.",
+  "resultado": "Arma el pedido, calcula el total y lo pasa a WhatsApp.",
+  "tags": ["JavaScript", "HTML", "CSS"],
+  "flujo": ["Catálogo con precios", "Cálculo del pedido", "Pedido por WhatsApp"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Catálogo de blends con foto, presentación, precio y botón para agregar cada producto a la bolsa." },
+    { "archivo": "alternativa-1.png", "descripcion": "Carrito abierto con dos productos, controles de cantidad, total y botón para continuar con el envío." },
+    { "archivo": "alternativa-2.png", "descripcion": "Detalle de un producto con foto ampliada, precio, propiedades y selector de cantidad." },
+    { "archivo": "alternativa-3.png", "descripcion": "Listado mayorista de yerbas con un pedido de 24 unidades y el precio por mayor ya aplicado." }
+  ],
+  "evidencia": "origen: confirmado por el usuario (la tienda está en uso real hoy). desafio: README.md, sección 'Reglas comerciales' (precios normales y mayoristas, mínimos de 12 kg de yerbas y 50 unidades de yuyos). resultado: README.md y código en site/js/commerce/ (cálculo y mensaje del pedido) y site/js/ui/wholesale-page.js; carrito y precio mayorista verificados corriendo el sitio en local. No se envió ningún mensaje.",
+  "pendientes": [
+    "Confirmar con el cliente que autoriza aparecer en el portfolio: las capturas muestran su marca, logo, fotos de producto, precios y la localidad impresa en las etiquetas. docs/pending.md también lista como pendiente el permiso de publicación de imágenes de campaña (ninguna captura usa esas imágenes).",
+    "alternativa-2.png muestra propiedades atribuidas al producto (por ejemplo, 'Diurético suave') y principal.png un blend llamado 'Adelgazar'. Confirmar que se quieren mostrar afirmaciones de salud en el portfolio.",
+    "La bolsa de Yerba Canchada tiene impresos el teléfono y el Instagram del negocio. Se evitó mostrarla en grande; en alternativa-3.png aparece solo como miniatura, sin poder leerse. Tenerlo en cuenta si se cambian o recortan las capturas.",
+    "Los precios de las capturas son los del catálogo en el repositorio. Confirmar que siguen vigentes o que no importa mostrarlos.",
+    "No hay métricas de uso (pedidos, ventas, tiempo ahorrado) en el código ni en la documentación. El resultado describe solo lo que hace la tienda; agregar un dato del cliente si existe.",
+    "No hay panel de administración: el catálogo se edita en un archivo del proyecto."
+  ]
+}

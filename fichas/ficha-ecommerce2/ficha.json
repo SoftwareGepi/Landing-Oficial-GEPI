@@ -1,0 +1,26 @@
+{
+  "titulo": "Catálogo online de repuestos diésel",
+  "tipo": "Caso",
+  "contexto": "Tienda online",
+  "origen": "lab",
+  "resumen": "Catálogo de inyectores diésel para que los clientes de un taller busquen y coticen por WhatsApp.",
+  "desafio": "Publicar los repuestos en internet y recibir consultas ya ordenadas.",
+  "resultado": "El cliente arma su pedido y lo envía por WhatsApp.",
+  "tags": ["React", "Node.js", "PostgreSQL"],
+  "flujo": ["Catálogo online", "Carrito de consultas", "Pedido por WhatsApp"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Ficha de un inyector con foto, precio en pesos, marca, código, vehículos compatibles y botones para consultar o agregarlo al pedido." },
+    { "archivo": "alternativa-1.png", "descripcion": "Catálogo de inyectores con fotos, precios y filtros por categoría y marca." },
+    { "archivo": "alternativa-2.png", "descripcion": "Carrito de consultas con dos inyectores, el subtotal estimado y el botón para enviar el pedido por WhatsApp." },
+    { "archivo": "alternativa-3.png", "descripcion": "Panel de administración donde el taller carga productos, cambia precios y decide cuáles se muestran o se destacan." }
+  ],
+  "evidencia": "tipo y origen: respuesta del equipo (17/12/2026): se puso en producción para un cliente real, pero hoy está caída porque el cliente no pagó la nube este mes. desafio y resultado: README.md (catálogo público, checkout por WhatsApp, backoffice) y app ejecutada en local (catálogo, detalle, carrito, panel). tags: package.json, server/package.json y esquema de Prisma. Capturas: frontend local con API simulada y datos de demostración, sin conexión a base de datos ni servicios externos; nombre del taller reemplazado en pantalla por 'Taller Diésel'.",
+  "pendientes": [
+    "origen quedó en 'lab' porque la tienda está caída hoy. Si el cliente la reactiva, cambiar a 'produccion'.",
+    "Confirmar que el cliente autoriza mostrar su proyecto en el portfolio. El nombre se ocultó, pero el diseño es el suyo.",
+    "Confirmar que se pueden publicar las fotos de productos: salen de src/assets (inyectores-detalle.webp, foto del taller, y diesel-injector.jpg, de origen o licencia no verificados).",
+    "Los productos, precios y códigos de las capturas son de demostración.",
+    "No hay métricas ni resultados de negocio medidos (visitas, consultas, ventas). Agregar solo si el cliente los aporta.",
+    "La ficha de producto (principal.png) muestra 'En stock / Disponible' y '30 días de garantía escrita', textos propios de la app, aunque el catálogo no maneja stock. Revisar si se quiere publicar así."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "titulo": "Caja y stock para comercios, sin internet",
+  "tipo": "Prototipo",
+  "contexto": "App de escritorio",
+  "origen": "lab",
+  "resumen": "Punto de venta para comercios chicos: cobra, descuenta stock y cierra la caja desde una PC.",
+  "desafio": "Seguir vendiendo y poder cuadrar la caja aunque se corte internet.",
+  "resultado": "Permite vender, cobrar y cerrar la caja sin conexión.",
+  "tags": ["Rust", "Tauri", "SQLite"],
+  "flujo": ["Venta en mostrador", "Rust + Tauri", "SQLite local"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Una venta en curso con cinco productos de almacén, el total a cobrar y el botón Cobrar." },
+    { "archivo": "alternativa-1.png", "descripcion": "El cobro de la venta en efectivo, con los medios de pago disponibles y el vuelto ya calculado." },
+    { "archivo": "alternativa-2.png", "descripcion": "El reporte de ventas del día, con lo vendido, la ganancia y el promedio por venta." },
+    { "archivo": "alternativa-3.png", "descripcion": "El listado de artículos con precio y stock, y las opciones para cargar uno nuevo o importarlos desde un archivo." }
+  ],
+  "evidencia": "tipo y origen: el responsable del proyecto confirmó que es un prototipo y que hoy no está en uso real. desafio: docs/01-PRODUCTO-Y-MVP.md (MVP offline-first). resultado: README.md (estado actual, tramos 3, 4 y 8) y app de escritorio v0.4.0 ejecutada con base temporal para sacar las capturas. tags y flujo: README.md y código (crates/, src-tauri/). Todos los productos, precios, ventas, ganancias y el nombre de cajera de las capturas son de demostración.",
+  "pendientes": [
+    "Confirmar que se puede publicar con la etiqueta 'Prueba · v0.4.0 · datos demo' visible en la cabecera de todas las capturas.",
+    "La sincronización con un servidor está simulada: los indicadores 'En línea' y 'Todo sincronizado' de las capturas no corresponden a un servidor real. No publicar que sincroniza o que tiene respaldo en la nube.",
+    "No emite facturas fiscales: no presentarlo como sistema de facturación.",
+    "La impresión en una impresora térmica real no está probada: no prometer impresión de tickets en ese equipo.",
+    "La ganancia del reporte en alternativa-2 sale de ventas y costos de demostración: no usarla como resultado de un negocio.",
+    "No hay mediciones publicables de velocidad, memoria ni estabilidad: la ficha no hace afirmaciones de rendimiento."
+  ]
+}

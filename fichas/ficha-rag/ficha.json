@@ -1,0 +1,25 @@
+{
+  "titulo": "Asistente de ventas con catálogos y precios",
+  "tipo": "Prototipo",
+  "contexto": "App web",
+  "origen": "lab",
+  "resumen": "Busca productos en catálogos PDF y le da al vendedor precio con IVA, stock y página de origen.",
+  "desafio": "Buscar a mano en catálogos largos y cruzar cada modelo con precio y stock.",
+  "resultado": "Cotiza con IVA y stock, y cita la página del catálogo.",
+  "tags": ["Gemini", "ChromaDB", "FastAPI"],
+  "flujo": ["Pregunta del vendedor", "Catálogos y precios", "Cotización con fuente"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Consulta por una amoladora, con la respuesta del asistente, el precio con IVA, el stock y la página del catálogo de donde sale el dato." },
+    { "archivo": "alternativa-1.png", "descripcion": "Consulta por un modelo que está en el catálogo pero no tiene unidades disponibles: el sistema lo cotiza y avisa que no hay stock." },
+    { "archivo": "alternativa-2.png", "descripcion": "Pregunta por pastillas de freno, ajena a los catálogos cargados: el sistema avisa que no la encontró y no inventa una respuesta." }
+  ],
+  "evidencia": "tipo y origen: confirmado por el usuario el 17/12/2026 (es demo, sin uso real). desafio: objetivo descripto en AGENTS.md y README.md; no surge de un relevamiento con un cliente. resultado: comprobado corriendo la app en local el 17/12/2026 (GA4534: $89.900 + 21% = $108.779, 25 u., pág. 47 de CATALOGO-2024.pdf) y respaldado por docs/04_REPORTE_PRUEBAS.md (batería propia del 07/12/2026). Precios y stock ficticios.",
+  "pendientes": [
+    "Bug de datos antes de mostrar la demo: el SKU 66253371289 (disco Norton Quantum) figura a $1.610 en datos_demo/lista_precios.csv y a $16 en backend/precios.db, y la app lo cotiza a $19,36 con IVA. Falta recargar el CSV en la base (comando en README.md). Aparece en el escenario 1 de la app, por eso no se usó en las capturas.",
+    "Confirmar que se pueden publicar capturas con marcas, códigos y texto de catálogos de terceros (Makita en las tres capturas; ABB, Norton y Schneider Electric nombradas en alternativa-2). Los precios y el stock son ficticios.",
+    "Confirmar el desafío: sale del objetivo del prototipo, no de un problema relevado con un negocio real.",
+    "No se incluyeron métricas. El reporte registra 50/50 en una batería propia que no verifica que el texto técnico sea cierto; no conviene publicarlo como porcentaje de precisión.",
+    "No prometer que nunca inventa: el filtro por código cubre consultas ajenas al rubro, pero en consultas del rubro sin respaldo depende de que el modelo de IA respete la instrucción (ver README.md).",
+    "Las capturas se tomaron en tema Papel con el modo Grabación de la app activado (letra más grande, sin datos internos en el encabezado); se ve el selector de temas propio de la demo."
+  ]
+}

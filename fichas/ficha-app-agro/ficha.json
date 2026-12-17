@@ -1,0 +1,22 @@
+{
+  "titulo": "Comparador de rotaciones de cultivos",
+  "tipo": "Prototipo",
+  "contexto": "App web agrícola",
+  "origen": "lab",
+  "resumen": "Compara rotaciones de cultivos de secano con clima histórico, para ingenieros agrónomos.",
+  "desafio": "Elegir una rotación sin ver cómo le habría ido en años anteriores.",
+  "resultado": "Compara agua, rendimiento y margen bruto por rotación",
+  "tags": ["React", "FastAPI", "NASA POWER"],
+  "flujo": ["Cultivos y costos", "Clima + modelos FAO", "Comparación e informe"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Evolución mes a mes del agua disponible en el suelo para tres rotaciones de cultivos a lo largo de dos años." },
+    { "archivo": "alternativa-1.png", "descripcion": "Lluvia y demanda de agua mes a mes, calculadas con datos históricos de NASA POWER." },
+    { "archivo": "alternativa-2.png", "descripcion": "Línea de tiempo de dos años con tres rotaciones: con barbecho, con cultivo de cobertura y con doble cultivo." }
+  ],
+  "evidencia": "origen y tipo: el responsable del proyecto confirmó que es demo/prototipo, sin uso real hoy (17/12/2026). desafio: README.md y AGENTS.md, que describen la herramienta como apoyo para comparar rotaciones de secano en San Luis sobre ventanas históricas de dos años; la redacción del problema es una síntesis de ese propósito, no surge de entrevistas con usuarios. resultado: comprobado ejecutando la app en local con el caso de ejemplo incluido (3 rotaciones x 3 ventanas históricas, 9 evaluaciones exitosas), con pestañas de balance hídrico, producción y economía (margen bruto). Las capturas salen de esa ejecución: parámetros hipotéticos del ejemplo y clima de NASA POWER.",
+  "pendientes": [
+    "Confirmar que el problema descripto en 'desafio' es el que se quiere contar: se dedujo del propósito del proyecto, no de entrevistas con usuarios.",
+    "Los parámetros de cultivos, suelo, precios y costos de las capturas son hipotéticos y no están calibrados: no presentar los resultados como validados.",
+    "El proyecto se hizo para NASA Space Apps 2026 (equipo Anthropics Boys): definir si se menciona en el portfolio y revisar que la referencia a NASA no sugiera respaldo o afiliación de la NASA."
+  ]
+}

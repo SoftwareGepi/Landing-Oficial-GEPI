@@ -1,0 +1,26 @@
+{
+  "titulo": "Tablero de producción industrial para TV",
+  "tipo": "Prototipo",
+  "contexto": "App para TV",
+  "origen": "lab",
+  "resumen": "Muestra en un televisor producción, metas y equipos, para encargados y personal de planta.",
+  "desafio": "Saber de un vistazo si la línea llega a la meta o si hay un equipo parado.",
+  "resultado": "Seguir una línea en 4 pantallas, fijas o en rotación.",
+  "tags": ["React", "TypeScript", "Chart.js"],
+  "flujo": ["Datos simulados", "Cálculo de métricas", "Pantalla de TV"],
+  "capturas": [
+    { "archivo": "principal.png", "descripcion": "Centro de operaciones en modo TV, con unidades producidas, atraso respecto de la meta, eficiencia (OEE), calidad, equipos y alarmas." },
+    { "archivo": "alternativa-1.png", "descripcion": "Pantalla de producción en modo TV, con lo fabricado hora por hora comparado con el objetivo del turno." },
+    { "archivo": "alternativa-2.png", "descripcion": "Plano de la línea en modo TV, con las seis máquinas, el recorrido del producto y el estado de cada equipo." },
+    { "archivo": "alternativa-3.png", "descripcion": "Mapa de planta en la vista del operador, con la llenadora seleccionada y sus mediciones al costado." }
+  ],
+  "evidencia": "origen y tipo: confirmado por el usuario que es una demo, sin uso real hoy; coincide con README.md (demostración con planta, equipos y mediciones ficticios). desafio: inferido de lo que muestran las pantallas Centro de operaciones y Estado de planta (desviación respecto de la meta, equipos detenidos o en falla). resultado: src/features/industrial-display/rotation.ts (4 composiciones y rotación opcional) y docs/visualizacion.md. tags: package.json. Capturas: app corriendo en local, escenario simulado avanzado hasta las 12:45, turno A.",
+  "pendientes": [
+    "Confirmar el desafío: se infirió de la app, no hay un problema relevado con un cliente.",
+    "Confirmar el público (encargados y personal de planta): se infirió del tipo de pantallas.",
+    "No está probado en Smart TV (Samsung, LG, Android TV): corre en un navegador, por ejemplo una PC conectada al televisor. No publicar compatibilidad con marcas de TV.",
+    "El modo TV es de solo lectura y no tiene elemento enfocado. El elemento seleccionado se ve en alternativa-3.png (vista del operador).",
+    "El modo TV solo tiene tema oscuro; alternativa-3.png está en modo claro.",
+    "Los datos son simulados y no hay integración con máquinas reales. No presentar ninguna cifra de las capturas como resultado obtenido."
+  ]
+}
