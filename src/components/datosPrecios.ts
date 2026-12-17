@@ -55,10 +55,10 @@ export const MODALIDADES = [
     codigo: 'Tuyo, según lo acordado.',
   },
   {
-    nombre: 'Servicio administrado',
-    detalle: 'Utilizás la solución con una inversión inicial y un servicio de operación periódico.',
-    pagas: 'Inversión inicial + abono periódico.',
+    nombre: 'Evolución continua',
+    detalle: 'Además de mantenerla, contratás horas mensuales para sumar mejoras y funciones nuevas.',
+    pagas: 'Desarrollo + abono mensual con horas de evolución.',
     mantiene: 'GEPI.',
-    codigo: 'Se define en la propuesta.',
+    codigo: 'Tuyo, según lo acordado.',
   },
 ]

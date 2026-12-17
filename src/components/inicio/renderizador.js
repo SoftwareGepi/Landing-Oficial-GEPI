@@ -351,10 +351,11 @@ export function createAssemblyV2(canvas, context) {
     function draw(width, height, scene) {
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      const { open, selected, turn, signal, compact, panelWidth, hideKey, tune, wrench = false, straighten = 0, contact = 0, activation = 0, sweep = 0 } = scene;
+      const { open, selected, turn, signal, compact, panelWidth, hideKey, tune, wrench = false, straighten = 0, contact = 0, activation = 0, sweep = 0, cinematicPlates } = scene;
       const surface = wrench ? planMaterials : materials;
-      const angle = mix(mix(-.33, -.47, open), 0, straighten);
-      const pitch = compact ? mix(.69, .49, open) : mix(.73, .54, open);
+      // V5 fija la proyección. Solo cambia la posición de la placa extraída.
+      const angle = cinematicPlates ? -.33 : mix(mix(-.33, -.47, open), 0, straighten);
+      const pitch = cinematicPlates ? .69 : compact ? mix(.69, .49, open) : mix(.73, .54, open);
       const lift = Math.sqrt(1 - pitch * pitch);
       const studio = wrench ? mix(.84, .39, open) : 0;
       const widthFit = compact ? 338 : wrench ? 384 : 398;
@@ -362,10 +363,13 @@ export function createAssemblyV2(canvas, context) {
       const unitClosed = Math.min(width / widthFit, height / heightFit);
       const breathable = (width - panelWidth - 26) / 315;
       const unitOpen = compact ? Math.min(width / 314, height / 372) : Math.min(breathable, height / 405);
-      const unit = mix(unitClosed, Math.max(.32, unitOpen), open);
+      const unit = cinematicPlates ? unitClosed * .76 * (height < 260 ? .91 : 1)
+        : mix(unitClosed, Math.max(.32, unitOpen), open);
       const openCenterX = compact ? width * .46 : (width - panelWidth) * .48 + (wrench ? 9 : 0);
-      const centerX = mix(width * (compact ? .48 : .53), openCenterX, open);
-      const centerY = mix(height * .626, height * (compact ? (wrench ? .74 : .77) : .71), open);
+      const centerX = cinematicPlates ? width * (.48 - .055)
+        : mix(width * (compact ? .48 : .53), openCenterX, open);
+      const centerY = cinematicPlates ? height * (.626 - .065)
+        : mix(height * .626, height * (compact ? (wrench ? .74 : .77) : .71), open);
       const by = (dx = 0, yaw = 0, advance = 0) => {
         const cos = Math.cos(angle + yaw), sin = Math.sin(angle + yaw);
         return ([x, y], z) => {
@@ -452,24 +456,25 @@ export function createAssemblyV2(canvas, context) {
         { z: 32, level: 1, finish: surface.integration, face: 'sync' },
         { z: 13, level: 0, finish: surface.chassis, face: 'base' }
       ];
-      const rise = (compact ? 19 : 34) * open * ((tune?.spacing ?? 100) / 100);
+      const rise = cinematicPlates ? 17 : (compact ? 19 : 34) * open * ((tune?.spacing ?? 100) / 100);
       const visibility = clamp((open - .10) / .64);
       const exposure = visibility * visibility * (3 - 2 * visibility);
       let anchor;
       for (let i = plates.length - 1; i >= 0; i--) {
         const plate = plates[i];
-        const weight = selected[i] ?? 0;
+        const weight = (cinematicPlates ?? selected)[i] ?? 0;
         const emphasis = weight * open;
         const faceFocus = wrench ? emphasis : 0;
-        const shift = emphasis * (compact ? 10 : 18);
-        const advance = faceFocus * (compact ? 38 : 31);
-        const z = plate.z + plate.level * rise + emphasis * 2.5 + faceFocus * 4;
+        const shift = cinematicPlates ? weight * 35.7 : emphasis * (compact ? 10 : 18);
+        const advance = cinematicPlates ? weight * 72.8 : faceFocus * (compact ? 38 : 31);
+        const seatedZ = plate.z + plate.level * rise;
+        const z = cinematicPlates ? seatedZ : seatedZ + emphasis * 2.5 + faceFocus * 4;
         const deck = by(shift, 0, advance);
         // Tip the active face toward the viewer, around its own center.
         const tilt = faceFocus * (compact ? .14 : .10);
         const c = Math.cos(tilt), s = Math.sin(tilt);
         const zoom = 1 + faceFocus * (compact ? .048 : .034);
-        const plane = faceFocus > 0 ? ([x, y], height) => {
+        const plane = faceFocus > 0 && !cinematicPlates ? ([x, y], height) => {
           const depth = y * zoom;
           const lift = height - z;
           return deck([x * zoom, depth * c + lift * s], z + lift * c - depth * s);
@@ -565,7 +570,13 @@ export function createAssemblyV2(canvas, context) {
         brushing: .18, engraving: reflection, tint: wrench ? studioPalette.key : undefined, tintWeight: studio, ...keyFinish
       });
       if (!wrench) tracePin(view, pin, lidZ - .15, signal, pinSize);
-      return { anchor: anchor?.position, keyView, keyZ, thickness, keyFinish, studio, keySurface: surface.key };
+      const basePoints = open === 0 && !hideKey && platformMesh.flatMap(point => [view(point, -3), view(point, -3 - deckDepth)]);
+      const baseBounds = basePoints ? {
+        left: Math.min(...basePoints.map(([x]) => x)),
+        right: Math.max(...basePoints.map(([x]) => x)),
+        bottom: Math.max(...basePoints.map(([, y]) => y))
+      } : null;
+      return { anchor: anchor?.position, keyView, keyZ, thickness, keyFinish, studio, keySurface: surface.key, baseBounds };
     }
 
     function fly(width, height, source, dest, pose) {

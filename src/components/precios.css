@@ -1,0 +1,207 @@
+.inversion-modalidades :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+}
+
+.inversion-modalidades tbody th {
+  font-weight: 400;
+}
+
+@media (width < 48rem) {
+  .inversion-modalidades,
+  .inversion-modalidades tbody {
+    display: block;
+  }
+
+  .inversion-modalidades tbody tr {
+    display: grid;
+    gap: 0.875rem;
+    padding: 1.25rem 0.5rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .inversion-detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .inversion-modalidades {
+    table-layout: fixed;
+  }
+
+  .inversion-modalidades :is(th, td) {
+    padding: 1.25rem;
+  }
+
+  .inversion-modalidades thead {
+    border-bottom: 1px solid rgb(20 20 19 / 0.2);
+  }
+
+  .inversion-modalidades thead th {
+    font: 500 0.75rem / 1.4 var(--font-mono);
+    color: var(--color-senal-oscura);
+  }
+
+  .inversion-modalidades thead th:first-child {
+    width: 40%;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .inversion-detalle > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+@media (width >= 64rem) {
+  .inversion-detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.inversion-detalle-mobile,
+.inversion-modalidad-numero { display: none; }
+
+@media (max-width: 740px) {
+  #proyectos:has(+ #precios) { --espacio-fin: 24px; }
+  #precios { --espacio-inicio: 24px; --espacio-fin: 24px; }
+  #precios + #equipo { --espacio-inicio: 24px; }
+
+  #precios .inversion-aviso { margin-block-start: 22px; }
+  #precios .inversion-opciones { border-block: 1px solid rgb(20 20 19 / .2); }
+
+  #precios .inversion-opcion {
+    margin: 0;
+    background: transparent;
+  }
+
+  #precios .inversion-resumen {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 24px;
+    gap: 4px 7px;
+    padding: 11px 0;
+    min-block-size: 44px;
+    transition: none;
+  }
+
+  #precios .inversion-resumen:hover { background: transparent; }
+  #precios .inversion-resumen:focus-visible {
+    outline-color: var(--color-senal-oscura);
+    outline-offset: 2px;
+  }
+
+  #precios .inversion-numero,
+  #precios .inversion-modalidad-numero { color: var(--color-senal-oscura); }
+
+  #precios .inversion-nombre {
+    font-size: clamp(1.05rem, 4.7vw, 1.25rem);
+    line-height: 1.2;
+  }
+
+  #precios .inversion-resumen .inversion-importe { grid-column: 2 / -1; }
+  #precios .inversion-importe .tabular-nums {
+    font-size: clamp(1.08rem, 4.55vw, 1.3rem);
+    font-weight: 700;
+  }
+
+  #precios .inversion-indicador {
+    inline-size: 24px;
+    block-size: 24px;
+    border: 0;
+    background: transparent;
+    font-size: 0;
+    transition: none;
+    rotate: none;
+  }
+
+  #precios .inversion-indicador::before { content: "+"; font-size: 1.15rem; }
+  #precios [open] .inversion-indicador { color: var(--color-senal-oscura); }
+  #precios [open] .inversion-indicador::before { content: "−"; }
+
+  #precios .inversion-detalle { display: none; }
+
+  #precios [open] .inversion-detalle-mobile {
+    display: grid;
+    gap: 11px;
+    padding-block: 9px 13px;
+    border-block-start: 1px solid rgb(20 20 19 / .12);
+  }
+
+  #precios .inversion-detalle-mobile > :is(p, dl) { margin-inline-start: calc(1.5rem + 7px); }
+
+  #precios .inversion-detalle-mobile dl {
+    display: grid;
+    gap: 8px;
+  }
+
+  #precios .inversion-detalle-mobile dt {
+    font-size: .86rem;
+    font-weight: 650;
+  }
+
+  #precios .inversion-detalle-mobile dd {
+    margin: 2px 0 0;
+    color: var(--color-tinta-suave);
+    line-height: 1.45;
+  }
+
+  #precios .inversion-consulta {
+    justify-content: space-between;
+    min-height: 44px;
+    gap: 8px;
+    background: var(--color-senal);
+    color: var(--color-tinta);
+    transition: none;
+  }
+
+  #precios .inversion-consulta:hover { background: var(--color-senal); }
+
+  #precios .inversion-contratacion { margin-block-start: 26px; }
+
+  #precios .inversion-modalidades {
+    margin-block-start: 16px;
+    border-block-color: rgb(20 20 19 / .2);
+  }
+
+  #precios .inversion-modalidades tbody tr {
+    margin: 0;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 7px;
+    padding: 13px 0;
+  }
+
+  #precios .inversion-modalidades tbody th {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 3px 7px;
+  }
+
+  #precios .inversion-modalidad-numero {
+    display: block;
+    grid-row: 1 / span 2;
+    font: 500 .75rem/1.6 var(--font-mono);
+  }
+
+  #precios .inversion-modalidades tbody h4 { font-size: 1.2rem; line-height: 1.2; }
+  #precios .inversion-modalidades tbody th p { margin: 0; }
+
+  #precios .inversion-modalidades tbody td {
+    grid-column: 2;
+    display: grid;
+    gap: 2px;
+    padding-block-start: 5px;
+    border-block-start: 1px solid rgb(20 20 19 / .1);
+  }
+
+  #precios .inversion-modalidades tbody td > span:first-child {
+    margin: 0;
+    color: var(--color-tinta-suave);
+  }
+}
+
+@media (375px <= width <= 740px) {
+  #precios .inversion-modalidades tbody td {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+    column-gap: 8px;
+  }
+}

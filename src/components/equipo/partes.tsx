@@ -1,7 +1,13 @@
 import { Sello } from '../Logo'
 
+export type Enlace = {
+  nombre: string
+  href: string
+}
+
 export type Fundador = {
   numero: string
+  nombre: string | null
   rol: string
   /** Fase del ciclo de vida que el fundador posee */
   fase: string
@@ -9,35 +15,67 @@ export type Fundador = {
   stack: string[]
   formacion: string
   foto: string
+  encuadre: string
+  enlaces?: Enlace[]
 }
 
 export const FUNDADORES: Fundador[] = [
   {
     numero: '01',
+    nombre: null,
     rol: 'Arquitectura de Datos & Backend',
     fase: 'Modelado, API y lógica de negocio',
     resumen: 'Diseño de bases de datos relacionales, APIs de alta concurrencia y la lógica crítica de negocio.',
     stack: ['Python', 'FastAPI', 'PostgreSQL'],
     formacion: 'Ing. en Sistemas de Información · UNViMe',
-    foto: '/equipo/f01.jpg',
+    foto: '/equipo/prueba1.webp',
+    encuadre: '50% top',
   },
   {
     numero: '02',
+    nombre: null,
     rol: 'Infraestructura, Cloud & Automatización',
     fase: 'Automatización, despliegue y seguridad',
     resumen: 'Orquestación de procesos, despliegue en servidores propios, seguridad e integraciones B2B.',
     stack: ['n8n self-hosted', 'Servidores propios', 'Integraciones B2B'],
     formacion: 'Ing. en Sistemas de Información · UNViMe',
-    foto: '/equipo/f02.jpg',
+    foto: '/equipo/prueba2.webp',
+    encuadre: '38% 15%',
   },
   {
     numero: '03',
-    rol: 'Sistemas Nativos & Interfaces',
+    nombre: 'Marco Barzola',
+    rol: 'Sistemas Nativos, Cloud & System Design',
     fase: 'Escritorio nativo e interfaz web',
-    resumen: 'Software de escritorio ultraliviano y plataformas web de alto rendimiento.',
-    stack: ['Rust', 'Tauri', 'React', 'TypeScript'],
-    formacion: 'Ing. en Sistemas de Información · UNViMe',
-    foto: '/equipo/f03.jpg',
+    resumen: 'Diseño arquitecturas y sistemas que operan con bajo consumo, alta disponibilidad y respaldo cloud para procesos críticos sin frenar la operación.',
+    stack: [
+      'Rust',
+      'Tauri',
+      'System Design',
+      'Cloud',
+      'Docker',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Node.js',
+      'Express',
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'MySQL',
+      'SQLite',
+      'Prisma',
+      'n8n',
+    ],
+    formacion: 'Estudiante avanzado de Ingeniería en Sistemas de Información · UNViMe',
+    foto: '/equipo/prueba3.webp',
+    encuadre: '50% top',
+    enlaces: [
+      { nombre: 'Portafolio', href: 'https://mi-portafolio-omega-ashy.vercel.app/' },
+      { nombre: 'LinkedIn', href: 'https://www.linkedin.com/in/marco-nicolás-barzola-789a8a341' },
+      { nombre: 'GitHub', href: 'https://github.com/MarcoBarzola22' },
+      { nombre: 'Instagram', href: 'https://www.instagram.com/barzola_nicolasm/' },
+    ],
   },
 ]
 
@@ -53,7 +91,7 @@ export function EncabezadoEquipo({ id }: { id: string }) {
   return (
     <header>
       <Sello texto="Equipo" />
-      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-medium tracking-[-0.035em] text-balance">
+      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-semibold tracking-[-0.035em] text-balance">
         Nuestro equipo
       </h2>
       <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-tinta-suave text-pretty">
@@ -66,14 +104,16 @@ export function EncabezadoEquipo({ id }: { id: string }) {
 
 /**
  * Retrato B/N. Con `src` muestra la foto; sin ella, el marcador.
- * shortcut: las fotos de /equipo son de prueba (pravatar.cc); reemplazar por las reales con el mismo nombre.
+ * Las fotos de /equipo son de prueba. Cargar el nombre completo, la ruta y
+ * el punto de encuadre de cada foto definitiva en FUNDADORES.
  */
-export function Retrato({ etiqueta, src, color = false, className = '' }: { etiqueta: string; src?: string; color?: boolean; className?: string }) {
+export function Retrato({ etiqueta, src, encuadre, color = false, className = '' }: { etiqueta: string; src?: string; encuadre: string; color?: boolean; className?: string }) {
   if (src) {
     return (
-      // En color se baja un poco la saturación para que fotos de distinto origen se vean como una misma sesión
-      <div role="img" aria-label={etiqueta} className={`relative flex overflow-hidden bg-tablero transition-[filter] duration-500 ${color ? 'saturate-[.55] contrast-[1.04]' : 'grayscale'} ${className}`}>
-        <img src={src} alt="" loading="lazy" style={{ objectPosition: '50% 30%' }} className="h-full min-w-0 flex-1 object-cover" />
+      // En color se suaviza apenas la saturación para mantener cohesión sin apagar las fotos
+      <div role="img" aria-label={etiqueta} className={`relative flex items-center justify-center overflow-hidden [container-type:size] transition-[filter] duration-500 ${color ? 'bg-papel saturate-[.9] contrast-[1.02]' : 'bg-tablero grayscale min-[1250px]:items-start'} ${className}`}>
+        {/* Limita el recorte en paneles muy altos o anchos sin deformar el retrato. */}
+        <img src={src} alt="" loading="lazy" style={{ objectPosition: encuadre }} className={`h-[min(100%,130cqw)] w-[min(100%,128cqh)] object-cover ${color ? '' : 'lg:[mask-image:linear-gradient(#000_80%,transparent)]'}`} />
       </div>
     )
   }
@@ -88,10 +128,10 @@ export function Retrato({ etiqueta, src, color = false, className = '' }: { etiq
   )
 }
 
-export function Enlaces({ className = '' }: { className?: string }) {
+export function Enlaces({ enlaces = ENLACES, className = '' }: { enlaces?: Enlace[]; className?: string }) {
   return (
     <ul className={`flex flex-wrap gap-x-4 ${className}`}>
-      {ENLACES.map((e) => (
+      {enlaces.map((e) => (
         <li key={e.nombre}>
           <a href={e.href} target="_blank" rel="noopener noreferrer" className="group/e inline-flex min-h-9 items-center gap-1 font-mono text-xs underline decoration-current/25 underline-offset-4 transition-colors hover:decoration-current">
             {e.nombre}
@@ -107,7 +147,7 @@ export function Etiquetas({ tags, className = '' }: { tags: string[]; className?
   return (
     <ul className={`flex flex-wrap gap-1.5 ${className}`}>
       {tags.map((t) => (
-        <li key={t} className="rounded-md border border-current/20 px-2 py-0.5 font-mono text-[11px] text-current/70">
+        <li key={t} className="rounded-md border border-tinta/15 px-2 py-0.5 font-mono text-[11px] whitespace-nowrap text-tinta-suave">
           {t}
         </li>
       ))}

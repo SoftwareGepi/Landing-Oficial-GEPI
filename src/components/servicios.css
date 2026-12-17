@@ -1,0 +1,172 @@
+#servicios .servicios-referencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  padding-top: 12px;
+}
+
+#servicios .servicios-cta {
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 0.30);
+  padding-inline: 12px;
+  color: var(--color-papel);
+  background: var(--color-nodo);
+}
+
+#servicios .servicios-cta:hover {
+  border-color: var(--color-senal);
+  background: var(--color-nodo-activo);
+}
+
+#servicios .servicios-cta:focus-visible {
+  outline-color: var(--color-senal);
+}
+
+.servicios-trazas { display: none; }
+
+@media (max-width: 740px) {
+  #servicios .servicios-lista {
+    display: grid;
+    gap: 14px;
+    border: 0;
+  }
+
+  #servicios .servicios-fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "problema diagrama" "solucion solucion" "tecnologias tecnologias" "accion accion";
+    align-items: start;
+    gap: 14px 12px;
+    padding: 14px;
+    border: 1px solid rgb(255 255 255 / .2);
+  }
+
+  #servicios .servicios-fila[data-revelar] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #servicios .servicios-problema { grid-area: problema; }
+
+  #servicios .servicios-problema > p:first-child {
+    display: inline-block;
+    padding: 4px 7px;
+    color: var(--color-nodo);
+    background: var(--color-senal);
+  }
+
+  #servicios .servicios-problema > p + p {
+    margin-block-start: 8px;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  #servicios .servicios-solucion {
+    grid-area: solucion;
+    border-block-start: 1px solid rgb(255 255 255 / .14);
+    padding-block-start: 12px;
+  }
+
+  #servicios .servicios-solucion > h3 { margin-block-start: 6px; }
+  #servicios .servicios-referencia { display: contents; }
+  #servicios .servicios-referencia figure { display: contents; }
+
+  #servicios .servicios-diagrama {
+    display: block;
+    grid-area: diagrama;
+    align-self: center;
+    max-inline-size: none;
+    border-inline-end: 2px solid var(--color-senal);
+  }
+
+  #servicios .servicios-referencia figcaption {
+    grid-area: tecnologias;
+    margin-block-start: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #servicios .servicios-cta {
+    grid-area: accion;
+    min-block-size: 44px;
+    color: var(--color-nodo);
+    background: var(--color-senal);
+    border-color: var(--color-senal);
+  }
+
+  #servicios .servicios-cta:hover { background: var(--color-senal); }
+  #servicios .servicios-cta svg { color: currentColor; }
+}
+
+@media (max-width: 350px) {
+  #servicios .servicios-fila {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "problema" "diagrama" "solucion" "tecnologias" "accion";
+  }
+
+  #servicios .servicios-diagrama { max-inline-size: 15rem; }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  #servicios .servicios-trazas {
+    display: block;
+    stroke: var(--color-senal);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    opacity: .9;
+  }
+
+  #servicios .servicios-trazas > path {
+    --fase-traza: clamp(0, calc((var(--avance-diagrama, 0) - var(--demora, 0)) / .72), 1);
+    stroke-dasharray: .16 1;
+    stroke-dashoffset: calc(.16 - var(--fase-traza) * 1.16);
+  }
+
+  #servicios .servicios-trazas > path:nth-child(2) { --demora: .10; }
+  #servicios .servicios-trazas > path:nth-child(3) { --demora: .20; }
+
+  #servicios .servicios-trazas-pantallas > path {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--avance-diagrama, 0) - var(--umbral, .24)) * 4, 1));
+  }
+
+  #servicios .servicios-trazas-pantallas > path:nth-child(2) { --umbral: .53; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #servicios .servicios-fila {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+  }
+
+  #servicios .servicios-solucion {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+@media (min-width: 768px) {
+  #servicios .servicios-referencia {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
+    gap: 16px;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  #servicios .servicios-fila {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(10.75rem, 2.2fr);
+    column-gap: clamp(28px, 3.25vw, 52px);
+  }
+
+  #servicios .servicios-referencia {
+    gap: 10px;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.14);
+    padding-inline-start: clamp(16px, 1.6vw, 28px);
+  }
+}

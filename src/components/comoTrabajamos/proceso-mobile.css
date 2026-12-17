@@ -1,0 +1,163 @@
+.proceso-mobile { display: none; }
+.proceso-escritorio { display: contents; }
+
+@media (max-width: 740px) and (orientation: portrait) {
+  .proceso-escritorio { display: none; }
+  .proceso-mobile { display: block; min-width: 0; }
+  #como-trabajamos:has(.proceso-mobile) { --espacio-fin: 16px; }
+  #como-trabajamos > .contenedor-landing { row-gap: 24px; }
+
+  .proceso-mobile-linea {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: white;
+  }
+
+  .proceso-mobile-fase {
+    position: relative;
+    min-width: 0;
+    border: 1px solid rgb(255 255 255 / .25);
+    border-radius: 9px;
+    background-color: var(--color-tablero);
+  }
+
+  .proceso-mobile-tarjeta {
+    display: grid;
+    align-content: space-between;
+    gap: clamp(8px, 1.3svh, 12px);
+    padding: clamp(12px, 4vw, 22px);
+  }
+
+  .proceso-mobile-titulo span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-senal);
+    font: .76rem/1.4 var(--font-mono);
+  }
+
+  .proceso-mobile-titulo span::after {
+    flex: 1;
+    height: 1px;
+    background: rgb(255 255 255 / .24);
+    content: "";
+  }
+
+  .proceso-mobile-titulo h3 {
+    margin-block-start: 5px;
+    font-size: clamp(1.35rem, 6.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .proceso-mobile-cuerpo { line-height: 1.48; }
+  .proceso-mobile-condicion {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-block-start: 8px;
+    font-size: 1rem;
+    font-weight: 550;
+    color: rgb(255 255 255 / .85);
+  }
+
+  .proceso-mobile-condicion svg {
+    flex: 0 0 16px;
+    color: var(--color-senal);
+  }
+
+  .proceso-mobile-diagrama {
+    display: block;
+    width: 100%;
+    height: clamp(92px, calc(42svh - 125px), 215px);
+    margin-inline: auto;
+    color: rgb(255 255 255 / .87);
+  }
+
+  .proceso-mobile-progreso {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .proceso-mobile-accion .cta-inicio {
+    display: flex;
+    justify-content: space-between;
+    min-block-size: 44px;
+    margin-block-start: 16px;
+    background: var(--color-senal);
+    color: var(--color-tablero);
+  }
+
+  .proceso-mobile-diagrama {
+    --dibujo: 1;
+    --detalle-diagrama: var(--color-senal);
+  }
+
+  .proceso-diagrama-acento,
+  .proceso-diagrama-trazo,
+  .proceso-diagrama-pulso { stroke: var(--detalle-diagrama); }
+
+  .proceso-diagrama-trazo {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--dibujo));
+  }
+
+  .proceso-diagrama-pulso {
+    stroke-dasharray: .17 1.17;
+    stroke-dashoffset: calc(.17 - var(--dibujo) * 1.17);
+  }
+
+  .proceso-mobile-diagrama > g > g:nth-of-type(2) { --umbral-dibujo: .22; }
+  .proceso-mobile-diagrama > g > g:nth-of-type(3) { --umbral-dibujo: .44; }
+  .proceso-mobile-diagrama > g > g:nth-of-type(4) { --umbral-dibujo: .66; }
+
+  .proceso-diagrama-estado {
+    color: var(--detalle-diagrama);
+    opacity: clamp(0, (var(--dibujo) - var(--umbral-dibujo, .05)) * 5, 1);
+  }
+
+  .proceso-diagrama-luz {
+    color: var(--detalle-diagrama);
+    opacity: clamp(.25, (var(--dibujo) - var(--umbral-dibujo, 0)) * 4, 1);
+  }
+
+  .proceso-diagrama-llave {
+    stroke-dashoffset: calc(1 - clamp(0, (var(--dibujo) - .68) / .32, 1));
+  }
+
+  .proceso-mobile-progreso span { height: 2px; background: rgb(255 255 255 / .24); }
+  .proceso-mobile-progreso span[data-alcanzada] { background: var(--color-senal); }
+}
+
+@media (max-width: 740px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  [data-senal-entrada] .proceso-diagrama-trazo {
+    animation: gepi-fase-trazo 420ms cubic-bezier(.2,.65,.3,1) both;
+  }
+  [data-senal-entrada] .proceso-diagrama-pulso {
+    animation: gepi-fase-pulso 420ms cubic-bezier(.2,.65,.3,1) both;
+  }
+  [data-senal-entrada] .proceso-mobile-progreso span[data-alcanzada]:last-of-type,
+  [data-senal-entrada] .proceso-mobile-progreso span[data-alcanzada]:has(+ span:not([data-alcanzada])) {
+    transform-origin: left;
+    animation: gepi-fase-marca 350ms cubic-bezier(.2,.65,.3,1) both;
+  }
+
+  @keyframes gepi-fase-trazo {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes gepi-fase-pulso {
+    from { stroke-dashoffset: .17; }
+    to { stroke-dashoffset: -1; }
+  }
+  @keyframes gepi-fase-marca {
+    from { transform: scaleX(.3); }
+    to { transform: scaleX(1); }
+  }
+}

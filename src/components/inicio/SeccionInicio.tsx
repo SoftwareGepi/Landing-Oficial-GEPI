@@ -1,17 +1,69 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from 'react'
 import { GepiMark } from '../comoTrabajamos/GepiMark'
-import { montarEscena } from './escena'
+import { montarIntroMobile } from './intro-mobile'
+import NucleoOperativo from './NucleoOperativo'
 import './inicio.css'
+import './inicio-v6.css'
 
-/** Inicio: plano técnico, isotipo 3D que se abre en capas con el mouse o al tocarlo, y la intro con la llave inglesa. */
+// Keep this predicate in sync with the CSS dimensions and use it for exactly one controller.
+const MOVIL = '(max-width: 740px), (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse)'
+const REDUCIR = '(prefers-reduced-motion: reduce)'
+const esMovil = () => matchMedia(MOVIL).matches
+function observarMovil(actualizar: () => void) {
+  const media = matchMedia(MOVIL)
+  media.addEventListener('change', actualizar)
+  return () => media.removeEventListener('change', actualizar)
+}
+
 export default function SeccionInicio() {
+  const movil = useSyncExternalStore(observarMovil, esMovil)
+  const ingresoPreparado = useRef(false)
+  return <EscenaInicio key={movil ? 'marca' : 'interactiva'} movil={movil} ingresoPreparado={ingresoPreparado} />
+}
+
+function EscenaInicio({ movil, ingresoPreparado }: {
+  movil: boolean
+  ingresoPreparado: RefObject<boolean>
+}) {
   const raiz = useRef<HTMLDivElement>(null)
-  useEffect(() => montarEscena(raiz.current!), [])
+  useLayoutEffect(() => {
+    let cancelado = false
+    let desmontar: (() => void) | undefined
+    const elemento = raiz.current!
+    const iniciar = () => {
+      if (cancelado || (movil && document.hidden)) return
+      document.removeEventListener('visibilitychange', iniciar)
+      const permitirIntro = !ingresoPreparado.current
+      ingresoPreparado.current = true
+      if (movil) {
+        const esInicio = !location.hash || location.hash === '#inicio'
+        if (permitirIntro && esInicio && !matchMedia(REDUCIR).matches &&
+            (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'back_forward') {
+          desmontar = montarIntroMobile(elemento)
+        }
+      } else {
+        void import('./escena').then(({ montarEscena }) => {
+          if (!cancelado) desmontar = montarEscena(elemento, permitirIntro)
+        }).catch(() => { /* Keep the existing plain fallback visible. */ })
+      }
+    }
+    // StrictMode may discard the first effect. A background tab waits for its first visible load.
+    queueMicrotask(() => {
+      if (cancelado) return
+      if (movil && document.hidden) document.addEventListener('visibilitychange', iniciar)
+      else iniciar()
+    })
+    return () => {
+      cancelado = true
+      document.removeEventListener('visibilitychange', iniciar)
+      desmontar?.()
+    }
+  }, [movil, ingresoPreparado])
 
   return (
-    <div ref={raiz} id="inicio">
+    <div ref={raiz} id="inicio" data-escena={movil ? 'marca' : undefined}>
       <div className="gepi-inicio">
-        <div className="drawing-field" aria-hidden="true">
+        {!movil && <div className="drawing-field" aria-hidden="true">
     <svg viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" focusable="false">
       <defs>
         <pattern id="plan-minor" width="41" height="36" patternUnits="userSpaceOnUse"><path d="M41 0H0V36" stroke="#68655e" strokeOpacity=".13" strokeWidth=".62" /></pattern>
@@ -40,8 +92,10 @@ export default function SeccionInicio() {
         <text x="1327" y="216" className="dimension-name">ARCO GUÍA</text>
         <text x="1498" y="381" className="dimension-name">ESPESOR DEL CABEZAL</text>
         <text x="1498" y="400" data-head-dimension>26 u</text>
-        <text x="1380" y="709">272 u</text>
-        <text x="1380" y="723" className="dimension-name">ANCHO DE BASE</text>
+        <g className="plan-base-dimension">
+          <text x="1498" y="719">272 u</text>
+          <text x="1498" y="733" className="dimension-name">ANCHO DE BASE</text>
+        </g>
       </g>
       <g className="plan-response" fill="none">
         <path className="guide" pathLength="100" d="M842 462a307 286 0 0 1 614 0" stroke="#777267" strokeWidth="1" />
@@ -49,7 +103,7 @@ export default function SeccionInicio() {
       </g>
       <g className="plan-signals" stroke="#d9a615" strokeWidth="2" opacity=".92"><path d="M1026 189q21-12 40-16M1429 495l16 24M403 837l32-29" /><circle cx="655" cy="433" r="2" fill="#d9a615" stroke="none" /><circle cx="1468" cy="484" r="2" fill="#d9a615" stroke="none" /></g>
     </svg>
-  </div>
+  </div>}
         <div className="inicio shell">
           <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -58,12 +112,25 @@ export default function SeccionInicio() {
           <a className="cta-inicio" href="#contacto">Hablemos de tu proyecto</a>
         </div>
 
-        <div className="visual-track">
+        {movil && <NucleoOperativo />}
+        {!movil && <div className="visual-track">
           <figure className="visual" aria-labelledby="hero-proceso">
             <div className="stage">
               <div className="model">
                 <GepiMark className="model-fallback" />
+                <div className="cine-depth cine-only" aria-hidden="true"></div>
+                <div className="cine-plan cine-only" aria-hidden="true">
+                  <span className="cine-cross">+</span><span className="cine-cross">+</span>
+                  <span className="cine-cross">+</span><span className="cine-cross">+</span>
+                  <span className="cine-axis"></span><span className="cine-scan"></span>
+                </div>
                 <canvas id="model" role="img" aria-label="Isotipo de GEPI sobre una plataforma con cuatro capas de software" hidden></canvas>
+                <div className="cine-instrument cine-only" aria-hidden="true">
+                  <svg preserveAspectRatio="none" focusable="false">
+                    <path className="cine-leader" /><circle className="cine-point" r="3" />
+                  </svg>
+                  <div className="cine-readout"><b>FIG. 00 / 04</b><span>VISTA GENERAL</span></div>
+                </div>
               </div>
               <div className="layer-key" aria-hidden="true">
                 <svg viewBox="0 -5 118 125" fill="none" focusable="false" stroke="currentColor" strokeWidth=".8">
@@ -84,41 +151,63 @@ export default function SeccionInicio() {
                 </ol></div>
               </div>
               <div className="stories" aria-label="Etapas del proceso">
+                <article className="cine-card cine-only">
+                  <div className="cine-label" aria-hidden="true"><span>SISTEMA / VISTA TÉCNICA</span><b>00 / 04</b></div>
+                  <h3>Explorá las capas del software.</h3>
+                  <p>Deslizá para extraer cada placa y devolverla a su lugar.</p>
+                </article>
                 <article className="story" id="capa-interfaz">
                   <span className="stage-number">01</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>01 — INTEGRACIÓN</span><b>01 / 04</b></div>
                   <h3>Conectar</h3>
                   <p>Conectá tus planillas y sistemas para cargar cada dato una sola vez.</p>
                 </article>
                 <article className="story" id="capa-automatizacion">
                   <span className="stage-number">02</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>02 — AUTOMATIZACIÓN</span><b>02 / 04</b></div>
                   <h3>Automatizar</h3>
                   <p>Hacé que los avisos, recordatorios y validaciones se activen solos.</p>
                 </article>
                 <article className="story" id="capa-integraciones">
                   <span className="stage-number">03</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>03 — CONTROL</span><b>03 / 04</b></div>
                   <h3>Optimizar</h3>
                   <p>Seguí pedidos y tareas desde un solo lugar y detectá dónde se traban.</p>
                 </article>
                 <article className="story" id="capa-operacion">
                   <span className="stage-number">04</span>
+                  <div className="cine-label cine-only" aria-hidden="true"><span>04 — ESCALA</span><b>04 / 04</b></div>
                   <h3>Evolucionar</h3>
                   <p>Sumá usuarios, funciones e integraciones a medida que crece tu operación.</p>
+                </article>
+                <article className="cine-card cine-only">
+                  <div className="cine-label" aria-hidden="true"><span>SISTEMA INTEGRADO</span><b>04 / 04</b></div>
+                  <h3>Todo trabaja en conjunto.</h3>
+                  <p>Continuá hacia nuestros servicios.</p>
                 </article>
               </div>
             </div>
             <figcaption className="scene-caption">
               <h2 id="hero-proceso" className="visually-hidden" tabIndex={-1}>Capas del software</h2>
-              <div className="outcome" hidden>
-                <p>Todo conectado.</p>
+              <div className="scene-guide">
+                <div className="outcome" hidden>
+                  <p>Explorá las capas del software.</p>
+                </div>
+                <p className="ayuda" hidden></p>
               </div>
-              <p className="ayuda" hidden></p>
             </figcaption>
+            <div className="cine-meta cine-only" aria-hidden="true">
+              <div><span>GEPI / EXPLORACIÓN</span><b>000%</b></div>
+              <div className="cine-progress"><i></i></div>
+            </div>
+            <div className="cine-seam cine-only" aria-hidden="true"></div>
           </figure>
-        </div>
+        </div>}
       </section>
         </div>
       </div>
       <div className="intro" id="intro" role="dialog" aria-modal="true" aria-label="Introducción de GEPI Software" tabIndex={-1} hidden>
+    <div className="intro-stage">
     <div className="intro-paper"></div>
     <div className="intro-identity">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 570 256" width="570" height="256" role="img" aria-label="GEPI Software">
@@ -147,7 +236,14 @@ export default function SeccionInicio() {
   </g>
 </svg>
     </div>
-    <canvas className="intro-flight" hidden aria-hidden="true"></canvas>
+    {!movil && <canvas className="intro-flight" hidden aria-hidden="true"></canvas>}
+    {!movil && <p className="intro-scroll-hint" id="intro-scroll-hint">
+      Deslizá hacia arriba para mover la llave
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M8 13V3M4 7l4-4 4 4" />
+      </svg>
+    </p>}
+    </div>
   </div>
     </div>
   )

@@ -6,8 +6,8 @@ export function Encabezado({ id }: { id: string }) {
   return (
     <header className="lg:col-start-1 lg:row-start-1">
       <Sello texto="Proceso" />
-      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-medium tracking-[-0.035em] text-balance">
-        Cómo trabajamos
+      <h2 id={id} className="text-[calc(clamp(2.5rem,5vw,4.25rem)*var(--escala-display,1))] leading-[0.98] font-semibold tracking-[-0.035em] text-balance">
+        Cómo<br className="hidden lg:block" />{' '}trabajamos
       </h2>
       <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-tinta-suave text-pretty">
         Cuatro fases claras, para que sepas en todo momento qué estamos haciendo y qué vas a recibir.
@@ -36,20 +36,26 @@ export function DetalleFase({ activa, anunciar }: { activa: number; anunciar: bo
               <span className="mx-2 opacity-40">·</span>
               {f.meta}
             </p>
-            <h3 className="mt-3 text-2xl lg:text-[1.875rem] leading-tight font-medium tracking-[-0.02em] text-balance">{f.titulo}</h3>
+            <h3 className="mt-3 text-2xl lg:text-[1.875rem] leading-tight font-semibold tracking-[-0.02em] text-balance">{f.titulo}</h3>
             <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-pretty">{f.explicacion}</p>
           </div>
         ))}
       </div>
 
-      <a
-        href="/proceso"
-        className="group mt-10 inline-flex items-center gap-3 rounded-full bg-tinta py-3.5 pl-6 pr-5 font-medium text-papel transition-[background-color,box-shadow] duration-300 hover:bg-tinta/85 hover:shadow-[0_10px_24px_-12px_rgb(0_0_0/0.55)]"
-      >
-        Ver detalle completo de cada fase
-        <Flecha className="size-4 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
-      </a>
+      <EnlaceProceso />
     </div>
+  )
+}
+
+export function EnlaceProceso() {
+  return (
+    <a
+      href="/proceso"
+      className="cta-inicio group mt-10 max-w-full gap-3 focus-visible:outline-tinta"
+    >
+      Ver detalle completo de cada fase
+      <Flecha className="size-4 shrink-0 transition-transform duration-300 ease-salida group-hover:translate-x-1" />
+    </a>
   )
 }
 

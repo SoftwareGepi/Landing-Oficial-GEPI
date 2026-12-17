@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Logo } from './Logo'
+import { ControlMenuMobile, useMenuMobile } from './MenuMobile'
 
 export const SECCIONES = [
   { id: 'inicio', nombre: 'Inicio' },
@@ -10,35 +11,84 @@ export const SECCIONES = [
   { id: 'equipo', nombre: 'Equipo' },
 ]
 
+const SECCIONES_MOBILE = [...SECCIONES, { id: 'contacto', nombre: 'Contacto' }]
+
 /** Barra flotante de la landing. Sus estilos viven en inicio/inicio.css, igual que en la referencia. */
 export default function Navbar() {
   const [actual, setActual] = useState('inicio')
+  const menu = useMenuMobile()
   useEffect(() => {
-    // La sección que cruza el medio de la pantalla
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActual(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    // "contacto" no tiene enlace propio en el menú
-    ;[...SECCIONES.map((s) => s.id), 'contacto'].forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
+    const secciones = [...SECCIONES.map((s) => s.id), 'contacto']
+      .map((id) => document.getElementById(id))
+      .filter((seccion) => seccion !== null)
+    const pie = document.querySelector<HTMLElement>('.pie-landing')
+    if (pie) secciones.push(pie)
+
+    let frame: number | undefined
+    const actualizar = () => {
+      frame = undefined
+      const centro = window.innerHeight / 2
+      // Una sola sección contiene el centro, también al cruzar un límite hacia arriba.
+      const visible = secciones.find((seccion) => {
+        const { top, bottom } = seccion.getBoundingClientRect()
+        return top <= centro && centro < bottom
+      })
+      if (visible) setActual(visible.id || 'contacto')
+    }
+    const solicitarActualizacion = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(actualizar)
+    }
+
+    const tamanos = new ResizeObserver(solicitarActualizacion)
+    secciones.forEach((seccion) => tamanos.observe(seccion))
+    window.addEventListener('scroll', solicitarActualizacion, { passive: true })
+    window.addEventListener('resize', solicitarActualizacion)
+    solicitarActualizacion()
+    return () => {
+      tamanos.disconnect()
+      window.removeEventListener('scroll', solicitarActualizacion)
+      window.removeEventListener('resize', solicitarActualizacion)
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
+  useEffect(() => {
+    if (!menu.abierto) return
+    const lista = document.getElementById(menu.id)?.querySelector<HTMLElement>('.landing-nav-lista')
+    const enlace = lista?.querySelector<HTMLElement>('[aria-current]')
+    if (!lista || !enlace) return
+    // Revelar el enlace activo dentro del panel, sin desplazar la página.
+    lista.scrollTop = Math.max(0, enlace.offsetTop + enlace.offsetHeight - lista.clientHeight)
+  }, [menu.abierto, menu.id])
+
   return (
-    <header className="masthead shell">
-      <a className="wordmark" href="#inicio" aria-label="GEPI Software, ir al inicio">
+    <header ref={menu.barra} className="masthead shell masthead--disclosure landing-navbar" data-menu-open={menu.abierto || undefined}>
+      <a className="wordmark" href="#inicio" aria-label="GEPI Software, ir al inicio" onClick={menu.cerrar}>
         <Logo alto={56} />
       </a>
-      <nav className="site-nav" aria-label="Navegación principal">
+      <nav className="site-nav landing-nav-escritorio" aria-label="Navegación principal">
         {SECCIONES.map((s) => (
-          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined}>
+          <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
             {s.nombre}
           </a>
         ))}
       </nav>
-      <a className="nav-contact" href="#contacto">
+      <a className="nav-contact" href="#contacto" aria-current={actual === 'contacto' ? 'location' : undefined} onClick={menu.cerrar}>
         Contacto
       </a>
+      <ControlMenuMobile menu={menu} etiqueta="Menú" />
+      <nav className="landing-nav-mobile" id={menu.id} aria-label="Navegación principal" inert={!menu.abierto} aria-hidden={!menu.abierto}>
+        <div className="landing-nav-recorte">
+          <div className="landing-nav-lista">
+            {SECCIONES_MOBILE.map((s, i) => (
+              <a key={s.id} href={`#${s.id}`} aria-current={actual === s.id ? 'location' : undefined} onClick={menu.cerrar}>
+                <span className="landing-nav-numero" aria-hidden="true">0{i + 1}</span>
+                {s.id === 'precios' ? 'Inversión' : s.nombre}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
       <span aria-hidden="true" className="progreso-lectura absolute inset-x-0 bottom-0 h-0.5 origin-left bg-senal" />
     </header>
   )
