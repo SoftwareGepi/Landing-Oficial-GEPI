@@ -48,12 +48,16 @@ export function ProcesoMobile() {
     let ultimoAvance = -1
     let medida: { inicio: number; largo: number; limites: number[] } | undefined
 
+    const avanceActual = ({ inicio, largo }: NonNullable<typeof medida>) => {
+      const distancia = window.scrollY - inicio
+      return distancia >= largo - 1 ? 1 : limitar(distancia / largo)
+    }
+
     const ocultar = (i: number) => paneles[i].setAttribute('data-oculto', '')
     const actualizar = () => {
       cuadro = 0
       if (!medida) return
-      const distancia = window.scrollY - medida.inicio
-      const avance = distancia >= medida.largo - 1 ? 1 : limitar(distancia / medida.largo)
+      const avance = avanceActual(medida)
       if (avance === ultimoAvance) return
       ultimoAvance = avance
 
@@ -98,7 +102,8 @@ export function ProcesoMobile() {
     }
 
     const programar = () => {
-      if (medida && !cuadro) cuadro = requestAnimationFrame(actualizar)
+      if (!medida || cuadro || avanceActual(medida) === ultimoAvance) return
+      cuadro = requestAnimationFrame(actualizar)
     }
 
     const configurar = () => {
