@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from 'react'
 import { GepiMark } from '../comoTrabajamos/GepiMark'
 import { montarIntroMobile } from './intro-mobile'
+import NucleoOperativo from './NucleoOperativo'
 import './inicio.css'
 import './inicio-v6.css'
 
@@ -34,7 +35,27 @@ function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPrep
       if (movil) {
         if (!permitirIntro || matchMedia(REDUCIR).matches || location.hash || document.hidden ||
             (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward') return
-        desmontar = montarIntroMobile(elemento)
+        const cerrarIntro = montarIntroMobile(elemento)
+        const documento = document.documentElement
+        const reduce = matchMedia(REDUCIR)
+        const salida = elemento.querySelector('.nucleo-senal-salida')
+        const limpiarFlujo = () => {
+          delete elemento.dataset.nucleoFlujo
+          salida?.removeEventListener('animationend', limpiarFlujo)
+          salida?.removeEventListener('animationcancel', limpiarFlujo)
+          reduce.removeEventListener('change', limpiarFlujo)
+        }
+        const observador = new MutationObserver(() => {
+          if (documento.classList.contains('intro-cover')) return
+          observador.disconnect()
+          if (reduce.matches || location.hash || document.hidden) return
+          salida?.addEventListener('animationend', limpiarFlujo, { once: true })
+          salida?.addEventListener('animationcancel', limpiarFlujo, { once: true })
+          reduce.addEventListener('change', limpiarFlujo, { once: true })
+          elemento.dataset.nucleoFlujo = ''
+        })
+        if (documento.classList.contains('intro-cover')) observador.observe(documento, { attributes: true, attributeFilter: ['class'] })
+        desmontar = () => { observador.disconnect(); limpiarFlujo(); cerrarIntro() }
       } else {
         void import('./escena').then(({ montarEscena }) => {
           if (!cancelado) desmontar = montarEscena(elemento, permitirIntro)
@@ -96,6 +117,7 @@ function EscenaInicio({ movil, ingresoPreparado }: { movil: boolean; ingresoPrep
           <a className="cta-inicio" href="#contacto">Hablemos de tu proyecto</a>
         </div>
 
+        {movil && <NucleoOperativo />}
         {!movil && <div className="visual-track">
           <figure className="visual" aria-labelledby="hero-proceso">
             <div className="stage">
