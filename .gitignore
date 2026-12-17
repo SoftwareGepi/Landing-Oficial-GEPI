@@ -22,3 +22,6 @@ Thumbs.db
 .claude/
 .agents/
 .gemini/
+
+# Fichas internas de proyectos (notas de clientes, no se publican)
+fichas/
