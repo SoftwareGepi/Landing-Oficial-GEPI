@@ -1,6 +1,7 @@
 import { Flecha } from '../comoTrabajamos/partes'
 import { Sello } from '../Logo'
 import type { Proyecto } from './datos'
+import { imagenProyecto } from './imagenProyecto'
 
 export function EncabezadoProyectos({ id, className = '' }: { id: string; className?: string }) {
   return (
@@ -41,10 +42,10 @@ export function Etiquetas({ tags, className = '' }: { tags: string[]; className?
 }
 
 /** 16:9 project screenshot. */
-export function VistaDemo({ p, className = '' }: { p: Proyecto; className?: string }) {
+export function VistaDemo({ p, className = '', sizes = '(min-width: 1504px) 592px, (min-width: 1024px) calc((100vw - 128px) * 5 / 11 - 34px), calc(100vw - 64px)' }: { p: Proyecto; className?: string; sizes?: string }) {
   return (
     <div className={`tablero-grilla relative aspect-video overflow-hidden ${className}`}>
-      <img src={`/proyectos/${p.numero}.webp`} alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+      <img {...imagenProyecto(p.numero)} sizes={`auto, ${sizes}`} alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
     </div>
   )
 }

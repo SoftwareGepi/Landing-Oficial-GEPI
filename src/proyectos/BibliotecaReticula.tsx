@@ -18,7 +18,7 @@ function Grupo({ origen, titulo, bajada, items, mobile }: { origen: Origen; titu
         {items.map((p) => (
           <li key={p.numero} className="min-w-0">
             <article className={`biblioteca-ficha flex h-full flex-col rounded-2xl border p-3 transition-colors duration-300 ${p.origen === 'lab' ? 'border-dashed border-tinta/35 hover:border-tinta/60' : 'border-tinta/15 hover:border-tinta/35'}`}>
-              {mobile ? <MuestraProyectoMobile p={p} /> : <VistaDemo p={p} className="rounded-xl" />}
+              {mobile ? <MuestraProyectoMobile p={p} /> : <VistaDemo p={p} className="rounded-xl" sizes="(min-width: 1504px) 322px, (min-width: 1280px) calc((100vw - 112px) / 4 - 26px), (min-width: 1024px) calc((100vw - 96px) / 3 - 26px), calc((100vw - 80px) / 2 - 26px)" />}
               <div className="biblioteca-ficha-texto flex flex-1 flex-col px-2 pb-2 pt-5">
                 {!mobile && <p className="font-mono text-xs tabular-nums text-tinta-suave">
                   <span className="text-tinta">{p.numero}</span> · {p.tipo} / {p.contexto}

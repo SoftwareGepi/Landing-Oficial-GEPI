@@ -32,7 +32,7 @@ export function DetalleFase({ activa, anunciar }: { activa: number; anunciar: bo
             className={`col-start-1 row-start-1 ${i === activa ? 'fase-entra' : 'invisible'}`}
           >
             <p className="font-mono text-sm text-tinta-suave tabular-nums">
-              Fase {f.numero} <span className="opacity-60">/ 0{FASES.length}</span>
+              Fase {f.numero} <span className="opacity-85">/ 0{FASES.length}</span>
               <span className="mx-2 opacity-40">·</span>
               {f.meta}
             </p>

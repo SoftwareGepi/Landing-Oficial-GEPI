@@ -219,7 +219,7 @@ function SeccionFase({ s }: { s: Seccion }) {
             <p className="flex items-center gap-2.5 font-mono text-sm tabular-nums text-tinta-suave">
               <GepiMark className="size-6 shrink-0 text-tinta" />
               <span>
-                Fase {f.numero} <span className="opacity-60">/ 04</span> <span className="mx-1.5 opacity-40">·</span> {s.duracion}
+                Fase {f.numero} <span className="opacity-85">/ 04</span> <span className="mx-1.5 opacity-40">·</span> {s.duracion}
               </span>
             </p>
             <h2 id={`${s.id}-titulo`} className="mt-3 text-[calc(clamp(2rem,4vw,3rem)*var(--escala-display,1))] leading-[1.02] font-semibold tracking-[-0.03em] text-balance">

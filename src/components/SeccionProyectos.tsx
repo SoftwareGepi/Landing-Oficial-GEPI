@@ -89,7 +89,7 @@ export default function SeccionProyectos() {
                 <VistaDemo p={q} className="proyecto-vista-anterior mb-8 rounded-xl lg:hidden" />
                 <MuestraProyectoMobile p={q} />
 
-                <p aria-hidden="true" className={`proyecto-numero font-mono text-[clamp(2.5rem,6vw,5rem)] leading-[0.85] font-medium tracking-[-0.06em] text-tinta/30 tabular-nums transition-opacity duration-500 ${i === activo ? '' : 'lg:opacity-75'}`}>
+                <p aria-hidden="true" className={`proyecto-numero font-mono text-[clamp(2.5rem,6vw,5rem)] leading-[0.85] font-medium tracking-[-0.06em] text-tinta/65 tabular-nums transition-opacity duration-500 ${i === activo ? '' : 'lg:opacity-75'}`}>
                   {q.numero}
                 </p>
                 <p className="proyecto-categoria mt-3 font-mono text-xs text-tinta-suave">

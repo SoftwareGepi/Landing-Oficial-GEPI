@@ -1,11 +1,12 @@
 import { useEffect, useRef, type MouseEvent, type RefObject } from 'react'
 import type { Proyecto } from './datos'
+import { imagenProyecto } from './imagenProyecto'
 
 const MOBILE = '(max-width: 740px)'
 const MOVIMIENTO = '(max-width: 740px) and (prefers-reduced-motion: no-preference)'
 
 export function MuestraProyectoMobile({ p }: { p: Proyecto }) {
-  const imagen = `/proyectos/${p.numero}.webp`
+  const { src: imagen, srcSet } = imagenProyecto(p.numero)
   const miniatura = useRef<HTMLImageElement>(null)
   const ampliada = useRef<HTMLImageElement>(null)
   const visor = useRef<HTMLDialogElement>(null)
@@ -43,7 +44,7 @@ export function MuestraProyectoMobile({ p }: { p: Proyecto }) {
           <span className="proyecto-ficha-acento" aria-hidden="true" />
         </div>
         <div className="proyecto-pantalla">
-          <img ref={miniatura} src={imagen} alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" />
+          <img ref={miniatura} src={imagen} srcSet={srcSet} sizes="auto, (min-width: 640px) calc(100vw - 86px), calc(100vw - 62px)" alt={p.captura} width="1600" height="900" loading="lazy" decoding="async" />
         </div>
         <figcaption className="proyecto-muestra-pie">
           <span>Captura estática</span>
