@@ -21,8 +21,8 @@ const PRECIOS: { desde: number | null; hasta?: number; resumen: string; alcanceT
     noIncluye: 'Licencias de los sistemas que se conectan, ni el servidor en la nube.',
   },
   {
-    desde: 600000,
-    hasta: 1200000,
+    desde: 1500000,
+    hasta: 2500000,
     resumen: 'Punto de venta, control de stock y pantallas operativas.',
     alcanceTitulo: 'Alcance inicial de referencia',
     alcance: 'Punto de venta o control de stock para un local.',
