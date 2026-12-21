@@ -22,14 +22,34 @@ export type Fundador = {
 export const FUNDADORES: Fundador[] = [
   {
     numero: '01',
-    nombre: null,
-    rol: 'Arquitectura de Datos & Backend',
-    fase: 'Modelado, API y lógica de negocio',
-    resumen: 'Diseño de bases de datos relacionales, APIs de alta concurrencia y la lógica crítica de negocio.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL'],
-    formacion: 'Ing. en Sistemas de Información · UNViMe',
-    foto: '/equipo/prueba1.webp',
+    nombre: 'Juan Manuel Torres',
+    rol: 'Soluciones Web, Procesos & Producto Digital',
+    fase: 'Plataformas web, backend y flujos automatizados',
+    resumen: 'Transformo requerimientos comerciales en plataformas web completas y flujos automatizados, cuidando desde la lógica del backend hasta la interfaz final.',
+    stack: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'MySQL',
+      'Prisma',
+      'Supabase',
+      'n8n',
+      'Docker',
+      'Git',
+      'REST APIs',
+    ],
+    formacion: 'Estudiante avanzado de Ingeniería en Sistemas de Información · UNViMe',
+    foto: '/equipo/juan-torres.jpg',
     encuadre: '50% top',
+    enlaces: [
+      { nombre: 'LinkedIn', href: 'https://www.linkedin.com/in/juan-manuel-torres-a46a28296' },
+      { nombre: 'GitHub', href: 'https://github.com/juantwm' },
+      { nombre: 'Instagram', href: 'https://www.instagram.com/juanma__torres/' },
+    ],
   },
   {
     numero: '02',
@@ -129,6 +149,7 @@ export function Retrato({ etiqueta, src, encuadre, color = false, className = ''
 }
 
 export function Enlaces({ enlaces = ENLACES, className = '' }: { enlaces?: Enlace[]; className?: string }) {
+  if (enlaces.length === 0) return null
   return (
     <ul className={`flex flex-wrap gap-x-4 ${className}`}>
       {enlaces.map((e) => (

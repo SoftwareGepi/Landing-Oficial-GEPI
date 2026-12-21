@@ -2,13 +2,17 @@
 
 GEPI tiene tres fundadores, todos de Ingeniería en Sistemas de Información de la UNViMe. Cada uno es dueño de una parte del ciclo de vida del software.
 
-## 01 · Nombre pendiente
+## 01 · Juan Manuel Torres
 
-- **Rol:** Arquitectura de Datos & Backend.
-- **Se ocupa de:** modelado, API y lógica de negocio.
-- **Resumen:** diseño de bases de datos relacionales, APIs de alta concurrencia y la lógica crítica de negocio.
-- **Stack:** Python, FastAPI, PostgreSQL.
-- **Formación:** Ingeniería en Sistemas de Información, UNViMe.
+- **Rol:** Soluciones Web, Procesos & Producto Digital.
+- **Se ocupa de:** plataformas web, backend y flujos automatizados.
+- **Resumen:** transforma requerimientos comerciales en plataformas web completas y flujos automatizados, cuidando desde la lógica del backend hasta la interfaz final.
+- **Stack:** React, TypeScript, JavaScript, Tailwind CSS, Node.js, Express, PostgreSQL, MySQL, Prisma, Supabase, n8n, Docker, Git, REST APIs.
+- **Formación:** estudiante avanzado de Ingeniería en Sistemas de Información, UNViMe.
+- **Enlaces:**
+  - LinkedIn: https://www.linkedin.com/in/juan-manuel-torres-a46a28296
+  - GitHub: https://github.com/juantwm
+  - Instagram: https://www.instagram.com/juanma__torres/
 
 ## 02 · Nombre pendiente
 
