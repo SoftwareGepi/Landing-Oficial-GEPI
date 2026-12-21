@@ -29,7 +29,7 @@ const PRECIOS: { desde: number | null; hasta?: number; resumen: string; alcanceT
     noIncluye: 'Computadoras, impresoras, lectores ni televisores.',
   },
   {
-    desde: null,
+    desde: 350000,
     resumen: 'Sistemas de gestión, portales para clientes y tiendas online.',
     alcanceTitulo: 'Definición del alcance',
     alcance: 'Requiere comprender los procesos y funcionalidades del negocio antes de determinar la inversión.',
